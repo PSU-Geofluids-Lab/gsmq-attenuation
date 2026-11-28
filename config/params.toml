@@ -1,0 +1,469 @@
+# Single source of truth for every parameter quoted in Paper 1 (and, later, Paper 2).
+# repro/paper_numbers.py reads this file and writes build/numbers_paper1.tex (LaTeX macros) and
+# build/numbers_paper1.json. The manuscript must quote the macros, never typed numbers.
+# Units: SI unless the key name says otherwise.
+
+[jf10]                          # Paper-1 olivine: OlivineJF10 (full JF10 extended Burgers + Maxwell, exact GSM)
+fit        = "bg_only"
+P          = 4.7e9              # LVZ reference state (~150 km)
+d          = 5e-3               # reference mantle grain size [m]
+d_range    = [3e-3, 10e-3]      # grain-size range for T ranges [m]
+T_list     = [1300.0, 1400.0, 1500.0, 1600.0, 1700.0]
+T_sens     = 1600.0             # T at which sensitivities are quoted
+f_body     = 1.0
+f_surf     = 0.01
+dlnQ_uncert = 0.1
+ntau       = 150
+# JF10 laboratory calibration box (Jackson & Faul 2010): results outside it are extrapolations
+cal_T      = [1173.0, 1473.0]   # 900-1200 deg C (JF10 abstract, verified 2026-09-25)
+cal_P      = 0.2e9
+cal_d_um   = [3.0, 23.0]        # JF10 new specimen 3.1 um + Jackson et al. (2002) series 3-23 um (verified from J02 text)
+cal_periods_s = [1.0, 1000.0]   # JF10 forced-oscillation periods
+
+[mush_jf10]                     # Paper-1 melt: MushJF10 (c_mu = 4.0, alpha_phi = 25; verified)
+T          = 1600.0
+phi_list   = [0.01, 0.02, 0.05]
+f_list     = [0.01, 1.0, 10.0]
+
+[v1_olivine]                    # v1 OlivineModel (truncated Andrade band, lab-grain-size anchor). Kept ONLY for
+                                # the "why v1 failed" paragraph; macros are prefixed vOne.
+fit       = "bg_only"
+C_u       = 80e9
+C_relax   = 65e9
+alpha     = 0.257
+tau_min   = 5.0e-3
+tau_max   = 2.2645e3            # calibrated so Q^-1(1 Hz, T_ref) = 0.0073 (recheck: 2.2522e3 on re-run)
+N         = 300
+T_ref     = 1273.0
+d_ref     = 3.1e-3
+Ea_J_mol  = 303e3
+m         = 1.19
+T_list    = [1100.0, 1200.0, 1273.0, 1300.0, 1400.0, 1500.0]
+f_body    = 1.0
+f_surf    = 0.01
+dlnQ_uncert = 0.1               # 10% Q^-1 uncertainty for sigma_T
+dlnVs_dT  = -4e-5               # K^-1, for the Q-vs-V_S resolution comparison
+Q_PREM_LVZ = 80.0
+
+[v1_mush]                       # v1 MushModel (C_relax ansatz); vOne macros only
+T         = 1300.0
+phi_list  = [0.0, 0.01, 0.02, 0.05, 0.10, 0.12, 0.20]
+c_mu      = 2.4
+c_r       = 10.0
+f_list    = [0.01, 1.0, 10.0]
+
+[bulk_example]                  # single short bulk (Q_K) example: MESOSCOPIC flow, drained slab (exact)
+# Crust-consistent inputs (bulk audit 2026-09-24): K_s <= ~110 GPa, alpha_B = 1 - K_dry/K_s.
+# v1 used K_dry=55 GPa, alpha_B=0.65 (=> K_s=157 GPa, unphysical) and M=K_f/phi. ILLUSTRATIVE choice,
+# to be confirmed by the authors: fractured crystalline crust.
+K_dry     = 25e9
+K_s       = 60e9
+phi       = 0.05
+kappa     = 1e-16
+L         = 0.5                 # drainage HALF-length [m] (1 m fracture/band spacing)
+fluids    = { H2O = { K_f = 2.2e9, eta_f = 5e-4 }, CO2 = { K_f = 0.5e9, eta_f = 7e-5 } }
+kappa_sweep = [1e-17, 1e-16, 1e-15]
+
+[tides]                         # M2 at the LVZ reference state
+T         = 1600.0
+v1_T      = 1400.0
+f_M2      = 2.2366e-5           # 1/(12.4206 h)
+
+[mantle_checks]                 # observational boxes used in the consistency checks (Section 4)
+# Pressures are ASSUMED representative depths for each study (state in paper): PI-LAB ~75 km, Eilon & Abers
+# MOR ~40 km, NoMelt ~80 km, Antarctic upper mantle ~100 km. Grain size spans [jf10].d_range.
+pilab_P   = 2.4e9
+eilon_P   = 1.3e9
+nomelt_P  = 2.6e9
+antarctic_P = 3.2e9
+# PI-LAB (Saikia et al. 2021): surface-wave band
+pilab_f   = [0.01, 0.03]
+pilab_T   = [1573.15, 1623.15]  # K (Saikia et al. 2021 quote 1300-1350 deg C)
+pilab_phi = [0.01, 0.03]
+pilab_Qinv_obs = [0.008, 0.015]
+# Eilon & Abers 2017: MOR axis, body waves
+eilon_f   = [0.05, 1.0]
+eilon_T   = 1623.15         # K (Eilon & Abers 2017: 1350 deg C)
+eilon_phi = [0.10, 0.15]
+eilon_Qinv_obs = [0.027, 0.045]
+# NoMelt: Russell & Dalton (2022, JGR 127, e2022JB025174): asthenospheric Q_mu ~ 50-70 from Rayleigh waves at
+# 20-150 s (lithosphere Q_mu > 1500); verified 2026-09-25 (the earlier 80-120 had no source)
+nomelt_f  = [0.0067, 0.05]
+nomelt_Q_obs = [50.0, 70.0]
+# Antarctica (Lau et al. 2021): surface-wave periods
+antarctic_f = [0.01, 0.05]
+wars_Qinv_obs = [0.008, 0.016]
+eant_Qinv_obs = [0.003, 0.006]
+
+[real_data]                     # A9: radial Q_mu of the upper-mantle LVZ (80-220 km), long-period band
+# PREM: Dziewonski & Anderson 1981, PEPI 25:297, Table I (primary; verified 2026-09-24): Q_mu = 80.
+# QL6:  Durek & Ekstrom 1996, BSSA 86:144: Q_mu = 70 at 80-220 km, as stated in Dalton & Faul (2010, Lithos 120:160-172):
+#       'For 1-D model QL6, Q_mu = 70 in the depth range 80-220 km' (verified 2026-09-25; primary table not accessed).
+# Neither model reports an uncertainty; sig_lnQ is an ASSUMPTION stated in the paper.
+depth_km   = 150.0
+P          = 4.7e9              # ~ PREM pressure at 150 km
+f_band     = [0.002, 0.020]     # normal-mode / long-period surface-wave band [Hz]
+n_f        = 6
+Q_PREM     = 80.0
+Q_QL6      = 70.0
+sig_lnQ    = 0.2
+d_prior_mm = [1.0, 30.0]
+# T prior: 1400 K up to the dry peridotite solidus at P (Hirschmann 2000, G3 1:1042, T[C] = -5.104P^2 +
+# 132.899P + 1120.66, P in GPa -> 1906 K at 4.7 GPa): a MELT-FREE model is not valid above it.
+T_solidus  = 1906.0
+T_grid     = [1400.0, 1906.1, 5.0]
+
+[p1_synth_inv]                  # main-text synthetic inversion with several noise levels (Fig. synthinv; SYNTHETIC ONLY)
+# Truth: OlivineJF10 at the LVZ state of [jf10] (T = T_sens, P, d, ntau), i.e. the material of Fig. 2.
+# Data: Q^-1 at n_f log-spaced frequencies in f_band (= JF10 forced-oscillation periods 1-1000 s, which also
+# cover long-period seismology), multiplicative log-normal noise ln Q_obs = ln Q_true + sigma xi. The same
+# standard-normal draws xi are reused at every noise level (common random numbers).
+f_band     = [1.0e-3, 1.0]      # [Hz]
+n_f        = 13
+noise      = [0.01, 0.05, 0.20] # sigma of ln Q^-1 (1, 5, 20 per cent)
+n_draw     = 50                 # noise realisations per level (spectrum inversion)
+seed       = 2026
+# (i) spectrum inversion: gsmq.learned.fit_admissible_spectrum on a fixed log-tau grid; the smoothness weight
+# is set in chi^2 units, w = lam * sigma, so a given lam penalises roughness equally at every noise level.
+# lam = 0.6 and 6 are the 'moderate' and 'strong' weights of the identifiability example (w = 0.03, 0.3 at 5%).
+tau_grid   = [1.0e-4, 1.0e10]   # [s]
+n_modes    = 57                 # 4 per decade
+lam        = [0.6, 6.0]         # moderate, strong
+f_out_hi   = 10.0               # short-period extrapolation target [Hz] (body waves)
+t_out      = [86400.0, 3.15576e7]   # creep read-out times: 1 day, 1 Julian year [s]
+# (ii) state inversion (T, ln d): grid posterior, JF10 forward model, uniform T, log-uniform d prior
+T_grid     = [1300.0, 1900.0, 0.5]  # [K] min, max, step (fine: the across-ridge width at 1% noise is ~1 K)
+d_grid_mm  = [0.5, 60.0]
+n_d        = 61
+n_d_fine   = 801                # ln Q^-1 interpolated linearly in ln d onto this grid (checked in the script)
+d_prior_mm = [1.0, 30.0]
+cred       = 0.90               # central credible interval used for the coverage count
+
+[p1_datafit]                    # main-text 'Fitting the potentials to data' (Fig. datafit; SYNTHETIC ONLY, known truth)
+# Truth: OlivineJF10 at conditions inside the JF10 calibration (0.2 GPa, 1173-1473 K, 3-23 um, periods 1-1000 s).
+# (A) virtual creep-and-recovery test (gsmq.examples.olivine_creep_recovery): stress step sigma0 held to t_hold,
+# removed over 0.1 s, recovery to t_end; strain noise = noise_frac x elastic strain sigma0/G_U.
+# (B) Q^-1 and G' at n_q periods in period_band (gsmq.examples.olivine_Q_lab), log-normal noise sig_lnQ, sig_lnG.
+# Fits: gsmq.fit (NNLS on a log-tau grid, curvature penalty, discrepancy principle); ensemble: n_boot parametric
+# bootstrap draws at each of the smoothing weights lam x [0.1, 1, 10].
+T          = 1373.0             # [K]
+P          = 0.2e9              # [Pa]
+d          = 10.0e-6            # [m]
+sigma0     = 1.0e6              # [Pa]
+t_hold     = 2000.0             # [s]
+t_end      = 4000.0             # [s]
+noise_frac = 0.003
+seed_creep = 0
+period_band = [1.0, 1000.0]     # [s]
+n_q        = 13
+sig_lnQ    = 0.05
+sig_lnG    = 0.01
+seed_q     = 3
+n_boot     = 20
+t_pred     = [86400.0, 3.15576e7]   # creep read-out times beyond the record: 1 day, 1 Julian year [s]
+f_pred     = [1.0e-5, 10.0]         # Q^-1 read-out frequencies outside both windows [Hz]
+
+# ============================== Paper 2 ==============================
+[p2_wiff]                       # layered mesoscopic flow in a melt-banded fabric (ILLUSTRATIVE; prototype rules)
+# frame (1-phi)^3 stiffening, alpha_B = 1 - K_dry/K_s, kappa = phi^3 d^2 / C (von Bargen & Waff-type), melt eta
+K_s        = 50e9
+G_s        = 30e9
+d_grain    = 1e-3
+C_perm     = 300.0
+eta_melt   = 100.0
+phi_band   = 0.10
+phi_matrix = 0.02
+K_melt     = 18e9               # volatile-free melt
+K_volatile = 0.5e9              # bubble-bearing (volatile) melt
+period     = 0.10               # band + matrix period [m]
+f_band     = 0.5                # band volume fraction
+patchy     = { K_GW = 12.42e9, K_GH = 14.137e9 }   # Johnson (2001) illustration (bulk-audit benchmark B5)
+
+[p2_squirt]                     # grain-scale squirt, coupled K + mu (ILLUSTRATIVE water-saturated sandstone)
+K_dry  = 25e9
+mu_dry = 22e9
+K_h    = 32e9                   # stiff-pore ("high-pressure") drained frame; K_dry < K_h < K_s
+K_s    = 37e9                   # quartz
+phi_c  = 1e-3                   # compliant (crack) porosity
+phi_s  = 0.05                   # stiff porosity
+aspect = 1e-3
+K_f    = 2.2e9
+eta_f  = 1e-3
+sigma_ln_aspect = [0.5, 1.0]
+kernel_MU = 36e9                # disk-kernel benchmark B6: unrelaxed modulus
+kernel_MR = 30e9                #                           relaxed modulus
+E_prime = 120e9                 # plane-strain modulus for omega_D(alpha)
+aspect_thin_max = 0.1           # Fig. 3c: largest aspect ratio shown (thin-crack validity of omega_D(alpha))
+melt   = { K_f = 15e9, eta = 100.0 }
+
+[p2_phase]                      # melting-freezing bulk relaxation near the solidus (ILLUSTRATIVE peridotite)
+K_U       = 125e9               # unrelaxed bulk modulus (Weidner & Li 2021 sub-solidus value)
+dv        = 0.1                 # fractional volume change per unit melt fraction
+dphi_dT   = 3e-3                # 1/K near the solidus
+clapeyron = 100e-9              # dT_s/dP [K/Pa] (100 K/GPa)
+T         = 1623.0
+tau_pc    = [10.0, 1000.0]      # reaction/diffusion time [s] (kinetics unknown: two cases)
+WL_period = 360.0               # Weidner & Li (2021) forcing period [s]
+WL_K_above = 15e9               # their bulk modulus above ~1350 C: Fig. 10 caption / abstract (their Sec. 2.3 text gives 11 +- 17 GPa)
+WL_K_above_sd = 15e9            # its uncertainty in the Fig. 10 caption ("15 +- 15 GPa above 1350 C"; full text read 2026-11-28)
+WL_K_text = 11e9                # their Sec. 2.3 text: "110 +- 25 GPa" below and "11 +- 17 GPa" above 1350 C
+WL_K_text_sd = 17e9
+WL_P = 1.5e9                    # their estimated sample pressure [Pa]
+WL_grain = 5e-6                 # grain size of the KLB-1 starting powder [m] ("~5 um grain size")
+WL_tau_max = 1.0                # reaction time constant of the same KLB-1, < 1 s (Weidner & Li 2015, PEPI 246:25, as stated
+                                # in Weidner & Li 2021 Sec. 1); Du, Li & Weidner (2018, J. Earth Sci. 29:245) abstract:
+                                # melting reaches local equilibrium "in seconds" at 1.5 GPa
+mantle_grain = [1e-3, 1e-2]     # mantle grain sizes for the d^2 (diffusion-limited) scaling of WL_tau_max [m] (assumed)
+alpha_T   = 4.0e-5              # thermal expansivity [1/K] (Katz et al. 2003, Table 2, solid)
+rho       = 3300.0
+c_p       = 1000.0              # [J/(kg K)] (Katz et al. 2003, Table 2)
+dS        = 300.0               # entropy of melting [J/(kg K)] (Katz et al. 2003, Table 2; verified 2026-09-25)
+tau_map   = 10.0                # reaction time used in the mechanism map [s]
+
+[p2_thermo]                     # intergranular thermoelastic relaxation, UPPER BOUND (illustrative olivine)
+K       = 130e9
+alpha_v = 3.5e-5                # volumetric expansivity [1/K]
+T       = 1600.0
+rho     = 3300.0
+c_p     = 1200.0
+D_th    = 1e-6                  # thermal diffusivity [m^2/s]
+grain   = 1e-3                  # [m]
+
+[p2_partition]                  # Butler (2025, GJI) Hawaiian attenuation at 10 Hz (survey: verified DOI)
+f_Hz      = 10.0
+Kilauea   = { Q_mu = 400.0, Q_K = 425.0 }
+MaunaLoa  = { Q_mu = 115.0, Q_K = 25.0 }
+VpVs      = 1.75                # illustrative crustal ratio for the weights
+mu_real   = 30e9
+rho       = 2900.0
+
+[p2_fabric]                     # cracks and anisotropy (ILLUSTRATIVE)
+K0 = 60e9                       # crack-free host (granitic crust)
+G0 = 36e9
+K_f_water = 2.2e9
+eps_aligned = 0.1               # crack density for the aligned-crack Thomsen example
+phi_cracks_per_eps = 4.19e-3    # 4 pi alpha / 3 at alpha = 1e-3 (crack porosity per unit crack density)
+layer = { T = 1600.0, P = 3e9, d = 5e-3, phi_rich = 0.05, K = 120e9, frac_rich = 0.3, f_Hz = 0.02 }
+
+[p2_co2]                        # CO2 injection monitoring (ILLUSTRATIVE; frame from [bulk_example])
+G_dry     = 15e9                # drained shear modulus of the fractured frame
+rho       = 2600.0
+f_obs     = [1.0, 10.0]         # monitoring frequencies [Hz]
+S_list_n  = 41                  # CO2 saturations 0..1
+kappa_range = [1e-18, 1e-12]
+L_range   = [0.05, 50.0]        # drainage half-length [m]
+
+[p2_texture]                    # melt texture -> GSM (ILLUSTRATIVE olivine + basaltic melt)
+K_s = 130e9
+G_s = 80e9
+K_melt = 15e9
+eta_melt = 100.0
+phi_ref = 0.02
+aspect_tubule = 0.1
+aspect_film = 1e-3
+sigma_ln_aspect = 1.0
+film_fraction = 0.3
+Lambda_range = [3.7, 4.5]       # small-melt softening Delta G/G = Lambda phi (Yamauchi & Takei 2024: ~3.7-4)
+c_mu_paper1 = 4.0               # Paper 1 MushJF10 linear softening, for comparison
+
+[literature]                    # values quoted from the literature (not model inputs)
+cline_jackson_phi = 0.026       # melt fraction of the partially molten dunite of Cline & Jackson (2016)
+
+# ---------------- Paper 2 applications (added 2026-09-25, applications agent) ----------------
+[p2_asthenosphere]              # asthenospheric bulk attenuation vs Durek & Ekstrom (1995) (ILLUSTRATIVE)
+# State: Paper-1 LVZ reference state (T = [tides].T, P = [jf10].P, d = [jf10].d); Q_S from Paper 1's MushJF10.
+# Observation: Durek & Ekstrom (1995, GRL 22:2309) abstract: bulk-to-shear dissipation ratio in the asthenosphere
+# ~30 per cent (verified from the abstract); no uncertainty given. Band: the normal-mode / long-period surface-wave
+# band of [real_data].f_band. The implied Q_K^-1 level = ratio / Q_QL6 (Q_QL6 from [real_data]).
+# (Wei & Wiens 2020 quote Q_kappa^-1 = 4.7e-3 from D&E95; secondary, not used.)
+obs_ratio      = 0.3
+ratio_tol      = 2.0            # ASSUMED factor for the plotted band (D&E95 give no error bar)
+phi_list       = [0.01, 0.02]   # melt fractions for the film-squirt cases
+eta_melt       = [1.0, 100.0]   # basaltic melt viscosity range [Pa s]
+tau_pc         = [100.0, 300.0, 1000.0]   # reaction times of the brief [s]
+tau_scan       = [1e-4, 1e8]    # reaction-time scan [s]
+x_solidus      = [1.0, 0.1, 0.01]         # volume fraction of the layer at its solidus (scales the strength)
+f_range        = [1e-4, 1.0]
+# Band of the observation (final review 2026-11-27): D&E95 constrain bulk loss with the six radial modes 0S0-5S0 of the
+# 1994 Bolivia earthquake (PREM periods 1228, 614, 399, 306, 244, 205 s), i.e. 0.8-4.9 mHz, not the 2-20 mHz of the
+# Paper-1 shear inversion.
+f_band         = [0.8e-3, 5.0e-3]
+
+[p2_hawaii]                     # Hawaiian bulk-loss candidates at the Butler (2025) frequency (frame from measured values)
+# Butler (2025) abstract/web page (verified 2026-09-25): band 2-35 Hz; Q_K(f) and Q_mu(f) for 3-25 Hz (Fig. 4, not
+# tabulated); scattering evident at 17-33 Hz; V_P/V_S ~ 1.85 (Mauna Loa) and 1.70-1.75 (Kilauea) at 6-9 km,
+# quoted by Butler from Lin et al. (2014). NB (Butler 2025 full text, re-read 2026-09-26): his Q are t*-separated
+# path-segment values for sources near sea level beneath the calderas ("the likely source of the higher attenuation
+# is closer to or within the calderas"); 6-9 km is the depth of the velocity constraint, not of the Q measurement.
+VpVs_range     = [1.7, 1.9]
+VpVs_ML        = 1.85           # Lin et al. (2014, JGR 119:4377, full text): Mauna Loa 'high-Vp/Vs (1.8-1.9) values between 5 and 12 km'
+VpVs_KI        = [1.70, 1.75]
+band           = [3.0, 25.0]    # band over which Butler resolves the Q_K contrast [Hz]
+band_meas      = [2.0, 35.0]    # analysed band [Hz]
+# ---- frame at 6-9 km beneath the summits, from MEASURED values (revised 2026-09-26; sources verified
+# on Crossref). The drained frame is DERIVED (fig05b_hawaii.derive_frame, gsmq.poro.frame_from_velocities):
+# G_dry = rho V_S^2, K_sat = rho (V_P^2 - 4/3 V_S^2), K_dry = Gassmann inversion with K_s, K_w, phi -> K_dry ~ 95 GPa,
+# G_dry ~ 46 GPa. (The earlier illustrative 30/22 GPa frame gave V_P = 4.5 km/s: shallow vesicular lava, not 6-9 km.)
+V_P   = 7250.0                  # [m/s] Lin et al. (2014): 'high-Vp (~7-7.5 km/s) ... between 5 and 12 km depth' (ML; KI alike)
+rho   = 3000.0                  # [kg/m3] Moore (2001, JVGR 112:221): dikes and sills 2.8-3.1 g/cc; Flinders et al. (2013, GRL 40:3367): intrusive cores > 2.85 g/cm3
+phi   = 0.03                    # porosity at 6-9 km: INFERRED from rho_b ~ 2950-3000 vs rho_s ~ 3000-3100 (no direct measurement;
+                                # shallow lavas ~ 0.03-0.10: Garcia et al. 2007, G3 8:Q02G20; Moore 1965 vesicularity falls with depth)
+K_s   = 110e9                   # grain modulus of dense basalt/gabbro-dunite cumulate: between gabbro (K ~ 92) and peridotite (K ~ 118 GPa)
+G_s   = 57e9                    #   from Christensen (1996, JGR 101:3139) V_P, V_S at 200 MPa (via Contreras-Reyes et al. 2023); must exceed K_sat, G_sat
+kappa = 1e-17                   # [m2] Manning & Ingebritsen (1999, Rev. Geophys. 37:127): log k = -3.2 log z - 14 -> 1.6e-17 at 7.5 km
+                                # (not used by the candidates: patchy time is free)
+K_w   = 2.71e9                  # pore water at hydrostatic 75 MPa and 400 K (IAPWS-95, Wagner & Pruss 2002; rho c^2, iapws package)
+eta_w = 2.4e-4                  #   (IAPWS 2008 viscosity, Huber et al. 2009); T from the ~19 K/km HSDP gradient (Stolper et al. 2009)
+K_g   = 0.44e9                  # exsolved CO2 (Gerlach et al. 2002: 'Most of the CO2 is present as exsolved vapor at summit reservoir
+eta_g = 7.6e-5                  #   depths') at lithostatic 200 MPa, 1100 K (Span & Wagner 1996 EOS limit; Laesecke & Muzny 2017; CoolProp)
+Sg_scan = [0.001, 0.5]          # gas saturation scan (patchy)
+zeta_J  = 1.0                   # Johnson (2001) shape parameter (1 = Debye-like low-f; geometry unknown)
+# exsolved-volatile squirt (gsmq.squirt): the stiff-pore frame is the derived frame (K_h = K_dry, G_h = G_dry, phi_s = phi);
+# cracks are added by the dilute operator
+eps_scan = [0.01, 0.3]          # crack density scan: Schubnel et al. (2006) Etna basalt 0.35-0.5 at 5-80 MPa is the heavily cracked end
+eps_ref  = 0.1
+depth    = 7.5e3                # [m] depth of the frame constraint (6-9 km), for the crack-closure check
+rho_w    = 1000.0               # [kg/m3] pore water for the hydrostatic pore pressure
+# film melt squirt (gsmq.texture): crystal frame = grain moduli K_s, G_s
+K_melt   = 15e9                 # basaltic melt at low P (Bajgain et al. 2015: dry basalt K0 24 +- 2 GPa; hydrous MORB 7-14 GPa)
+eta_melt = 30.0
+phi_max  = 0.20
+film_fraction = 0.3
+aspect_tubule = 0.1
+sigma_ln_aspect = 1.0
+
+[p2_hawaii_fit]                 # fit of the [p2_hawaii] candidates to Butler's (2025) digitized Q_K(f) (repro/paper2/hawaii_fit.py)
+csv          = "data/butler2025_fig4_digitized.csv"   # digitized Fig. 4 medians (repro/paper2/digitize_butler_fig4.py)
+band_fit     = [3.0, 17.0]      # primary band [Hz]: Butler resolves Q_K 3-25 Hz, scattering evident at 17-33 Hz
+band_fit_wide = [3.0, 25.0]     # sensitivity band [Hz]
+f_ref        = 10.0             # reference frequency of the power law [Hz]
+f_win        = 0.5              # half-width [Hz] of the window over which digitized values are compared at f_ref
+# absolute digitizing error of Q (1.5 px x 2.9 Q/px, in quadrature with the rms axis-calibration residual of
+# 1.7 px (panel A) and 0.9 px (panel B); build/p2_butler_digitize.json)
+dQ_dig       = { Q_mu = 7.0, Q_K = 5.0 }
+Q_frame      = 10.0             # below this the Mauna Loa Q_K curve lies on the frame line: upper bound, not fitted
+corr_Hz      = 1.0              # correlation length of the digitized median [Hz] -> n_eff = band / corr_Hz
+corr_Hz_alt  = 2.0              # sensitivity
+n_events     = 4                # Butler (2025, Sec. 3.3): 'In each frequency band f, there are 1 to 4 Q measurements from the
+                                # four summit earthquakes'; no bounds on Q_K. Event-limited n_eff sensitivity (final review 2026-11-27)
+dAIC_excl    = 10.0             # dAIC above which a model is called excluded (Burnham & Anderson 2002 scale)
+n_grid_s     = 9                # starting grid (strength) for the candidate fits
+n_grid_t     = 41               # starting grid (time) for the candidate fits
+
+[p2_reservoir]                  # CO2 storage in the Utsira Sand at Sleipner: uniform vs patchy mixing (MEASURED values, revised 2026-09-26)
+# Sources verified on Crossref. The drained frame is DERIVED in repro/paper2/fig06_co2.py
+# (gsmq.poro.frame_from_velocities): G_dry = rho V_S^2, K_dry = Gassmann inversion of the brine-saturated log velocities
+# with K_s, K_w, phi -> K_dry = 2.66 GPa, G_dry = 0.79 GPa (Falcon-Suarez et al. 2018 quote 3.1 / 0.8 GPa from Furre et al. 2015).
+V_P   = 2050.0                  # [m/s] brine-saturated Utsira Sand: Williams & Chadwick (2012, Geophysics 77:R245) Table 1; Arts et al. (2003) 'P-wave velocity of 2050 ms-1'
+V_S   = 620.0                   # [m/s] Williams & Chadwick (2012) Table 1 (single shear log: 643 m/s, Chadwick et al. 2012)
+rho   = 2050.0                  # [kg/m3] brine-saturated bulk density, Williams & Chadwick (2012) Table 1; Falcon-Suarez et al. (2018) core 2050
+K_s   = 36.9e9                  # grain modulus, Williams & Chadwick (2012) 'KMATRIX 36.9 GPa' (Falcon-Suarez et al. 2018: 38.7 from XRD)
+phi   = 0.37                    # Williams & Chadwick (2012) Table 1; Chadwick et al. (2012): 0.35-0.42, mean 0.38
+kappa = 2e-12                   # [m2] Chadwick et al. (2012, IJGGC 10:374) Table 1; Zweigel et al. (2004): 'approximately 2 D'
+L     = 0.5                     # drainage half-length for the uniform (drained-slab) case [m] (legacy, not plotted)
+patch_period = 0.8              # period of the water/CO2 patches [m]: Savioli et al. (2016) Sleipner White model 'period h = h1 + h2 = 80 cm'
+# fluids at the reservoir top, 8.4 MPa and 29 C (Chadwick et al. 2012: '8.4 MPa (at 820 m ...)', 'temperature at the top of the reservoir
+# was assumed to be 29 C'), where the CO2 layers sit:
+K_w   = 2.305e9                 # formation brine (~seawater salinity): Williams & Chadwick (2012) Table 1; Falcon-Suarez et al. (2018) lab brine 2.32-2.35
+eta_w = 8.5e-4                  # Falcon-Suarez et al. (2018) Table 2, NaCl brine at 31-32 C (pure water 8.1e-4 at 29 C, IAPWS)
+K_c   = 0.081e9                 # CO2: Span & Wagner (1996) EOS, rho c^2 at 8.4 MPa, 302 K (CoolProp; rho = 737 kg/m3). WC2012 Table 1: 0.088 GPa
+eta_c = 6.1e-5                  # Laesecke & Muzny (2017) via CoolProp at the same state (WC2017: 40-60 uPa s)
+S_n   = 61
+S_quote = 0.1                   # CO2 saturation at which V_P drops are quoted
+P_top = 8.4e6                   # [Pa] state of the fluids above (Chadwick et al. 2012; documentation, quoted in the text)
+T_top = 302.15                  # [K] 29 C
+V_P_CO2_layer = 1470.0          # [m/s] V_P of the thin CO2 layer under the caprock, Williams & Chadwick (2012) abstract: 'values of around 1470 ms-1'
+
+[p2_geothermal]                 # water across its critical point in fractured crust (ILLUSTRATIVE)
+# frame = [bulk_example] (Paper 1 fractured crust); own permeability and spacing; fluid from IAPWS-95 (iapws package)
+P_MPa  = 25.0                   # isobar just above the critical pressure (22.064 MPa)
+P_deep_MPa = 35.0               # a deeper isobar: smoother transition (final review 2026-11-27)
+T_range = [550.0, 800.0]        # [K]
+n_T    = 101
+kappa  = 1e-14
+L      = 0.5
+
+[p2_mush]                       # Yellowstone mush (SI): observables and the Backus-sill positive case
+# Maguire et al. (2022, Science 378:1001): V_S < 2.3 km/s at 3-8 km, > 30% reduction, 16-20% melt.
+# Wu et al. (2023, EPSL 616:118244): > 20% isotropic reduction (4-7 km), ~20% radial anisotropy (V_SH > V_SV).
+obs_reduction = [0.20, 0.30]
+obs_RA        = 0.20
+RA_tol        = 0.02
+phi_matrix    = 0.0             # melt fraction of the crystal matrix between sills
+rho_melt      = 2300.0
+
+[composite]                     # gsmq.composite.CompositeCreepGSM: composite olivine creep + grain-size GSM (Paper 1 SI)
+# Reference state of the worked example (upper-mantle asthenosphere; P matches [jf10]).
+T      = 1573.0                 # [K]
+P      = 3.0e9                  # [Pa]
+d0     = 5.0e-3                 # grain size for the frozen-grain-size limit and the initial guess [m]
+E_U    = 190e9                  # unrelaxed Young's modulus, as DISLOCATION_OLIVINE (uniaxial model) [Pa]
+# Diffusion creep, dry olivine: Hirth & Kohlstedt (2003) as transcribed in VBRc Params_Viscous.m
+# (load_HK03_flowlaw_constants; read 2026-09-26). edot = A sigma_MPa d_um^-p exp(-(Q+PV)/RT).
+diff_A = 1.5e9                  # [MPa^-1 um^3 s^-1]
+diff_p = 3.0
+diff_Q = 375e3                  # [J/mol]
+diff_V = 10e-6                  # [m^3/mol]
+# Dislocation-accommodated GBS: Hansen et al. (2011) as transcribed in VBRc (HZK2011 block):
+# edot = 10^4.8 sigma_MPa^2.9 d_um^-0.73 exp(-(445e3+PV)/RT); V = 15e-6 is VBRc's choice (Hansen: room-P data).
+gbs_logA = 4.8                  # log10 A [MPa^-2.9 um^0.73 s^-1]
+gbs_n  = 2.9
+gbs_p  = 0.73
+gbs_Q  = 445e3
+gbs_V  = 15e-6
+# Dislocation glide + Taylor-stress evolution: Breithaupt et al. (2023) Table S1 (gsmq.dislocation.DISLOCATION_OLIVINE).
+# Their calibration carries no pressure term; we apply HK03's dry dislocation-creep activation volume to A' and R'
+# alike (ASSUMPTION, flagged: it scales the steady rate by exp(-PV/RT) and leaves sigma_rho/sigma unchanged).
+dis_V  = 15e-6                  # [m^3/mol]  HK03 dry dislocation (VBRc)
+# HK03 dry dislocation power law, used ONLY as a cross-check of the Breithaupt steady rate (VBRc transcription).
+hk03_dis_A = 1.1e5              # [MPa^-3.5 s^-1]
+hk03_dis_n = 3.5
+hk03_dis_Q = 530e3
+# Grain growth and wattmeter: Turner, Katz & Behn (2015, G3) Table 2 test values (growth law after Evans et al. 2001 /
+# Behn et al. 2009; wattmeter after Austin & Evans 2007): d_dot_growth = (Kg/p) d^(1-p) exp(-(Eg+P Vg)/RT).
+gg_Kg  = 1e-5                   # [m^p s^-1]
+gg_p   = 3.0
+gg_E   = 350e3                  # [J/mol]
+gg_V   = 8e-6                   # [m^3/mol]
+c_gb   = 12.0                   # geometric factor (cubic grains), boundary energy per volume = c_gb gamma/d
+gamma_gb = 1.0                  # grain-boundary energy [J/m^2]
+# Cross-check only (not used): Speciale et al. (2020) wet natural olivine, p = 3.2, E = 620 kJ/mol, V ~ 5e-6, k0 = 1.8e3 m^p/s.
+spec_k0 = 1.8e3
+spec_p  = 3.2
+spec_E  = 620e3
+spec_V  = 5e-6
+# Calibration target of lambda_w: the olivine dynamic-recrystallization piezometer of Van der Wal et al. (1993, GRL 20,
+# 1479, doi:10.1029/93GL01382), d = A sigma^-m with d in um (mean linear intercept, as calibrated), sigma = differential
+# stress in MPa; "wet" and "dry" Anita Bay and Aheim dunites plus other experimental data, 30-300 MPa, 1100-1650 C,
+# found independent of water content and temperature (abstract, read via OpenAlex 2026-09-26). Constants NOT read in the
+# primary text (closed access); taken from two agreeing secondary sources: Holtzman et al. (2018, JGR 123, eq. 20,
+# doi:10.1029/2018JB015613; full text read): g_ss = C sigma^-u, C = 0.015 [m], u = 1.33 (van der Wal et al. 1993); and
+# GrainSizeTools (Lopez-Sanchez) Paleopiezometry Table 3: A = 15000 um MPa^p, p = 1.33 (B = 1355.4, m = 0.75), linear
+# intercepts. Consistency check: Bickert et al. (2023, Nat. Commun., doi:10.1038/s41467-023-39556-5) quote 87-93 MPa
+# for 36-40 um mean sizes with this piezometer, as this law gives.
+piezo_A_um = 15000.0            # [um MPa^m]
+piezo_m    = 1.33
+piezo_sig_range = [30e6, 300e6] # experimental stress range [Pa] (Van der Wal et al. 1993 abstract)
+piezo_T_range   = [1373.15, 1923.15]  # experimental temperature range, 1100-1650 C [K] (same source)
+# Laboratory state of the calibration: T = 1300 C (= the reference T above); P = 0.3 GPa, the confining pressure of
+# gas-medium (Paterson) apparatus experiments (ASSUMPTION: the compiled data were not all at one pressure).
+calib_T = 1573.0                # [K]
+calib_P = 0.3e9                 # [Pa]
+calib_n = 13                    # log-spaced stresses in piezo_sig_range for the least-squares fit
+# Fraction of the dislocation-process dissipation stored as new boundary area. CALIBRATED: least squares in ln d of the
+# model's steady (wattmeter) grain size against the piezometer over piezo_sig_range at (calib_T, calib_P), by
+# gsmq.composite.calibrate_lambda_w (repro/paper1/si_composite.py reports it; tests/test_composite.py asserts this value
+# reproduces the calibration). Range: the same fit at the two ends of piezo_T_range (the model's wattmeter is
+# T-dependent, the piezometer is not). Turner et al. (2015) used lambda = 1 as a test value.
+lambda_w = 0.145               # calibrate_lambda_w() = 0.1452 (rounded; 1100 C: 0.43, 1650 C: 0.037)
+# Worked example / figures
+bias_list  = [0.3e6, 1.0e6, 3.0e6]     # tectonic bias stresses of the Q^-1(f) figure [Pa]
+f_range    = [1e-9, 10.0]              # [Hz]
+jf10_fit   = "bg_only"
+fo_bias    = 3.0e6                     # forced-oscillation check: bias [Pa]
+fo_amp_rel = 0.01                      # amplitude / bias
+
+[p2_biot]                       # Biot global-flow frequency f_B = eta phi/(2 pi rho_f kappa alpha_inf) for three parameter sets (SI S3.3)
+rho_melt   = 2700.0             # [kg/m3] basaltic melt
+rho_water  = 1000.0             # [kg/m3]
+tortuosity = 1.0                # alpha_inf >= 1; 1 gives the lowest f_B (conservative)

@@ -1,0 +1,2122 @@
+{
+ "mapMesoQ": {
+  "value": 0.1539896123321855,
+  "latex": "0.15",
+  "note": "peak Q^-1, mesoscopic flow, fractured crust (water)"
+ },
+ "mapMesoF": {
+  "value": 0.008910796540002066,
+  "latex": "8.9\\times10^{-3}",
+  "note": "peak frequency [Hz], mesoscopic flow, fractured crust (water)"
+ },
+ "mapLayerQ": {
+  "value": 0.0034293169277137938,
+  "latex": "3.4\\times10^{-3}",
+  "note": "peak Q^-1, layered flow, bubble-bearing melt bands (P)"
+ },
+ "mapLayerF": {
+  "value": 0.08876608757158817,
+  "latex": "0.089",
+  "note": "peak frequency [Hz], layered flow, bubble-bearing melt bands (P)"
+ },
+ "mapSqWaterQ": {
+  "value": 0.06337646098125249,
+  "latex": "0.063",
+  "note": "peak Q^-1, grain-scale squirt, water"
+ },
+ "mapSqWaterF": {
+  "value": 64270.74818033231,
+  "latex": "6.4\\times10^{4}",
+  "note": "peak frequency [Hz], grain-scale squirt, water"
+ },
+ "mapSqMeltQ": {
+  "value": 0.005414718130283984,
+  "latex": "5.4\\times10^{-3}",
+  "note": "peak Q^-1, melt squirt, olivine (tubules + films)"
+ },
+ "mapSqMeltF": {
+  "value": 1.1934236988687847,
+  "latex": "1.2",
+  "note": "peak frequency [Hz], melt squirt, olivine (tubules + films)"
+ },
+ "mapPhaseQ": {
+  "value": 0.3496632918564122,
+  "latex": "0.35",
+  "note": "peak Q^-1, melting-freezing, adiabatic (\u03c4 = 10 s)"
+ },
+ "mapPhaseF": {
+  "value": 0.02190622846377273,
+  "latex": "0.022",
+  "note": "peak frequency [Hz], melting-freezing, adiabatic (\u03c4 = 10 s)"
+ },
+ "mapThermoQ": {
+  "value": 0.033257515439912975,
+  "latex": "0.033",
+  "note": "peak Q^-1, intergranular thermoelastic (upper bound)"
+ },
+ "mapThermoF": {
+  "value": 0.3254774225100651,
+  "latex": "0.33",
+  "note": "peak frequency [Hz], intergranular thermoelastic (upper bound)"
+ },
+ "wiffDryQ": {
+  "value": 6.30643427609175e-05,
+  "latex": "6.3\\times10^{-5}",
+  "note": "peak Q_P^-1, volatile-free melt bands"
+ },
+ "wiffBubbleQ": {
+  "value": 0.003429448402379187,
+  "latex": "3.4\\times10^{-3}",
+  "note": "peak Q_P^-1, bubble-bearing melt bands"
+ },
+ "wiffBubbleF": {
+  "value": 0.08909078300934134,
+  "latex": "0.089",
+  "note": "peak frequency, bubble-bearing [Hz]"
+ },
+ "wiffHR": {
+  "value": 74.25504704508764,
+  "latex": "74.2550",
+  "note": "relaxed P modulus [GPa] (benchmark B4)"
+ },
+ "wiffHU": {
+  "value": 74.86836943017155,
+  "latex": "74.8684",
+  "note": "unrelaxed P modulus [GPa] (benchmark B4)"
+ },
+ "wiffFD": {
+  "value": 1.7381401472604453e-07,
+  "latex": "2\\times10^{-7}",
+  "note": "max |FD/closed - 1|"
+ },
+ "wiffGate": {
+  "value": 54.380149736603606,
+  "latex": "54",
+  "note": "bubble/volatile-free peak ratio"
+ },
+ "nuStar": {
+  "value": 6.3252193853220176,
+  "latex": "6.325",
+  "note": "disk-drainage peak factor"
+ },
+ "pennyQ": {
+  "value": 0.06734753578741494,
+  "latex": "0.0673",
+  "note": "single-crack peak Q^-1 (36/30 GPa)"
+ },
+ "pennyFWHM": {
+  "value": 1.466165413533834,
+  "latex": "1.5",
+  "note": "single-crack FWHM [decades]"
+ },
+ "lognHalfFWHM": {
+  "value": 2.390977443609022,
+  "latex": "2.4",
+  "note": "FWHM, sigma_ln = 0.5"
+ },
+ "lognOneFWHM": {
+  "value": 3.6992481203007523,
+  "latex": "3.7",
+  "note": "FWHM, sigma_ln = 1"
+ },
+ "sqShearBulk": {
+  "value": 0.38932433896452284,
+  "latex": "0.39",
+  "note": "shear/bulk peak Q ratio, coupled squirt"
+ },
+ "sqWaterF": {
+  "value": 63754.563724565065,
+  "latex": "6.4\\times10^{4}",
+  "note": "coupled squirt (water) bulk peak frequency [Hz]"
+ },
+ "sqWaterFS": {
+  "value": 46684.52370703785,
+  "latex": "4.7\\times10^{4}",
+  "note": "coupled squirt (water) shear peak frequency [Hz]"
+ },
+ "squirtC": {
+  "value": 3.0,
+  "latex": "3",
+  "note": "squirt kernel constant c (author decision)"
+ },
+ "phaseAdiabatic": {
+  "value": 0.26286314093920055,
+  "latex": "0.26",
+  "note": "adiabatic/isothermal relaxed-compliance factor (melt production x latent expansion)"
+ },
+ "phaseKRiso": {
+  "value": 26.31578947368422,
+  "latex": "26.3",
+  "note": "relaxed K, isothermal [GPa]"
+ },
+ "phaseKRad": {
+  "value": 62.94892724555284,
+  "latex": "62.9",
+  "note": "relaxed K, adiabatic [GPa]"
+ },
+ "phaseQiso": {
+  "value": 0.8601308669552199,
+  "latex": "0.86",
+  "note": "peak Q_K^-1, isothermal"
+ },
+ "phaseQad": {
+  "value": 0.349759979295176,
+  "latex": "0.35",
+  "note": "peak Q_K^-1, adiabatic"
+ },
+ "butlerMLbulk": {
+  "value": 85.64378645132346,
+  "latex": "86",
+  "note": "bulk share of Q_P^-1, Mauna Loa [%]"
+ },
+ "butlerKIbulk": {
+  "value": 54.96688741721854,
+  "latex": "55",
+  "note": "bulk share of Q_P^-1, Kilauea [%]"
+ },
+ "butlerMLQP": {
+  "value": 0.026370896184560785,
+  "latex": "0.026",
+  "note": "Q_P^-1 Mauna Loa (10 Hz)"
+ },
+ "butlerKIQP": {
+  "value": 0.0024169667867146856,
+  "latex": "2.4\\times10^{-3}",
+  "note": "Q_P^-1 Kilauea (10 Hz)"
+ },
+ "coQKwater": {
+  "value": 0.07153554534702843,
+  "latex": "0.072",
+  "note": "Q_K^-1 at 1 Hz, water saturated"
+ },
+ "coVPdrop": {
+  "value": 0.20243561403608945,
+  "latex": "0.20",
+  "note": "V_P drop water -> CO2 [%]"
+ },
+ "layerQanis": {
+  "value": 3.2834928304478206,
+  "latex": "3.3",
+  "note": "Q_SH anisotropy of layered melt [%]"
+ },
+ "layerVanis": {
+  "value": 0.5696840275521087,
+  "latex": "0.57",
+  "note": "V_SH anisotropy of the same layered stack [%]"
+ },
+ "layerQPanis": {
+  "value": 0.5176938106163931,
+  "latex": "0.52",
+  "note": "Q_P anisotropy of the layered stack [%]"
+ },
+ "layerVPanis": {
+  "value": 0.06663674694407096,
+  "latex": "0.067",
+  "note": "V_P anisotropy of the layered stack [%]"
+ },
+ "crackEpsDry": {
+  "value": 0.26666666666666655,
+  "latex": "0.27",
+  "note": "Thomsen epsilon, dry, crack density 0.1"
+ },
+ "crackEpsSat": {
+  "value": 0.008525078997925971,
+  "latex": "8.5\\times10^{-3}",
+  "note": "Thomsen epsilon, saturated"
+ },
+ "crackGamma": {
+  "value": 0.11428571428571431,
+  "latex": "0.11",
+  "note": "Thomsen gamma (dry = saturated)"
+ },
+ "disagg": {
+  "value": 0.23801869247692609,
+  "latex": "0.24",
+  "note": "disaggregation melt fraction, WHM12 fit"
+ },
+ "psiEq": {
+  "value": 0.6909340319999999,
+  "latex": "0.69",
+  "note": "contiguity at 2% melt, equilibrium"
+ },
+ "texQSEq": {
+  "value": 0.0011988489818494552,
+  "latex": "1.2\\times10^{-3}",
+  "note": "peak Q_S^-1 (films) at 2% melt, equilibrium"
+ },
+ "nCalEq": {
+  "value": 0.21285069398513345,
+  "latex": "0.21",
+  "note": "calibrated closure exponent, equilibrium"
+ },
+ "psiSqrt": {
+  "value": 0.6464466094067263,
+  "latex": "0.65",
+  "note": "contiguity at 2% melt, sqrt"
+ },
+ "texQSSqrt": {
+  "value": 0.0008594575101374881,
+  "latex": "8.6\\times10^{-4}",
+  "note": "peak Q_S^-1 (films) at 2% melt, sqrt"
+ },
+ "nCalSqrt": {
+  "value": 0.1418996817297242,
+  "latex": "0.14",
+  "note": "calibrated closure exponent, sqrt"
+ },
+ "psiPow": {
+  "value": 0.9154066881642616,
+  "latex": "0.92",
+  "note": "contiguity at 2% melt, power"
+ },
+ "texQSPow": {
+  "value": 0.001271868941784109,
+  "latex": "1.3\\times10^{-3}",
+  "note": "peak Q_S^-1 (films) at 2% melt, power"
+ },
+ "nCalPow": {
+  "value": 0.928400974916576,
+  "latex": "0.93",
+  "note": "calibrated closure exponent, power"
+ },
+ "GskCal": {
+  "value": 0.924323438031816,
+  "latex": "0.92",
+  "note": "G_sk/G_s at 2% melt, calibrated closure (equilibrium)"
+ },
+ "GskUncal": {
+  "value": 0.5743212381769653,
+  "latex": "0.57",
+  "note": "G_sk/G_s at 2% melt, uncalibrated n = 1.5 (equilibrium)"
+ },
+ "LambdaTakei": {
+  "value": 4.0,
+  "latex": "4",
+  "note": "small-melt shear softening Lambda (Paper 1 c_mu)"
+ },
+ "texTubF": {
+  "value": 26188.568100740245,
+  "latex": "2.6\\times10^{4}",
+  "note": "melt-squirt peak frequency, tubules [Hz]"
+ },
+ "texFilmF": {
+  "value": 2.2924944089474923,
+  "latex": "2.3",
+  "note": "melt-squirt peak frequency, films [Hz]"
+ },
+ "texFilmQS": {
+  "value": 0.0012010537038358933,
+  "latex": "1.2\\times10^{-3}",
+  "note": "peak Q_S^-1, films"
+ },
+ "texBothQK": {
+  "value": 0.005414503236629775,
+  "latex": "5.4\\times10^{-3}",
+  "note": "peak Q_K^-1 with film fraction"
+ },
+ "texBothQS": {
+  "value": 0.0016341000187744309,
+  "latex": "1.6\\times10^{-3}",
+  "note": "peak Q_S^-1 with film fraction"
+ },
+ "texBothF": {
+  "value": 1.2155656526470358,
+  "latex": "1.2",
+  "note": "peak frequency of Q_K^-1, tubules + films [Hz]"
+ },
+ "texTubQK": {
+  "value": 0.001724329806569944,
+  "latex": "1.7\\times10^{-3}",
+  "note": "peak Q_K^-1, tubules (shape spread only)"
+ },
+ "texFilmQK": {
+  "value": 0.0022802815524718364,
+  "latex": "2.3\\times10^{-3}",
+  "note": "peak Q_K^-1, films (shape spread only)"
+ },
+ "texIdQS": {
+  "value": 0.0012724129627966956,
+  "latex": "1.3\\times10^{-3}",
+  "note": "peak Q_S^-1, identical tubules (sigma = 0)"
+ },
+ "texIdF": {
+  "value": 371815.55358608265,
+  "latex": "3.7\\times10^{5}",
+  "note": "peak frequency, identical tubules [Hz]"
+ },
+ "butlerMLQK": {
+  "value": 25.0,
+  "latex": "25",
+  "note": "Butler (2025) Q_K, Mauna Loa (input)"
+ },
+ "butlerMLQmu": {
+  "value": 115.0,
+  "latex": "115",
+  "note": "Butler (2025) Q_mu, Mauna Loa (input)"
+ },
+ "butlerKIQK": {
+  "value": 425.0,
+  "latex": "425",
+  "note": "Butler (2025) Q_K, Kilauea (input)"
+ },
+ "butlerKIQmu": {
+  "value": 400.0,
+  "latex": "400",
+  "note": "Butler (2025) Q_mu, Kilauea (input)"
+ },
+ "partVpVs": {
+  "value": 1.75,
+  "latex": "1.75",
+  "note": "illustrative V_P/V_S for the weights (input)"
+ },
+ "texAspTub": {
+  "value": 0.1,
+  "latex": "0.1",
+  "note": "tubule aspect ratio (input)"
+ },
+ "texAspFilm": {
+  "value": 0.001,
+  "latex": "1\\times10^{-3}",
+  "note": "film aspect ratio (input)"
+ },
+ "texFilmPct": {
+  "value": 30.0,
+  "latex": "30",
+  "note": "share of melt in films [%] (input)"
+ },
+ "texPhiPct": {
+  "value": 2.0,
+  "latex": "2",
+  "note": "melt fraction for panel c [%] (input)"
+ },
+ "texSigma": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "ln-sd of pocket aspect ratio (input)"
+ },
+ "texLamLo": {
+  "value": 3.7,
+  "latex": "3.7",
+  "note": "Lambda range, low (input)"
+ },
+ "texLamHi": {
+  "value": 4.5,
+  "latex": "4.5",
+  "note": "Lambda range, high (input)"
+ },
+ "texGsPct": {
+  "value": 7.567656196818396,
+  "latex": "8",
+  "note": "drained shear softening at 2% melt, calibrated [%]"
+ },
+ "texGsUncalPct": {
+  "value": 42.567876182303465,
+  "latex": "43",
+  "note": "drained shear softening at 2% melt, n = 1.5 [%]"
+ },
+ "texGLo": {
+  "value": 0.9212181279378292,
+  "latex": "0.92",
+  "note": "G_sk/G_s at phi_ref, lowest of the three calibrated laws"
+ },
+ "texGHi": {
+  "value": 0.9399714114112094,
+  "latex": "0.94",
+  "note": "G_sk/G_s at phi_ref, highest of the three calibrated laws"
+ },
+ "texGSpreadFive": {
+  "value": 7.838444319881999,
+  "latex": "8",
+  "note": "spread of G_sk/G_s across laws at 5% melt [% of G_s]"
+ },
+ "texNKdKratio": {
+  "value": 1.6099787780179555,
+  "latex": "1.6",
+  "note": "bulk strength ratio, n_K doubled"
+ },
+ "texNKKRpct": {
+  "value": 2.5303132843085163,
+  "latex": "2.5",
+  "note": "drop in K_R when n_K doubled [%]"
+ },
+ "texUncalRatio": {
+  "value": 5.624974903088213,
+  "latex": "5.6",
+  "note": "uncalibrated/calibrated softening ratio"
+ },
+ "texQSSpread": {
+  "value": 1.4798508672995911,
+  "latex": "1.5",
+  "note": "max/min film Q_S peak across contiguity laws at 2%"
+ },
+ "texDecades": {
+  "value": 4.0578034682080935,
+  "latex": "4.1",
+  "note": "decades between tubule and film shear peaks"
+ },
+ "texGSpreadTwo": {
+  "value": 1.8753283473380233,
+  "latex": "1.9",
+  "note": "spread of G_sk/G_s across laws at phi_ref [% of G_s]"
+ },
+ "texLamBandTwo": {
+  "value": 1.5999999999999996,
+  "latex": "1.6",
+  "note": "Lambda-band width at phi_ref [% of G_s]"
+ },
+ "phaseDS": {
+  "value": 300.0,
+  "latex": "300",
+  "note": "entropy of melting [J/(kg K)] (input)"
+ },
+ "phaseTauMap": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "reaction time in the map [s] (input)"
+ },
+ "kernelMU": {
+  "value": 36.0,
+  "latex": "36",
+  "note": "disk-kernel benchmark unrelaxed modulus [GPa] (input)"
+ },
+ "kernelMR": {
+  "value": 30.0,
+  "latex": "30",
+  "note": "disk-kernel benchmark relaxed modulus [GPa] (input)"
+ },
+ "sigLo": {
+  "value": 0.5,
+  "latex": "0.5",
+  "note": "log-normal width, narrow (input)"
+ },
+ "sigHi": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "log-normal width, wide (input)"
+ },
+ "cMean": {
+  "value": 6.75,
+  "latex": "6.75",
+  "note": "lubrication prefactor with the mean aperture (4/3) alpha a"
+ },
+ "crackEps": {
+  "value": 0.1,
+  "latex": "0.1",
+  "note": "aligned crack density (input)"
+ },
+ "fabPhiRichPct": {
+  "value": 5.0,
+  "latex": "5",
+  "note": "melt-rich layer melt fraction [%] (input)"
+ },
+ "fabFreq": {
+  "value": 0.02,
+  "latex": "0.02",
+  "note": "frequency of the layering example [Hz] (input)"
+ },
+ "partFreq": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "Butler (2025) frequency [Hz] (input)"
+ },
+ "hawaiiTau": {
+  "value": 0.015915494309189534,
+  "latex": "0.02",
+  "note": "reaction time with its loss peak at the Butler frequency [s]"
+ },
+ "coFone": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "monitoring frequency 1 [Hz] (input)"
+ },
+ "coFtwo": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "monitoring frequency 2 [Hz] (input)"
+ },
+ "bulkSpacing": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "fracture spacing = 2 L [m] (input)"
+ },
+ "phaseTauLo": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "reaction time, short [s] (input)"
+ },
+ "phaseTauHi": {
+  "value": 1000.0,
+  "latex": "1000",
+  "note": "reaction time, long [s] (input)"
+ },
+ "clineJacksonPct": {
+  "value": 2.6,
+  "latex": "2.6",
+  "note": "Cline & Jackson (2016) melt fraction [%] (literature)"
+ },
+ "whmFalseRoot": {
+  "value": 0.07303096146779255,
+  "latex": "0.07",
+  "note": "disaggregation of the rejected WHM12 sign choices"
+ },
+ "patchyKGW": {
+  "value": 12.42,
+  "latex": "12.42",
+  "note": "Gassmann-Wood modulus, benchmark B5 [GPa] (input)"
+ },
+ "patchyKGH": {
+  "value": 14.137,
+  "latex": "14.137",
+  "note": "Gassmann-Hill modulus, benchmark B5 [GPa] (input)"
+ },
+ "phaseKU": {
+  "value": 125.0,
+  "latex": "125",
+  "note": "unrelaxed K [GPa] (input)"
+ },
+ "phaseWLK": {
+  "value": 15.0,
+  "latex": "15",
+  "note": "Weidner & Li (2021) K above ~1350 C [GPa] (approx. input)"
+ },
+ "phaseWLperiod": {
+  "value": 360.0,
+  "latex": "360",
+  "note": "Weidner & Li (2021) period [s] (input)"
+ },
+ "phaseWLKsd": {
+  "value": 15.0,
+  "latex": "15",
+  "note": "Weidner & Li (2021) Fig. 10 caption: uncertainty of K above ~1350 C [GPa] (input)"
+ },
+ "phaseWLKtext": {
+  "value": 11.0,
+  "latex": "11",
+  "note": "Weidner & Li (2021) text: K above 1350 C [GPa] (input)"
+ },
+ "phaseWLKtextSd": {
+  "value": 17.0,
+  "latex": "17",
+  "note": "Weidner & Li (2021) text: its uncertainty [GPa] (input)"
+ },
+ "phaseWLP": {
+  "value": 1.5,
+  "latex": "1.5",
+  "note": "Weidner & Li (2021) sample pressure [GPa] (input)"
+ },
+ "phaseWLgrain": {
+  "value": 5.0,
+  "latex": "5",
+  "note": "KLB-1 powder grain size [um] (input)"
+ },
+ "phaseWLtau": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "reaction time constant of KLB-1, upper bound [s] (literature)"
+ },
+ "phaseWLfacCap": {
+  "value": 1.9555555555555566,
+  "latex": "2.0",
+  "note": "factor on dv dphi/dT needed to reach the WL21 caption K"
+ },
+ "phaseWLfacText": {
+  "value": 2.763636363636365,
+  "latex": "2.8",
+  "note": "factor on dv dphi/dT needed to reach the WL21 text K"
+ },
+ "phaseWLsigCap": {
+  "value": 0.7543859649122813,
+  "latex": "0.75",
+  "note": "our isothermal K_R minus WL21 caption K, in their s.d."
+ },
+ "phaseWLsigText": {
+  "value": 0.90092879256966,
+  "latex": "0.90",
+  "note": "our isothermal K_R minus WL21 text K, in their s.d."
+ },
+ "phaseTauBoundLo": {
+  "value": 40000.0,
+  "latex": "4\\times10^{4}",
+  "note": "d^2-scaled reaction-time bound for the smaller mantle grain [s]"
+ },
+ "phaseTauBoundHi": {
+  "value": 3999999.999999999,
+  "latex": "4\\times10^{6}",
+  "note": "d^2-scaled reaction-time bound for the larger mantle grain [s]"
+ },
+ "phaseGrainLo": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "mantle grain size, small [mm] (assumed)"
+ },
+ "phaseGrainHi": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "mantle grain size, large [mm] (assumed)"
+ },
+ "phaseDphidT": {
+  "value": 0.003,
+  "latex": "3\\times10^{-3}",
+  "note": "d phi/dT [1/K] (input)"
+ },
+ "phaseDv": {
+  "value": 0.1,
+  "latex": "0.1",
+  "note": "fractional volume change of melting (input)"
+ },
+ "sqAspect": {
+  "value": 0.001,
+  "latex": "1\\times10^{-3}",
+  "note": "crack aspect ratio, squirt example (input)"
+ },
+ "sqAspectThin": {
+  "value": 0.1,
+  "latex": "0.1",
+  "note": "largest aspect ratio in Fig. 3c, thin-crack validity (input)"
+ },
+ "asthObsRatio": {
+  "value": 0.3,
+  "latex": "0.3",
+  "note": "Durek & Ekstrom (1995) bulk-to-shear dissipation ratio, asthenosphere (input)"
+ },
+ "asthRatioTol": {
+  "value": 2.0,
+  "latex": "2",
+  "note": "assumed factor of the plotted observation band (input)"
+ },
+ "asthQmu": {
+  "value": 70.0,
+  "latex": "70",
+  "note": "QL6 Q_mu at 80-220 km (input, Paper 1)"
+ },
+ "asthQKobs": {
+  "value": 0.004285714285714286,
+  "latex": "4.3\\times10^{-3}",
+  "note": "implied asthenospheric Q_K^-1 = ratio / Q_QL6"
+ },
+ "asthFlo": {
+  "value": 0.8,
+  "latex": "0.80",
+  "note": "band low [mHz] (radial modes, input [p2_asthenosphere])"
+ },
+ "asthFhi": {
+  "value": 5.0,
+  "latex": "5.0",
+  "note": "band high [mHz] (radial modes, input [p2_asthenosphere])"
+ },
+ "asthT": {
+  "value": 1600.0,
+  "latex": "1600",
+  "note": "temperature [K] (input [tides])"
+ },
+ "asthPGPa": {
+  "value": 4.7,
+  "latex": "4.7",
+  "note": "pressure [GPa] (input [jf10])"
+ },
+ "asthDmm": {
+  "value": 5.0,
+  "latex": "5",
+  "note": "grain size [mm] (input [jf10])"
+ },
+ "asthQSlo": {
+  "value": 54.2032514029487,
+  "latex": "54",
+  "note": "Paper-1 Q_S over the band, low (phi = 1%)"
+ },
+ "asthQShi": {
+  "value": 84.4224080267988,
+  "latex": "84",
+  "note": "Paper-1 Q_S over the band, high (phi = 1%)"
+ },
+ "asthTauLo": {
+  "value": 100.0,
+  "latex": "100",
+  "note": "reaction time, short [s] (input)"
+ },
+ "asthTauHi": {
+  "value": 1000.0,
+  "latex": "1000",
+  "note": "reaction time, long [s] (input)"
+ },
+ "asthPhaseRatioLo": {
+  "value": 2.725786851860538,
+  "latex": "2.7",
+  "note": "melting-freezing Q_K^-1/Q_S^-1 in band, lowest (tau 1e2-1e3 s)"
+ },
+ "asthPhaseRatioHi": {
+  "value": 25.139859480813964,
+  "latex": "25",
+  "note": "melting-freezing Q_K^-1/Q_S^-1 in band, highest"
+ },
+ "asthPhaseFactorLo": {
+  "value": 9.08595617286846,
+  "latex": "9",
+  "note": "lowest excess over the observed ratio"
+ },
+ "asthPhaseFactorHi": {
+  "value": 83.79953160271322,
+  "latex": "84",
+  "note": "highest excess over the observed ratio"
+ },
+ "asthTauShort": {
+  "value": 0.4356099030694608,
+  "latex": "0.4",
+  "note": "longest short reaction time admissible (x = 1) [s]"
+ },
+ "asthTauLong": {
+  "value": 18649.907912142942,
+  "latex": "1.9\\times10^{4}",
+  "note": "shortest long reaction time admissible (x = 1) [s]"
+ },
+ "asthXmaxShort": {
+  "value": 1.857968387304235,
+  "latex": "2",
+  "note": "max solidus volume fraction, tau = 100 s [%]"
+ },
+ "asthXmaxLong": {
+  "value": 5.903069337844772,
+  "latex": "6",
+  "note": "max solidus volume fraction, tau = 1000 s [%]"
+ },
+ "asthPhiOne": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "melt fraction, case 1 [%] (input)"
+ },
+ "asthPhiTwo": {
+  "value": 2.0,
+  "latex": "2",
+  "note": "melt fraction, case 2 [%] (input)"
+ },
+ "asthEtaLo": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "melt viscosity low [Pa s] (input)"
+ },
+ "asthEtaHi": {
+  "value": 100.0,
+  "latex": "100",
+  "note": "melt viscosity high [Pa s] (input)"
+ },
+ "asthSqRatioOne": {
+  "value": 0.023930806673438717,
+  "latex": "0.024",
+  "note": "film-squirt ratio at band centre, 1% melt, eta high"
+ },
+ "asthSqRatioTwo": {
+  "value": 0.042907934868552274,
+  "latex": "0.043",
+  "note": "film-squirt ratio at band centre, 2% melt, eta high"
+ },
+ "asthSqRatioLowEta": {
+  "value": 0.0008379152895465462,
+  "latex": "8.4\\times10^{-4}",
+  "note": "film-squirt ratio at band centre, 2% melt, eta low"
+ },
+ "asthSqPeakF": {
+  "value": 1.0,
+  "latex": "1.0",
+  "note": "film-squirt Q_K peak frequency, 2% melt, eta high [Hz]"
+ },
+ "asthSqQKTwo": {
+  "value": 0.005406141929592995,
+  "latex": "5.4\\times10^{-3}",
+  "note": "film-squirt peak Q_K^-1, 2% melt"
+ },
+ "asthSqShear": {
+  "value": 1.1280172204223724,
+  "latex": "1.1",
+  "note": "squirt shear loss / Paper-1 Q_S^-1 at band centre, 2% [%]"
+ },
+ "asthPhiNeeded": {
+  "value": NaN,
+  "latex": "\\text{none}",
+  "note": "melt fraction for the observed ratio (film squirt, eta high) [%]; nan: none in 0.2-8%"
+ },
+ "hawVpVsLo": {
+  "value": 1.7,
+  "latex": "1.7",
+  "note": "V_P/V_S range low (input)"
+ },
+ "hawVpVsHi": {
+  "value": 1.9,
+  "latex": "1.9",
+  "note": "V_P/V_S range high (input)"
+ },
+ "hawVpVsML": {
+  "value": 1.85,
+  "latex": "1.85",
+  "note": "Butler (2025) V_P/V_S, Mauna Loa (quoted from Lin et al. 2014)"
+ },
+ "hawVpVsKIlo": {
+  "value": 1.7,
+  "latex": "1.70",
+  "note": "Butler (2025) V_P/V_S, Kilauea, low"
+ },
+ "hawVpVsKIhi": {
+  "value": 1.75,
+  "latex": "1.75",
+  "note": "Butler (2025) V_P/V_S, Kilauea, high"
+ },
+ "hawShareMLlo": {
+  "value": 85.56372367546166,
+  "latex": "86",
+  "note": "ML bulk share at V_P/V_S low [%]"
+ },
+ "hawShareMLhi": {
+  "value": 88.44298100334743,
+  "latex": "88",
+  "note": "ML bulk share at V_P/V_S high [%]"
+ },
+ "hawShareKIlo": {
+  "value": 52.31581766777804,
+  "latex": "52",
+  "note": "KI bulk share at V_P/V_S low [%]"
+ },
+ "hawShareKIhi": {
+  "value": 61.8262363046755,
+  "latex": "62",
+  "note": "KI bulk share at V_P/V_S high [%]"
+ },
+ "hawShareMLobs": {
+  "value": 87.80983533150743,
+  "latex": "88",
+  "note": "ML bulk share at Butler's V_P/V_S [%]"
+ },
+ "hawShareKIobsLo": {
+  "value": 52.31581766777804,
+  "latex": "52",
+  "note": "KI bulk share at Butler's V_P/V_S, low [%]"
+ },
+ "hawShareKIobsHi": {
+  "value": 55.00170222363381,
+  "latex": "55",
+  "note": "KI bulk share at Butler's V_P/V_S, high [%]"
+ },
+ "hawBandLo": {
+  "value": 3.0,
+  "latex": "3",
+  "note": "Butler Q_K contrast band low [Hz] (input)"
+ },
+ "hawBandHi": {
+  "value": 25.0,
+  "latex": "25",
+  "note": "Butler Q_K contrast band high [Hz] (input)"
+ },
+ "hawMeasLo": {
+  "value": 2.0,
+  "latex": "2",
+  "note": "Butler analysed band low [Hz] (input)"
+ },
+ "hawMeasHi": {
+  "value": 35.0,
+  "latex": "35",
+  "note": "Butler analysed band high [Hz] (input)"
+ },
+ "hawTarget": {
+  "value": 0.04,
+  "latex": "0.040",
+  "note": "target Q_K^-1 = 1/Q_K(ML)"
+ },
+ "hawObsShearRatio": {
+  "value": 0.21739130434782608,
+  "latex": "0.22",
+  "note": "observed Q_S^-1/Q_K^-1 at ML = Q_K/Q_mu"
+ },
+ "hawQPML": {
+  "value": 35.965413259012195,
+  "latex": "36",
+  "note": "Butler's measured Q_P at ML, recovered from his Q_K, Q_mu (his eq. 2)"
+ },
+ "hawQPKI": {
+  "value": 413.4219846080502,
+  "latex": "413",
+  "note": "Butler's measured Q_P at KI, recovered from his Q_K, Q_mu"
+ },
+ "hawQSQPML": {
+  "value": 3.1975164353542738,
+  "latex": "3.2",
+  "note": "Q_S/Q_P at ML (Butler's measured values)"
+ },
+ "hawQSQPKI": {
+  "value": 0.9675344197750512,
+  "latex": "0.97",
+  "note": "Q_S/Q_P at KI (Butler's measured values)"
+ },
+ "hawWsqPclose": {
+  "value": 3.720206631910796,
+  "latex": "3.7",
+  "note": "water squirt: crack-closure pressure (Walsh 1965) at the minimum strength [MPa]"
+ },
+ "hawWsqdVS": {
+  "value": 1.6196361529430492,
+  "latex": "1.6",
+  "note": "water squirt: V_S reduction at 10 Hz relative to the tomographic frame [%]"
+ },
+ "hawWsqVpVs": {
+  "value": 1.8453278020784576,
+  "latex": "1.85",
+  "note": "water squirt: V_P/V_S at 10 Hz, minimum strength"
+ },
+ "hawGsqPclose": {
+  "value": 2.611404814391937,
+  "latex": "2.6",
+  "note": "gas squirt: crack-closure pressure (Walsh 1965) at the minimum strength [MPa]"
+ },
+ "hawGsqdVS": {
+  "value": 1.2612728960908814,
+  "latex": "1.3",
+  "note": "gas squirt: V_S reduction at 10 Hz relative to the tomographic frame [%]"
+ },
+ "hawGsqVpVs": {
+  "value": 1.8332203787874761,
+  "latex": "1.83",
+  "note": "gas squirt: V_P/V_S at 10 Hz, minimum strength"
+ },
+ "hawPeffHydro": {
+  "value": 147.15,
+  "latex": "147",
+  "note": "effective pressure at 7.5 km with hydrostatic pore water [MPa]"
+ },
+ "hawAlphaClose": {
+  "value": 0.0014424353271284224,
+  "latex": "1.4\\times10^{-3}",
+  "note": "aspect ratio closed at that effective pressure"
+ },
+ "hawNevents": {
+  "value": 4.0,
+  "latex": "4",
+  "note": "earthquakes per band at Mauna Loa (Butler 2025), event-limited n_eff"
+ },
+ "hawPatchyMax": {
+  "value": 0.0020122284286913155,
+  "latex": "2.0\\times10^{-3}",
+  "note": "patchy gas: largest peak Q_K^-1"
+ },
+ "hawPatchyFrac": {
+  "value": 5.030571071728289,
+  "latex": "5.0",
+  "note": "patchy gas: largest peak / target [%]"
+ },
+ "hawPatchySg": {
+  "value": 26.85795883818438,
+  "latex": "27",
+  "note": "patchy gas: saturation of the largest peak [%]"
+ },
+ "hawPatchyTau": {
+  "value": 0.027488487139748205,
+  "latex": "0.027",
+  "note": "patchy gas: tau for the peak at 10 Hz [s]"
+ },
+ "hawZetaJ": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "Johnson zeta_J (input)"
+ },
+ "hawWsqEps": {
+  "value": 0.03001656013186176,
+  "latex": "0.030",
+  "note": "water squirt: minimum crack density"
+ },
+ "hawWsqAsp": {
+  "value": 3.64672610947032e-05,
+  "latex": "3.6\\times10^{-5}",
+  "note": "water squirt: crack aspect ratio for the peak at 10 Hz"
+ },
+ "hawWsqShear": {
+  "value": 0.18121487338545791,
+  "latex": "0.18",
+  "note": "water squirt: own Q_S^-1/Q_K^-1 at 10 Hz (minimum strength)"
+ },
+ "hawWsqShearPct": {
+  "value": 83.35884175731064,
+  "latex": "83",
+  "note": "water squirt: own shear loss as % of Butler's ML Q_mu^-1"
+ },
+ "hawGsqEps": {
+  "value": 0.022800672483751117,
+  "latex": "0.023",
+  "note": "gas squirt: minimum crack density"
+ },
+ "hawGsqAsp": {
+  "value": 2.559825047714693e-05,
+  "latex": "2.6\\times10^{-5}",
+  "note": "gas squirt: crack aspect ratio for the peak at 10 Hz"
+ },
+ "hawGsqShear": {
+  "value": 0.13887473274586534,
+  "latex": "0.14",
+  "note": "gas squirt: own Q_S^-1/Q_K^-1 at 10 Hz (minimum strength)"
+ },
+ "hawGsqShearPct": {
+  "value": 63.88237706309806,
+  "latex": "64",
+  "note": "gas squirt: own shear loss as % of Butler's ML Q_mu^-1"
+ },
+ "hawMeltX": {
+  "value": 8.447114960196146,
+  "latex": "8.4",
+  "note": "melting-freezing: minimum solidus volume fraction [%]"
+ },
+ "hawFilmDisagg": {
+  "value": 23.801869247692608,
+  "latex": "24",
+  "note": "disaggregation melt fraction of the equilibrium contiguity [%]"
+ },
+ "hawMeltTau": {
+  "value": 0.016564870183202136,
+  "latex": "0.017",
+  "note": "melting-freezing: tau for the peak at 10 Hz [s]"
+ },
+ "hawMeltTauFast": {
+  "value": 0.001286714524911731,
+  "latex": "1.3\\times10^{-3}",
+  "note": "melting-freezing, x = 1: fast branch tau [s]"
+ },
+ "hawMeltTauSlow": {
+  "value": 0.3909252101434589,
+  "latex": "0.39",
+  "note": "melting-freezing, x = 1: slow branch tau [s]"
+ },
+ "hawMeltRatioFast": {
+  "value": 8.16777228759959,
+  "latex": "8.2",
+  "note": "Q_K^-1(25)/Q_K^-1(3), fast branch"
+ },
+ "hawMeltRatioSlow": {
+  "value": 0.12432300135072316,
+  "latex": "0.12",
+  "note": "Q_K^-1(25)/Q_K^-1(3), slow branch"
+ },
+ "hawDebyeLo": {
+  "value": 0.5504590171554545,
+  "latex": "0.55",
+  "note": "single relaxation peaked at 10 Hz: Q(3 Hz)/Q(10 Hz)"
+ },
+ "hawDebyeHi": {
+  "value": 0.6896548447068244,
+  "latex": "0.69",
+  "note": "single relaxation peaked at 10 Hz: Q(25 Hz)/Q(10 Hz)"
+ },
+ "hawPatchyHiW": {
+  "value": 0.8348391470803233,
+  "latex": "0.83",
+  "note": "patchy peaked at 10 Hz: Q(25 Hz)/Q(10 Hz)"
+ },
+ "hawFilmMax": {
+  "value": 0.04226143765917707,
+  "latex": "0.042",
+  "note": "film melt squirt: largest peak Q_K^-1"
+ },
+ "hawFilmFrac": {
+  "value": 105.65359414794268,
+  "latex": "106",
+  "note": "film melt squirt: largest peak / target [%]"
+ },
+ "hawFilmPhi": {
+  "value": 19.296525897488333,
+  "latex": "19",
+  "note": "film melt squirt: least melt fraction reaching the target (or of the largest peak if unreachable) [%]"
+ },
+ "hawFilmReach": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "film melt squirt reaches the ML target (1) or not (0)"
+ },
+ "hawFilmShear": {
+  "value": 0.2271721034408003,
+  "latex": "0.23",
+  "note": "film melt squirt: own Q_S^-1/Q_K^-1"
+ },
+ "hawFilmLo": {
+  "value": 0.9243017169991625,
+  "latex": "0.92",
+  "note": "film squirt peaked at 10 Hz: Q(3)/Q(10)"
+ },
+ "hawFilmHi": {
+  "value": 0.9531990919073213,
+  "latex": "0.95",
+  "note": "film squirt peaked at 10 Hz: Q(25)/Q(10)"
+ },
+ "hawFilmAsp": {
+  "value": 0.0015330783095437017,
+  "latex": "1.5\\times10^{-3}",
+  "note": "film aspect ratio for the peak at 10 Hz"
+ },
+ "hawEtaMelt": {
+  "value": 30.0,
+  "latex": "30",
+  "note": "basaltic melt viscosity (input)"
+ },
+ "coPhi": {
+  "value": 37.0,
+  "latex": "37",
+  "note": "aquifer porosity [%] (input)"
+ },
+ "coPerm": {
+  "value": 2e-12,
+  "latex": "2\\times10^{-12}",
+  "note": "aquifer permeability [m^2] (input)"
+ },
+ "coPatch": {
+  "value": 0.8,
+  "latex": "0.8",
+  "note": "patch period [m] (input)"
+ },
+ "coPatchyQKone": {
+  "value": 0.01297466733306054,
+  "latex": "0.013",
+  "note": "patchy (exact periodic patches): max Q_K^-1 at 1 Hz"
+ },
+ "coPatchySone": {
+  "value": 16.666666666666664,
+  "latex": "17",
+  "note": "patchy (exact): CO2 saturation of the 1 Hz maximum [%]"
+ },
+ "coPatchyQKten": {
+  "value": 0.11724695562077775,
+  "latex": "0.12",
+  "note": "patchy (exact periodic patches): max Q_K^-1 at 10 Hz"
+ },
+ "coPatchySten": {
+  "value": 16.666666666666664,
+  "latex": "17",
+  "note": "patchy (exact): CO2 saturation of the 10 Hz maximum [%]"
+ },
+ "coSquote": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "CO2 saturation at which V_P drops are quoted [%] (input)"
+ },
+ "geoSpacing": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "geothermal fracture spacing = 2 L [m] (input)"
+ },
+ "hawEpsRef": {
+  "value": 0.1,
+  "latex": "0.1",
+  "note": "reference crack density for the branches (input)"
+ },
+ "hawFitLo": {
+  "value": 3.0,
+  "latex": "3",
+  "note": "fit band low [Hz] (input)"
+ },
+ "hawFitHi": {
+  "value": 17.0,
+  "latex": "17",
+  "note": "fit band high [Hz] (input)"
+ },
+ "hawFitWideHi": {
+  "value": 25.0,
+  "latex": "25",
+  "note": "sensitivity band high [Hz] (input)"
+ },
+ "hawCorrHz": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "correlation length for n_eff [Hz] (input)"
+ },
+ "hawCorrAlt": {
+  "value": 2.0,
+  "latex": "2",
+  "note": "alternative correlation length [Hz] (input)"
+ },
+ "hawDQK": {
+  "value": 5.0,
+  "latex": "5",
+  "note": "digitizing error of Q_K (input, from the digitizer)"
+ },
+ "hawDQmu": {
+  "value": 7.0,
+  "latex": "7",
+  "note": "digitizing error of Q_mu (input, from the digitizer)"
+ },
+ "hawQframe": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "censoring level: ML Q_K curve on the frame line (input)"
+ },
+ "hawDAICexcl": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "dAIC above which a model is called excluded (input)"
+ },
+ "hawDigWin": {
+  "value": 0.5,
+  "latex": "0.5",
+  "note": "half-width of the window for the digitized 10 Hz values [Hz] (input)"
+ },
+ "hawDigDF": {
+  "value": 0.25,
+  "latex": "0.25",
+  "note": "spacing of the digitized curves [Hz]"
+ },
+ "hawEpsMax": {
+  "value": 0.3,
+  "latex": "0.3",
+  "note": "largest crack density allowed in the fit (input)"
+ },
+ "hawPhiMaxPct": {
+  "value": 20.0,
+  "latex": "20",
+  "note": "largest melt fraction allowed for film squirt [%] (input)"
+ },
+ "hawDigRmsA": {
+  "value": 1.71,
+  "latex": "1.7",
+  "note": "rms of a linear-in-Q axis at the gridlines, panel A [px]"
+ },
+ "hawDigRmsB": {
+  "value": 0.88,
+  "latex": "0.9",
+  "note": "rms of a linear-in-Q axis at the gridlines, panel B [px]"
+ },
+ "hawDigSqrtMin": {
+  "value": 31.1,
+  "latex": "31",
+  "note": "rms of a sqrt(Q) axis at the gridlines, smaller panel [px]"
+ },
+ "hawDigQpx": {
+  "value": 2.94,
+  "latex": "2.9",
+  "note": "Q per pixel (both panels)"
+ },
+ "hawDigCyan": {
+  "value": 643.6,
+  "latex": "644",
+  "note": "Butler's Q_mu = 650 line read back"
+ },
+ "hawDigRedA": {
+  "value": 494.5,
+  "latex": "494",
+  "note": "red reference line (nominal 500) read back"
+ },
+ "hawDigRedB": {
+  "value": 293.6,
+  "latex": "294",
+  "note": "red reference line (nominal 300) read back"
+ },
+ "hawRefCyan": {
+  "value": 650.0,
+  "latex": "650",
+  "note": "Butler's cyan Q_mu line (stated value)"
+ },
+ "hawRefRedA": {
+  "value": 500.0,
+  "latex": "500",
+  "note": "red line of panel A (gridline value)"
+ },
+ "hawRefRedB": {
+  "value": 300.0,
+  "latex": "300",
+  "note": "red line of panel B (gridline value)"
+ },
+ "hawDigMLQK": {
+  "value": 38.980000000000004,
+  "latex": "39",
+  "note": "digitized ML Q_K, mean over 9.5-10.5 Hz"
+ },
+ "hawDigMLQmu": {
+  "value": 120.9,
+  "latex": "121",
+  "note": "digitized ML Q_mu, mean over 9.5-10.5 Hz"
+ },
+ "hawDigKIQK": {
+  "value": 407.66,
+  "latex": "408",
+  "note": "digitized KI Q_K, mean over 9.5-10.5 Hz"
+ },
+ "hawDigKIQmu": {
+  "value": 423.0,
+  "latex": "423",
+  "note": "digitized KI Q_mu, mean over 9.5-10.5 Hz"
+ },
+ "hawDigShareML": {
+  "value": 80.08910228885294,
+  "latex": "80",
+  "note": "ML bulk share from the digitized 10 Hz values [%]"
+ },
+ "hawDigShareKI": {
+  "value": 57.36835947635951,
+  "latex": "57",
+  "note": "KI bulk share from the digitized 10 Hz values [%]"
+ },
+ "hawNeffML": {
+  "value": 13.5,
+  "latex": "14",
+  "note": "MaunaLoa: effective number of independent points (primary)"
+ },
+ "hawNML": {
+  "value": 50.0,
+  "latex": "50",
+  "note": "MaunaLoa: number of digitized points in the fit (primary)"
+ },
+ "hawAcfML": {
+  "value": 1.25,
+  "latex": "1.2",
+  "note": "MaunaLoa: residual autocorrelation length of the power-law fit [Hz]"
+ },
+ "hawAlphaML": {
+  "value": 0.7861574026421511,
+  "latex": "0.79",
+  "note": "MaunaLoa: power-law exponent, primary band"
+ },
+ "hawAlphaMLwide": {
+  "value": 0.9743743145509072,
+  "latex": "0.97",
+  "note": "MaunaLoa: power-law exponent, 3-25 Hz"
+ },
+ "hawConstML": {
+  "value": 17.255922634046044,
+  "latex": "17",
+  "note": "MaunaLoa: dAIC of constant Q_K (primary)"
+ },
+ "hawConstMLwide": {
+  "value": 41.86015373767271,
+  "latex": "42",
+  "note": "MaunaLoa: dAIC of constant Q_K (3-25 Hz)"
+ },
+ "hawConstMLtwo": {
+  "value": 7.627961317023021,
+  "latex": "7.6",
+  "note": "MaunaLoa: dAIC of constant Q_K, 2 Hz correlation"
+ },
+ "hawConstMLev": {
+  "value": 3.7054585582358657,
+  "latex": "3.7",
+  "note": "MaunaLoa: dAIC of constant Q_K, n_eff = number of events"
+ },
+ "hawFilmMLev": {
+  "value": 2.684761075440748,
+  "latex": "2.7",
+  "note": "MaunaLoa: dAIC of film squirt, n_eff = number of events"
+ },
+ "hawPatchyMLev": {
+  "value": 20.163405472593933,
+  "latex": "20",
+  "note": "MaunaLoa: dAIC of patchy gas, n_eff = number of events"
+ },
+ "hawMisfitPowML": {
+  "value": 1.199521630290956,
+  "latex": "1.2",
+  "note": "MaunaLoa: rms misfit factor of the power law"
+ },
+ "hawPowAICML": {
+  "value": 0.0,
+  "latex": "0.0",
+  "note": "MaunaLoa: dAIC of the power law"
+ },
+ "hawNeffKI": {
+  "value": 14.0,
+  "latex": "14",
+  "note": "Kilauea: effective number of independent points (primary)"
+ },
+ "hawNKI": {
+  "value": 56.0,
+  "latex": "56",
+  "note": "Kilauea: number of digitized points in the fit (primary)"
+ },
+ "hawAcfKI": {
+  "value": 1.25,
+  "latex": "1.2",
+  "note": "Kilauea: residual autocorrelation length of the power-law fit [Hz]"
+ },
+ "hawAlphaKI": {
+  "value": 0.7174609323287533,
+  "latex": "0.72",
+  "note": "Kilauea: power-law exponent, primary band"
+ },
+ "hawAlphaKIwide": {
+  "value": 0.4649040767986658,
+  "latex": "0.46",
+  "note": "Kilauea: power-law exponent, 3-25 Hz"
+ },
+ "hawConstKI": {
+  "value": 11.039958032979253,
+  "latex": "11",
+  "note": "Kilauea: dAIC of constant Q_K (primary)"
+ },
+ "hawConstKIwide": {
+  "value": 10.050503000451009,
+  "latex": "10",
+  "note": "Kilauea: dAIC of constant Q_K (3-25 Hz)"
+ },
+ "hawConstKItwo": {
+  "value": 4.519979016489627,
+  "latex": "4.5",
+  "note": "Kilauea: dAIC of constant Q_K, 2 Hz correlation"
+ },
+ "hawConstKIev": {
+  "value": 1.7257022951369292,
+  "latex": "1.7",
+  "note": "Kilauea: dAIC of constant Q_K, n_eff = number of events"
+ },
+ "hawFilmKIev": {
+  "value": 0.7360478242153485,
+  "latex": "0.74",
+  "note": "Kilauea: dAIC of film squirt, n_eff = number of events"
+ },
+ "hawPatchyKIev": {
+  "value": 7.675212836035761,
+  "latex": "7.7",
+  "note": "Kilauea: dAIC of patchy gas, n_eff = number of events"
+ },
+ "hawMisfitPowKI": {
+  "value": 1.3519051007626146,
+  "latex": "1.4",
+  "note": "Kilauea: rms misfit factor of the power law"
+ },
+ "hawPowAICKI": {
+  "value": 1.3281637723460022,
+  "latex": "1.3",
+  "note": "Kilauea: dAIC of the power law"
+ },
+ "hawPatchyFitML": {
+  "value": 68.05149347000453,
+  "latex": "68",
+  "note": "ML: dAIC patchy (primary)"
+ },
+ "hawPatchyFitMLwide": {
+  "value": 107.819291145292,
+  "latex": "108",
+  "note": "ML: dAIC patchy (3-25 Hz)"
+ },
+ "hawFilmFitML": {
+  "value": 9.061068629612526,
+  "latex": "9.06",
+  "note": "ML: dAIC film squirt (primary)"
+ },
+ "hawFilmFitMLwide": {
+  "value": 25.022237106010007,
+  "latex": "25.0",
+  "note": "ML: dAIC film squirt (3-25 Hz)"
+ },
+ "hawFilmFitMLshear": {
+  "value": 1.1274891788339003,
+  "latex": "1.1",
+  "note": "ML: film squirt own Q_S^-1 / observed (median)"
+ },
+ "hawSglAICLo": {
+  "value": 1.3078228108188137,
+  "latex": "1.3",
+  "note": "ML: dAIC of single-relaxation candidates, low"
+ },
+ "hawSglAICHi": {
+  "value": 1.3411129387651242,
+  "latex": "1.3",
+  "note": "ML: dAIC of single-relaxation candidates, high"
+ },
+ "hawSglAICwideHi": {
+  "value": 0.18246677105060805,
+  "latex": "0.2",
+  "note": "ML: dAIC of single-relaxation candidates, 3-25 Hz, high"
+ },
+ "hawSglPeakLo": {
+  "value": 0.47487867177605436,
+  "latex": "0.47",
+  "note": "ML: peak frequency of the single-relaxation fits, low [Hz]"
+ },
+ "hawSglPeakHi": {
+  "value": 0.8547856836536766,
+  "latex": "0.85",
+  "note": "ML: peak frequency of the single-relaxation fits, high [Hz]"
+ },
+ "hawSglCensLo": {
+  "value": 11.069586762861306,
+  "latex": "11",
+  "note": "ML: Q_K of the single-relaxation fits where the curve is on the frame, low"
+ },
+ "hawSglCensHi": {
+  "value": 14.401320216082944,
+  "latex": "14",
+  "note": "ML: same, high"
+ },
+ "hawCensFLo": {
+  "value": 3.5,
+  "latex": "3.5",
+  "note": "ML: censored band low [Hz]"
+ },
+ "hawCensFHi": {
+  "value": 4.5,
+  "latex": "4.5",
+  "note": "ML: censored band high [Hz]"
+ },
+ "hawMeltTauFitML": {
+  "value": 0.4370042222433692,
+  "latex": "0.44",
+  "note": "ML: fitted reaction time [s]"
+ },
+ "hawWsqShearFit": {
+  "value": 0.6640027227450299,
+  "latex": "0.66",
+  "note": "ML: water squirt own Q_S^-1 / observed (median)"
+ },
+ "hawWsqShearFitMax": {
+  "value": 0.7991178903433139,
+  "latex": "0.799",
+  "note": "ML: water squirt own Q_S^-1 / observed (max)"
+ },
+ "hawGsqShearFit": {
+  "value": 0.5424288724501701,
+  "latex": "0.54",
+  "note": "ML: gas squirt own Q_S^-1 / observed (median)"
+ },
+ "hawGsqShearFitMax": {
+  "value": 0.6526810228281066,
+  "latex": "0.65",
+  "note": "ML: gas squirt own Q_S^-1 / observed (max)"
+ },
+ "hawKIcandMax": {
+  "value": 3.793922911088707,
+  "latex": "3.8",
+  "note": "KI: largest dAIC among the candidates other than patchy saturation (primary)"
+ },
+ "hawPatchyFitKI": {
+  "value": 26.863244926125166,
+  "latex": "27",
+  "note": "KI: dAIC patchy (primary)"
+ },
+ "hawPatchyTwoMin": {
+  "value": 13.431622463062583,
+  "latex": "13",
+  "note": "smallest dAIC of patchy saturation with a 2 Hz correlation length"
+ },
+ "hawKIwideWsq": {
+  "value": 12.731489136707161,
+  "latex": "12.7",
+  "note": "KI: dAIC water squirt, 3-25 Hz"
+ },
+ "hawKIwideGsq": {
+  "value": 13.463577250675787,
+  "latex": "13.5",
+  "note": "KI: dAIC gas squirt, 3-25 Hz"
+ },
+ "hawKIshearMax": {
+  "value": 0.44315047315267037,
+  "latex": "0.44",
+  "note": "KI: largest squirt own Q_S^-1 / observed (median)"
+ },
+ "hawTwoMax": {
+  "value": 7.627961317023021,
+  "latex": "7.6",
+  "note": "largest dAIC of any model other than patchy saturation with a 2 Hz correlation length"
+ },
+ "coVPuniTen": {
+  "value": 22.98121869256179,
+  "latex": "23",
+  "note": "V_P drop at 10% CO2, uniform [%]"
+ },
+ "coVPpatTen": {
+  "value": 21.91866922197829,
+  "latex": "22",
+  "note": "V_P drop at 10% CO2, patchy (exact) 10 Hz [%]"
+ },
+ "coVPpatFull": {
+  "value": 32.7040090518587,
+  "latex": "33",
+  "note": "largest V_P drop, patchy (exact) 10 Hz [%]"
+ },
+ "coVPfull": {
+  "value": 32.7040090518587,
+  "latex": "33",
+  "note": "V_P drop at full CO2 saturation [%]"
+ },
+ "coJohnsonErr": {
+  "value": 11.374445687552836,
+  "latex": "11",
+  "note": "max |Q_Johnson/Q_exact - 1| where Q > peak/10 [%]"
+ },
+ "coKc": {
+  "value": 0.081,
+  "latex": "0.081",
+  "note": "CO2 bulk modulus [GPa] (input)"
+ },
+ "coKw": {
+  "value": 2.305,
+  "latex": "2.31",
+  "note": "water bulk modulus [GPa] (input)"
+ },
+ "geoP": {
+  "value": 25.0,
+  "latex": "25",
+  "note": "isobar [MPa] (input)"
+ },
+ "geoTlo": {
+  "value": 550.0,
+  "latex": "550",
+  "note": "temperature range low [K] (input)"
+ },
+ "geoThi": {
+  "value": 800.0,
+  "latex": "800",
+  "note": "temperature range high [K] (input)"
+ },
+ "geoTpc": {
+  "value": 657.5,
+  "latex": "658",
+  "note": "pseudo-critical temperature (max c_p, IAPWS-95) [K]"
+ },
+ "geoKfRatio": {
+  "value": 31.296920021242272,
+  "latex": "31",
+  "note": "liquid/supercritical fluid modulus ratio"
+ },
+ "geoEtaRatio": {
+  "value": 3.162338292211377,
+  "latex": "3.2",
+  "note": "liquid/supercritical viscosity ratio"
+ },
+ "geoKfLiq": {
+  "value": 1.0221317231828615,
+  "latex": "1.0",
+  "note": "fluid modulus at T low [GPa]"
+ },
+ "geoKfSup": {
+  "value": 0.032659179321451,
+  "latex": "0.033",
+  "note": "fluid modulus at T high [GPa]"
+ },
+ "geoPerm": {
+  "value": 1e-14,
+  "latex": "1\\times10^{-14}",
+  "note": "fracture-crust permeability [m^2] (input)"
+ },
+ "geoQKliqTen": {
+  "value": 0.048392637787941666,
+  "latex": "0.048",
+  "note": "Q_K^-1 at 10 Hz, liquid"
+ },
+ "geoQKsupTen": {
+  "value": 0.0007070640039957516,
+  "latex": "7.1\\times10^{-4}",
+  "note": "Q_K^-1 at 10 Hz, supercritical"
+ },
+ "geoDropTen": {
+  "value": 68.44166513139655,
+  "latex": "68",
+  "note": "Q_K^-1 drop factor at 10 Hz"
+ },
+ "geoDropOne": {
+  "value": 26.078596783212607,
+  "latex": "26",
+  "note": "Q_K^-1 drop factor at 1 Hz"
+ },
+ "geoVPdropTen": {
+  "value": 4.495517134839766,
+  "latex": "4.5",
+  "note": "V_P drop at 10 Hz [%]"
+ },
+ "geoIsoDrop": {
+  "value": 78.35848093344647,
+  "latex": "78",
+  "note": "Q_K^-1 drop factor at 10 Hz, isothermal pore fluid"
+ },
+ "geoIsoDip": {
+  "value": 27.166883979365846,
+  "latex": "27",
+  "note": "isothermal: Q_K^-1(supercritical end)/minimum near T_pc"
+ },
+ "geoIsoTmin": {
+  "value": 657.5,
+  "latex": "658",
+  "note": "isothermal: temperature of the Q_K^-1 minimum [K]"
+ },
+ "geoCpCvMax": {
+  "value": 18.52715235310507,
+  "latex": "19",
+  "note": "largest c_p/c_v on the isobar"
+ },
+ "geoPdeep": {
+  "value": 35.0,
+  "latex": "35",
+  "note": "deeper isobar [MPa] (input)"
+ },
+ "geoDeepDrop": {
+  "value": 45.17352997329251,
+  "latex": "45",
+  "note": "Q_K^-1 drop factor at 10 Hz, deeper isobar, adiabatic"
+ },
+ "geoDeepDropIso": {
+  "value": 66.4129581636091,
+  "latex": "66",
+  "note": "Q_K^-1 drop factor at 10 Hz, deeper isobar, isothermal"
+ },
+ "mushRedLo": {
+  "value": 20.0,
+  "latex": "20",
+  "note": "observed isotropic V_S reduction, Wu et al. 2023 [%] (input)"
+ },
+ "mushRedHi": {
+  "value": 30.0,
+  "latex": "30",
+  "note": "observed isotropic V_S reduction, Maguire et al. 2022 [%] (input)"
+ },
+ "mushRA": {
+  "value": 20.0,
+  "latex": "20",
+  "note": "observed radial anisotropy [%] (input)"
+ },
+ "mushPhiLoTwenty": {
+  "value": 2.5,
+  "latex": "2.5",
+  "note": "implied melt at 20% reduction, softest texture [%]"
+ },
+ "mushPhiHiTwenty": {
+  "value": 16.0,
+  "latex": "16",
+  "note": "implied melt at 20% reduction, stiffest texture [%]"
+ },
+ "mushPhiLoThirty": {
+  "value": 3.9,
+  "latex": "3.9",
+  "note": "implied melt at 30% reduction, softest texture [%]"
+ },
+ "mushPhiHiThirty": {
+  "value": 20.700000000000003,
+  "latex": "21",
+  "note": "implied melt at 30% reduction, stiffest texture [%]"
+ },
+ "mushCrackMaxRed": {
+  "value": 14.355743048901648,
+  "latex": "14",
+  "note": "aligned cracks: max V_S reduction on the 20% anisotropy locus [%]"
+ },
+ "mushSqrtDis": {
+  "value": 16.0,
+  "latex": "16",
+  "note": "square-root law disaggregation (psi = 0) at 30 deg [%]"
+ },
+ "mushZeta": {
+  "value": 0.9,
+  "latex": "0.9",
+  "note": "aligned share of the crack population (prototype value)"
+ },
+ "mushRAtol": {
+  "value": 2.0,
+  "latex": "2",
+  "note": "tolerance on the anisotropy [%] (input)"
+ },
+ "mushGmax": {
+  "value": 0.26302679918953814,
+  "latex": "0.26",
+  "note": "stiffest sill G/G_s that can give 20% anisotropy"
+ },
+ "mushPhiSillEq": {
+  "value": 23.63902293198068,
+  "latex": "23.6",
+  "note": "sill melt fraction for G_max, equilibrium closure [%]"
+ },
+ "mushPhiSillPow": {
+  "value": 28.021207472512224,
+  "latex": "28",
+  "note": "sill melt fraction for G_max, power closure [%]"
+ },
+ "mushFminTwenty": {
+  "value": 20.0,
+  "latex": "20",
+  "note": "least sill volume fraction meeting 20% + 20% [%]"
+ },
+ "mushFminThirty": {
+  "value": 50.0,
+  "latex": "50",
+  "note": "least sill volume fraction meeting 20% + 30% [%]"
+ },
+ "mushBulkTwenty": {
+  "value": 4.753343153265761,
+  "latex": "4.8",
+  "note": "least bulk melt, 20% anisotropy + 20% reduction [%]"
+ },
+ "mushBulkThirty": {
+  "value": 11.81951146599034,
+  "latex": "12",
+  "note": "least bulk melt, 20% anisotropy + 30% reduction [%]"
+ },
+ "hawVP": {
+  "value": 7.25,
+  "latex": "7.25",
+  "note": "V_P at 6-9 km beneath the summits [km/s] (input, Lin et al. 2014)"
+ },
+ "hawRho": {
+  "value": 3000.0,
+  "latex": "3000",
+  "note": "density at 6-9 km [kg/m3] (input)"
+ },
+ "hawPhiPct": {
+  "value": 3.0,
+  "latex": "3",
+  "note": "porosity at 6-9 km [%] (input, inferred from density)"
+ },
+ "hawKs": {
+  "value": 110.0,
+  "latex": "110",
+  "note": "grain K_s [GPa] (input)"
+ },
+ "hawGs": {
+  "value": 57.0,
+  "latex": "57",
+  "note": "grain G_s [GPa] (input)"
+ },
+ "hawKdry": {
+  "value": 94.6399177700055,
+  "latex": "95",
+  "note": "drained K of the Hawaiian frame, Gassmann inversion [GPa]"
+ },
+ "hawGdry": {
+  "value": 46.07377647918188,
+  "latex": "46",
+  "note": "drained G of the Hawaiian frame = rho V_S^2 [GPa]"
+ },
+ "hawKw": {
+  "value": 2.71,
+  "latex": "2.7",
+  "note": "pore water K_f at 6-9 km [GPa] (input)"
+ },
+ "hawKg": {
+  "value": 0.44,
+  "latex": "0.44",
+  "note": "exsolved CO2 K_f at 6-9 km [GPa] (input)"
+ },
+ "hawPerm": {
+  "value": 1e-17,
+  "latex": "1\\times10^{-17}",
+  "note": "permeability at 6-9 km [m^2] (input)"
+ },
+ "coVP": {
+  "value": 2.05,
+  "latex": "2.05",
+  "note": "Utsira brine-saturated V_P [km/s] (input)"
+ },
+ "coVS": {
+  "value": 620.0,
+  "latex": "620",
+  "note": "Utsira brine-saturated V_S [m/s] (input)"
+ },
+ "coKdry": {
+  "value": 2.663042655530628,
+  "latex": "2.7",
+  "note": "Utsira drained K, Gassmann inversion [GPa]"
+ },
+ "coGdry": {
+  "value": 0.78802,
+  "latex": "0.79",
+  "note": "Utsira drained G = rho V_S^2 [GPa]"
+ },
+ "coPtop": {
+  "value": 8.4,
+  "latex": "8.4",
+  "note": "Utsira top pressure [MPa] (input)"
+ },
+ "coTtop": {
+  "value": 29.0,
+  "latex": "29",
+  "note": "Utsira top temperature [C] (input)"
+ },
+ "coVPlayer": {
+  "value": 1470.0,
+  "latex": "1470",
+  "note": "V_P of the thin CO2 layer at Sleipner [m/s] (literature)"
+ },
+ "coVPlayerDrop": {
+  "value": 28.292682926829272,
+  "latex": "28",
+  "note": "its drop relative to the brine-saturated V_P [%]"
+ },
+ "robN": {
+  "value": 15.0,
+  "latex": "15",
+  "note": "number of claims tested"
+ },
+ "robHold": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "claims that hold over every one-at-a-time variation"
+ },
+ "robAdiabLo": {
+  "value": 0.21242416400406272,
+  "latex": "0.21",
+  "note": "adiabatic factor f_a, lowest over the ranges"
+ },
+ "robAdiabHi": {
+  "value": 0.4350173723243599,
+  "latex": "0.44",
+  "note": "adiabatic factor f_a, highest over the ranges"
+ },
+ "robGateLo": {
+  "value": 3.6360571014983476,
+  "latex": "3.6",
+  "note": "compressibility-gate ratio, lowest over the ranges"
+ },
+ "robGateHi": {
+  "value": 514.038344712481,
+  "latex": "514",
+  "note": "compressibility-gate ratio, highest over the ranges"
+ },
+ "robGatePhiBandHigh": {
+  "value": 0.17891519041221363,
+  "latex": "0.18",
+  "note": "threshold of phi_band (high) beyond which claim 'gate' fails [-]"
+ },
+ "robGatedryPhiBandHigh": {
+  "value": 0.1679019234706181,
+  "latex": "0.17",
+  "note": "threshold of phi_band (high) beyond which claim 'gatedry' fails [-]"
+ },
+ "robWaterPhiLow": {
+  "value": 0.020197534877819497,
+  "latex": "0.020",
+  "note": "threshold of phi (low) beyond which claim 'water' fails [-]"
+ },
+ "robSupercritLLow": {
+  "value": 0.11123976005035209,
+  "latex": "0.11",
+  "note": "threshold of L (low) beyond which claim 'supercrit' fails [m]"
+ },
+ "robAsthsquirtAspectFilmLow": {
+  "value": 0.0003103282333546214,
+  "latex": "3.1\\times10^{-4}",
+  "note": "threshold of aspect_film (low) beyond which claim 'asthsquirt' fails [-]"
+ },
+ "robAsthsquirtSigmaLnAspectHigh": {
+  "value": 1.2902694272367587,
+  "latex": "1.3",
+  "note": "threshold of sigma_ln_aspect (high) beyond which claim 'asthsquirt' fails [-]"
+ },
+ "robShareLo": {
+  "value": 82.20726821687742,
+  "latex": "82",
+  "note": "ML bulk share, lowest over the ranges [%]"
+ },
+ "robShareHi": {
+  "value": 88.91647455222558,
+  "latex": "89",
+  "note": "ML bulk share, highest over the ranges [%]"
+ },
+ "robThermoHi": {
+  "value": 0.1608449428005659,
+  "latex": "0.16",
+  "note": "thermoelastic bound / melting-freezing peak, highest over the ranges"
+ },
+ "robWaterHi": {
+  "value": 1.954128579822816,
+  "latex": "2.0",
+  "note": "water squirt own Q_S^-1 / observed, highest over the ranges"
+ },
+ "robWaterLo": {
+  "value": 0.5170730112263361,
+  "latex": "0.52",
+  "note": "water squirt own Q_S^-1 / observed, lowest over the ranges"
+ },
+ "robGasHi": {
+  "value": 0.7745216868807914,
+  "latex": "0.77",
+  "note": "gas squirt own Q_S^-1 / observed, highest over the ranges"
+ },
+ "robSupercritLo": {
+  "value": 3.4612150051558874,
+  "latex": "3.5",
+  "note": "supercritical drop factor, lowest over the ranges"
+ },
+ "robCoSLo": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "patchy: CO2 saturation of the 10 Hz maximum, lowest [%]"
+ },
+ "robCoSHi": {
+  "value": 22.5,
+  "latex": "22",
+  "note": "patchy: CO2 saturation of the 10 Hz maximum, highest [%]"
+ },
+ "robStated": {
+  "value": 15.0,
+  "latex": "15",
+  "note": "claims that hold as stated in the text"
+ },
+ "robBound": {
+  "value": 3.0,
+  "latex": "3",
+  "note": "claims stated as a bound over the ranges"
+ },
+ "robCond": {
+  "value": 2.0,
+  "latex": "2",
+  "note": "claims stated only within a condition"
+ },
+ "robDep": {
+  "value": 0.0,
+  "latex": "0.0",
+  "note": "verdicts stated as parameter-dependent"
+ },
+ "robGateCrit": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "compressibility gate: strict criterion on the peak ratio"
+ },
+ "robGatedryHiPct": {
+  "value": 2.6240419234162786,
+  "latex": "2.6",
+  "note": "volatile-free melt: largest peak (H/K) Q_P^-1 Q_K (stack loss as bulk loss / ML target) over the ranges [%]"
+ },
+ "robGatedryFactor": {
+  "value": 38.109147231081025,
+  "latex": "38",
+  "note": "volatile-free melt: least factor below the ML target over the ranges"
+ },
+ "robGatedryCritPct": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "volatile-free melt: strict criterion [% of target]"
+ },
+ "robSupercritCrit": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "supercritical drop: strict criterion (factor)"
+ },
+ "robWaterPhiLowPct": {
+  "value": 2.0197534877819496,
+  "latex": "2.0",
+  "note": "porosity [%] below which water squirt fails the shear test"
+ },
+ "biotFreqMelt": {
+  "value": 176838825.6576614,
+  "latex": "2\\times10^{8}",
+  "note": "Biot frequency, melt-band fabric [Hz]"
+ },
+ "biotFreqCrust": {
+  "value": 39788735.77297384,
+  "latex": "4\\times10^{7}",
+  "note": "Biot frequency, water-saturated fractured crust [Hz]"
+ },
+ "biotFreqUtsira": {
+  "value": 25027.114801200547,
+  "latex": "3\\times10^{4}",
+  "note": "Biot frequency, Utsira Sand with brine [Hz]"
+ },
+ "robFilmLo": {
+  "value": 13.939603730903388,
+  "latex": "14",
+  "note": "film squirt: least melt fraction reaching the ML target, lowest over the ranges [%]"
+ },
+ "robFilmHi": {
+  "value": 19.499971458935388,
+  "latex": "19",
+  "note": "film squirt: least melt fraction reaching the ML target, highest over the ranges [%]"
+ },
+ "robFilmPhiCrit": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "film squirt: claim 'only above this melt fraction' [%]"
+ },
+ "robAsthsquirtLo": {
+  "value": 1.947048699066491,
+  "latex": "1.9",
+  "note": "asthenosphere: melt fraction matching the ratio where one exists, lowest [%]"
+ },
+ "robAsthsquirtHi": {
+  "value": 2.883115022841085,
+  "latex": "2.9",
+  "note": "asthenosphere: melt fraction matching the ratio where one exists, highest [%]"
+ }
+}

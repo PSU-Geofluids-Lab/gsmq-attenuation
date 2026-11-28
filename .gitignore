@@ -1,0 +1,32 @@
+# build products and caches
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+demos/figs/
+
+# LaTeX build products of the manuscripts (paper1/, paper1/si/, paper1/si2/, paper2/, paper2/si/, any depth)
+paper[12]/**/*.aux
+paper[12]/**/*.log
+paper[12]/**/*.bbl
+paper[12]/**/*.blg
+paper[12]/**/*.toc
+paper[12]/**/*.out
+paper[12]/**/*.lof
+paper[12]/**/*.lot
+paper[12]/**/*.fls
+paper[12]/**/*.fdb_latexmk
+paper[12]/**/*.synctex.gz
+paper[12]/**/build.log
+paper[12]/**/build.out
+paper1/main.pdf
+paper1/si/SI_main.pdf
+
+# external datasets: fetched by repro/fetch_external_data.sh (licensed CC-BY 4.0; not redistributed here)
+data/external/*
+!data/external/README.md

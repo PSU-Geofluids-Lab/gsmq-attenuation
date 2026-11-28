@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use gsmq, please cite the software as below and the companion papers (Geophysical Journal International, submitted)."
+type: software
+title: "gsmq: seismic attenuation and transient rheology from two thermodynamic potentials"
+version: 2.0.0.dev0
+license: MIT
+authors:
+  - family-names: Mittal
+    given-names: Tushar
+    affiliation: "Purdue University"
+keywords:
+  - seismic attenuation
+  - anelasticity
+  - transient rheology
+  - generalized standard materials
+  - thermodynamics
+# TODO at release: put the Zenodo software DOI below and uncomment it
+# (left commented so the file stays valid CFF 1.2.0 until the real values exist). Also set date-released (YYYY-MM-DD)
+# and the release version, and add the two GJI papers as preferred-citation / references (full author lists, DOIs)
+# once they are accepted.
+repository-code: "https://github.com/PSU-Geofluids-Lab/gsmq-attenuation"
+# doi: "10.5281/zenodo.TODO"

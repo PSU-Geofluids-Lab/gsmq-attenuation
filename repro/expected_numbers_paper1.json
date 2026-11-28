@@ -1,0 +1,2067 @@
+{
+ "olAlpha": {
+  "value": 0.257,
+  "latex": "0.257",
+  "note": "JF10 bg_only band exponent"
+ },
+ "olEkJ": {
+  "value": 303.0,
+  "latex": "303",
+  "note": "activation energy [kJ/mol]"
+ },
+ "olVstar": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "activation volume [cm^3/mol]"
+ },
+ "olHkJ": {
+  "value": 350.0,
+  "latex": "350",
+  "note": "activation enthalpy E+PV* at P_ref [kJ/mol]"
+ },
+ "olMa": {
+  "value": 1.19,
+  "latex": "1.19",
+  "note": "grain-size exponent of the band times"
+ },
+ "olPref": {
+  "value": 4.7,
+  "latex": "4.7",
+  "note": "reference pressure [GPa]"
+ },
+ "olDref": {
+  "value": 5.0,
+  "latex": "5",
+  "note": "reference grain size [mm]"
+ },
+ "jfCalTmin": {
+  "value": 1173.0,
+  "latex": "1173",
+  "note": "JF10 calibration T min [K]"
+ },
+ "jfCalTmax": {
+  "value": 1473.0,
+  "latex": "1473",
+  "note": "JF10 calibration T max [K]"
+ },
+ "jfCalP": {
+  "value": 0.2,
+  "latex": "0.2",
+  "note": "JF10 calibration pressure [GPa]"
+ },
+ "jfCalDmin": {
+  "value": 3.0,
+  "latex": "3.0",
+  "note": "JF10 calibration grain size min [um]"
+ },
+ "jfCalDmax": {
+  "value": 23.0,
+  "latex": "23",
+  "note": "max [um]"
+ },
+ "olTsens": {
+  "value": 1600.0,
+  "latex": "1600",
+  "note": "reference temperature of the LVZ state (sensitivities, spectrum, tides) [K]"
+ },
+ "olGUSixteen": {
+  "value": 69.9,
+  "latex": "69.9",
+  "note": "anharmonic G_U at 1600 K, P_ref [GPa]"
+ },
+ "olQinvBodyThirteenHundred": {
+  "value": 4.8648467653127085e-05,
+  "latex": "4.9\\times10^{-5}",
+  "note": "Q^-1(1 Hz, 1300 K, P_ref, d_ref)"
+ },
+ "olQinvSurfThirteenHundred": {
+  "value": 0.0018494275448622918,
+  "latex": "1.8\\times10^{-3}",
+  "note": "Q^-1(0.01 Hz, 1300 K, P_ref, d_ref)"
+ },
+ "olQinvBodyFourteenHundred": {
+  "value": 0.0004659328839021519,
+  "latex": "4.7\\times10^{-4}",
+  "note": "Q^-1(1 Hz, 1400 K, P_ref, d_ref)"
+ },
+ "olQinvSurfFourteenHundred": {
+  "value": 0.0035666224135119345,
+  "latex": "3.6\\times10^{-3}",
+  "note": "Q^-1(0.01 Hz, 1400 K, P_ref, d_ref)"
+ },
+ "olQinvBodyFifteenHundred": {
+  "value": 0.0016666270465170833,
+  "latex": "1.7\\times10^{-3}",
+  "note": "Q^-1(1 Hz, 1500 K, P_ref, d_ref)"
+ },
+ "olQinvSurfFifteenHundred": {
+  "value": 0.005957396832798638,
+  "latex": "6.0\\times10^{-3}",
+  "note": "Q^-1(0.01 Hz, 1500 K, P_ref, d_ref)"
+ },
+ "olQinvBodySixteenHundred": {
+  "value": 0.002853548711668973,
+  "latex": "2.9\\times10^{-3}",
+  "note": "Q^-1(1 Hz, 1600 K, P_ref, d_ref)"
+ },
+ "olQinvSurfSixteenHundred": {
+  "value": 0.009279219095857634,
+  "latex": "9.3\\times10^{-3}",
+  "note": "Q^-1(0.01 Hz, 1600 K, P_ref, d_ref)"
+ },
+ "olQinvBodySeventeenHundred": {
+  "value": 0.004273315248894901,
+  "latex": "4.3\\times10^{-3}",
+  "note": "Q^-1(1 Hz, 1700 K, P_ref, d_ref)"
+ },
+ "olQinvSurfSeventeenHundred": {
+  "value": 0.013667120062712115,
+  "latex": "0.014",
+  "note": "Q^-1(0.01 Hz, 1700 K, P_ref, d_ref)"
+ },
+ "olSurfBodyRatio": {
+  "value": 3.2518173101136374,
+  "latex": "3.3",
+  "note": "Q^-1(0.01 Hz)/Q^-1(1 Hz) at T_sens"
+ },
+ "olMonoTmin": {
+  "value": 1200.0,
+  "latex": "1200",
+  "note": "roll-over check grid: T min [K]"
+ },
+ "olMonoTmax": {
+  "value": 1800.0,
+  "latex": "1800",
+  "note": "T max [K]"
+ },
+ "olMonoTstep": {
+  "value": 25.0,
+  "latex": "25",
+  "note": "roll-over check grid: T step [K]"
+ },
+ "fSurf": {
+  "value": 0.01,
+  "latex": "0.01",
+  "note": "long-period (surface-wave) reference frequency [Hz]"
+ },
+ "fBody": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "body-wave reference frequency [Hz]"
+ },
+ "olMonotoneMinStep": {
+  "value": 0.08098516293242586,
+  "latex": "0.081",
+  "note": "min d ln Q^-1 per T step of the grid, f_surf (>0: no roll-over)"
+ },
+ "olSensAnalytic": {
+  "value": 0.004226211059658407,
+  "latex": "4.2\\times10^{-3}",
+  "note": "dlnQ^-1/dT = alpha(E+PV*)/RT^2 at T_sens [1/K]"
+ },
+ "olSensNumeric": {
+  "value": 0.004134988021545105,
+  "latex": "4.1\\times10^{-3}",
+  "note": "numerical dlnQ^-1/dT at T_sens, 0.01 Hz [1/K]"
+ },
+ "olSigmaTFixedD": {
+  "value": 24.183866913025152,
+  "latex": "24",
+  "note": "sigma_T [K] from 10% Q^-1 at KNOWN d (no trade-off)"
+ },
+ "olGrainSlopeAnalytic": {
+  "value": -0.30583,
+  "latex": "-0.31",
+  "note": "dlnQ^-1/dln d = -alpha m_a (in band)"
+ },
+ "olGrainSlopeSurf": {
+  "value": -0.2993944756097684,
+  "latex": "-0.30",
+  "note": "numerical dlnQ^-1/dln d at T_sens, 0.01 Hz"
+ },
+ "olTradeoff": {
+  "value": 72.365056,
+  "latex": "72",
+  "note": "dT/dln d at fixed Q [K per e-fold d], = m_a R T^2/(E+PV*)"
+ },
+ "tideQinvMTwo": {
+  "value": 0.04110638049314582,
+  "latex": "0.041",
+  "note": "Q^-1 at M2, LVZ state (JF10 incl. Maxwell)"
+ },
+ "tideQMTwo": {
+  "value": 24.327123624196066,
+  "latex": "24",
+  "note": "Q at M2, LVZ state"
+ },
+ "tideSeisRatio": {
+  "value": 4.429939639155223,
+  "latex": "4.4",
+  "note": "Q^-1(M2)/Q^-1(0.01 Hz) at LVZ state"
+ },
+ "olEtaSixteen": {
+  "value": 2.2616501427846176e+23,
+  "latex": "2.3\\times10^{23}",
+  "note": "steady-state (Maxwell) viscosity at 1600 K, P_ref, d_ref [Pa s]"
+ },
+ "olTauH": {
+  "value": 80328975.0626432,
+  "latex": "8.0\\times10^{7}",
+  "note": "long-period band edge tau_H at 1600 K, P_ref, d_ref [s]"
+ },
+ "olTauL": {
+  "value": 0.00803289750626432,
+  "latex": "8.0\\times10^{-3}",
+  "note": "short-period band edge tau_L at 1600 K, P_ref, d_ref [s]"
+ },
+ "olTauM": {
+  "value": 3235550991108.1797,
+  "latex": "3.2\\times10^{12}",
+  "note": "Maxwell time tau_M at 1600 K, P_ref, d_ref [s]"
+ },
+ "olMv": {
+  "value": 3.0,
+  "latex": "3.0",
+  "note": "grain-size exponent of the Maxwell time"
+ },
+ "jfTR": {
+  "value": 1173.0,
+  "latex": "1173",
+  "note": "JF10 scaling reference temperature T_R [K]"
+ },
+ "jfPR": {
+  "value": 0.2,
+  "latex": "0.2",
+  "note": "JF10 scaling reference pressure P_R [GPa]"
+ },
+ "jfDR": {
+  "value": 13.4,
+  "latex": "13.4",
+  "note": "JF10 scaling reference grain size d_R [um]"
+ },
+ "jfTauLR": {
+  "value": 0.001,
+  "latex": "1\\times10^{-3}",
+  "note": "band short-period edge tau_L at the JF10 reference state [s]"
+ },
+ "jfTauHR": {
+  "value": 10000000.0,
+  "latex": "1\\times10^{7}",
+  "note": "band long-period edge tau_H at the JF10 reference state [s]"
+ },
+ "jfTauMR": {
+  "value": 8912509.381337458,
+  "latex": "8.9\\times10^{6}",
+  "note": "Maxwell time tau_M at the JF10 reference state [s]"
+ },
+ "tidePeriodMTwo": {
+  "value": 44710.72163104713,
+  "latex": "4.5\\times10^{4}",
+  "note": "M2 period [s]"
+ },
+ "jfCalPeriodMin": {
+  "value": 1.0,
+  "latex": "1.0",
+  "note": "JF10 calibration period min [s]"
+ },
+ "jfCalPeriodMax": {
+  "value": 1000.0,
+  "latex": "1000",
+  "note": "JF10 calibration period max [s]"
+ },
+ "mushLambda": {
+  "value": 4.0,
+  "latex": "4",
+  "note": "MushJF10 melt softening Lambda (code default c_mu)"
+ },
+ "mushAlphaPhi": {
+  "value": 25.0,
+  "latex": "25",
+  "note": "MushJF10 melt weakening of relaxation times alpha_phi (code default)"
+ },
+ "mushT": {
+  "value": 1600.0,
+  "latex": "1600",
+  "note": "temperature of the melt examples [K]"
+ },
+ "mushPhiFivePct": {
+  "value": 5.0,
+  "latex": "5",
+  "note": "largest melt fraction of the melt examples [%]"
+ },
+ "mushFTen": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "highest frequency of the melt examples [Hz]"
+ },
+ "mushEnhOneSurf": {
+  "value": 1.0648316607448425,
+  "latex": "1.06",
+  "note": "Q^-1(phi=0.01)/Q^-1(0) at 0.01 Hz, 1600 K, P_ref, d_ref"
+ },
+ "mushEnhOneBody": {
+  "value": 1.0690320777367277,
+  "latex": "1.07",
+  "note": "Q^-1(phi=0.01)/Q^-1(0) at 1.0 Hz, 1600 K, P_ref, d_ref"
+ },
+ "mushEnhOneTen": {
+  "value": 1.1233098142466627,
+  "latex": "1.12",
+  "note": "Q^-1(phi=0.01)/Q^-1(0) at 10.0 Hz, 1600 K, P_ref, d_ref"
+ },
+ "mushEnhTwoSurf": {
+  "value": 1.1337575341700246,
+  "latex": "1.13",
+  "note": "Q^-1(phi=0.02)/Q^-1(0) at 0.01 Hz, 1600 K, P_ref, d_ref"
+ },
+ "mushEnhTwoBody": {
+  "value": 1.1418822105447468,
+  "latex": "1.14",
+  "note": "Q^-1(phi=0.02)/Q^-1(0) at 1.0 Hz, 1600 K, P_ref, d_ref"
+ },
+ "mushEnhTwoTen": {
+  "value": 1.2452376454706207,
+  "latex": "1.25",
+  "note": "Q^-1(phi=0.02)/Q^-1(0) at 10.0 Hz, 1600 K, P_ref, d_ref"
+ },
+ "mushEnhFiveSurf": {
+  "value": 1.3676133290821495,
+  "latex": "1.37",
+  "note": "Q^-1(phi=0.05)/Q^-1(0) at 0.01 Hz, 1600 K, P_ref, d_ref"
+ },
+ "mushEnhFiveBody": {
+  "value": 1.387284176102544,
+  "latex": "1.39",
+  "note": "Q^-1(phi=0.05)/Q^-1(0) at 1.0 Hz, 1600 K, P_ref, d_ref"
+ },
+ "mushEnhFiveTen": {
+  "value": 1.6104196287256132,
+  "latex": "1.61",
+  "note": "Q^-1(phi=0.05)/Q^-1(0) at 10.0 Hz, 1600 K, P_ref, d_ref"
+ },
+ "mushTEquivFive": {
+  "value": 79.80514260343398,
+  "latex": "80",
+  "note": "melt-free warming [K] giving the same Q^-1(0.01 Hz) as 5% melt"
+ },
+ "mushTEquivMismatch": {
+  "value": 2.688960165642129e-11,
+  "latex": "2.7\\times10^{-11}",
+  "note": "mismatch [%] of that equivalence at 1 Hz (melt = pure time shift in Q)"
+ },
+ "mushPhiDouble": {
+  "value": 0.11138214633601311,
+  "latex": "0.11",
+  "note": "phi at which Q^-1(0.01 Hz) doubles (MushJF10)"
+ },
+ "bulkWaterCu": {
+  "value": 35.76277955271565,
+  "latex": "35.8",
+  "note": "undrained (Gassmann) modulus [GPa]"
+ },
+ "bulkWaterDelta": {
+  "value": 10.762779552715655,
+  "latex": "10.8",
+  "note": "relaxation strength alpha_B^2 M [GPa] (ideal-drain upper bound)"
+ },
+ "bulkWaterTauOne": {
+  "value": 16.01693458588471,
+  "latex": "16.0",
+  "note": "lowest-mode relaxation time 4L^2/(pi^2 D) [s]"
+ },
+ "bulkWaterFPeak": {
+  "value": 0.0087397699259059,
+  "latex": "8.7\\times10^{-3}",
+  "note": "frequency of max Q_K^-1 [Hz]"
+ },
+ "bulkWaterQinvPeak": {
+  "value": 0.15401844760657685,
+  "latex": "0.15",
+  "note": "max Q_K^-1"
+ },
+ "bulkCoCu": {
+  "value": 28.125,
+  "latex": "28.1",
+  "note": "undrained (Gassmann) modulus [GPa]"
+ },
+ "bulkCoDelta": {
+  "value": 3.1250000000000004,
+  "latex": "3.13",
+  "note": "relaxation strength alpha_B^2 M [GPa] (ideal-drain upper bound)"
+ },
+ "bulkCoTauOne": {
+  "value": 7.722925775404855,
+  "latex": "7.72",
+  "note": "lowest-mode relaxation time 4L^2/(pi^2 D) [s]"
+ },
+ "bulkCoFPeak": {
+  "value": 0.02016043970664362,
+  "latex": "0.020",
+  "note": "frequency of max Q_K^-1 [Hz]"
+ },
+ "bulkCoQinvPeak": {
+  "value": 0.04962309708540144,
+  "latex": "0.050",
+  "note": "max Q_K^-1"
+ },
+ "bulkAlphaB": {
+  "value": 0.5833333333333333,
+  "latex": "0.583",
+  "note": "Biot coefficient 1 - K_dry/K_s"
+ },
+ "bulkKdry": {
+  "value": 25.0,
+  "latex": "25",
+  "note": "drained frame bulk modulus [GPa]"
+ },
+ "bulkKs": {
+  "value": 60.0,
+  "latex": "60",
+  "note": "grain bulk modulus [GPa]"
+ },
+ "bulkPhiPct": {
+  "value": 5.0,
+  "latex": "5",
+  "note": "porosity [%]"
+ },
+ "bulkKappa": {
+  "value": 1e-16,
+  "latex": "10^{-16}",
+  "note": "permeability [m^2]"
+ },
+ "bulkSpacing": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "fracture spacing 2L [m]"
+ },
+ "bulkWaterEta": {
+  "value": 0.0005,
+  "latex": "5\\times10^{-4}",
+  "note": "water viscosity [Pa s]"
+ },
+ "bulkCoKf": {
+  "value": 0.5,
+  "latex": "0.5",
+  "note": "CO2 bulk modulus [GPa]"
+ },
+ "bulkCoEta": {
+  "value": 7e-05,
+  "latex": "7\\times10^{-5}",
+  "note": "CO2 viscosity [Pa s]"
+ },
+ "bulkPeakRatio": {
+  "value": 3.103765316008205,
+  "latex": "3.1",
+  "note": "peak Q_K^-1 water/CO2"
+ },
+ "bulkDeltaRatio": {
+  "value": 3.444089456869009,
+  "latex": "3.4",
+  "note": "Delta water/CO2"
+ },
+ "bulkPeakShiftPerDecadeKappa": {
+  "value": 10.000000000000005,
+  "latex": "10.0",
+  "note": "peak-frequency factor per decade of kappa"
+ },
+ "bulkNmodes": {
+  "value": 200.0,
+  "latex": "200",
+  "note": "number of Prony modes of the mesoscopic-flow GSM"
+ },
+ "bulkGsmMaxDevPct": {
+  "value": 0.9489619326856991,
+  "latex": "0.9",
+  "note": "max |Q_K^-1(GSM)/Q_K^-1(exact slab) - 1| [%], H2O and CO2, 1e-6-1e2 Hz"
+ },
+ "pilabP": {
+  "value": 2.4,
+  "latex": "2.4",
+  "note": "assumed pressure for the pilab check [GPa]"
+ },
+ "eilonP": {
+  "value": 1.3,
+  "latex": "1.3",
+  "note": "assumed pressure for the eilon check [GPa]"
+ },
+ "nomeltP": {
+  "value": 2.6,
+  "latex": "2.6",
+  "note": "assumed pressure for the nomelt check [GPa]"
+ },
+ "antP": {
+  "value": 3.2,
+  "latex": "3.2",
+  "note": "assumed pressure for the antarctic check [GPa]"
+ },
+ "dRangeLo": {
+  "value": 3.0,
+  "latex": "3",
+  "note": "grain-size range lower bound [mm]"
+ },
+ "dRangeHi": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "upper [mm]"
+ },
+ "pilabQinvObsLo": {
+  "value": 0.008,
+  "latex": "0.008",
+  "note": "PI-LAB observed Q^-1, low (Saikia et al. 2021)"
+ },
+ "pilabQinvObsHi": {
+  "value": 0.015,
+  "latex": "0.015",
+  "note": "PI-LAB observed Q^-1, high"
+ },
+ "pilabTCLo": {
+  "value": 1300.0,
+  "latex": "1300",
+  "note": "PI-LAB temperature, low [deg C]"
+ },
+ "pilabTCHi": {
+  "value": 1350.0,
+  "latex": "1350",
+  "note": "PI-LAB temperature, high [deg C]"
+ },
+ "nomeltQObsLo": {
+  "value": 50.0,
+  "latex": "50",
+  "note": "NoMelt asthenospheric Q_S, low (Russell & Dalton 2022)"
+ },
+ "nomeltQObsHi": {
+  "value": 70.0,
+  "latex": "70",
+  "note": "NoMelt asthenospheric Q_S, high"
+ },
+ "eilonQinvObsLo": {
+  "value": 0.027,
+  "latex": "0.027",
+  "note": "ridge-axis observed Q^-1, low (Eilon & Abers 2017)"
+ },
+ "eilonQinvObsHi": {
+  "value": 0.045,
+  "latex": "0.045",
+  "note": "ridge-axis observed Q^-1, high"
+ },
+ "eilonPhiMaxPct": {
+  "value": 15.0,
+  "latex": "15",
+  "note": "largest melt fraction tried at the ridge axis [%]"
+ },
+ "pilabMeltFreeLo": {
+  "value": 0.007949579150615222,
+  "latex": "7.9\\times10^{-3}",
+  "note": "melt-free Q^-1 min, PI-LAB box"
+ },
+ "pilabMeltFreeHi": {
+  "value": 0.018120705922873813,
+  "latex": "0.018",
+  "note": "melt-free Q^-1 max, PI-LAB box"
+ },
+ "pilabModelLo": {
+  "value": 0.008466803279907974,
+  "latex": "8.5\\times10^{-3}",
+  "note": "MushJF10 Q^-1 min over PI-LAB box (phi, T, f, d)"
+ },
+ "pilabModelHi": {
+  "value": 0.021775429805734454,
+  "latex": "0.022",
+  "note": "MushJF10 Q^-1 max over PI-LAB box"
+ },
+ "pilabTMeltFreeLo": {
+  "value": 1643.0828445233562,
+  "latex": "1643",
+  "note": "melt-free T [K] for PI-LAB centre, d = d_max"
+ },
+ "pilabTMeltFreeHi": {
+  "value": 1550.293260279089,
+  "latex": "1550",
+  "note": "melt-free T [K] for PI-LAB centre, d = d_min"
+ },
+ "eilonModelMax": {
+  "value": 0.017942994380878954,
+  "latex": "0.018",
+  "note": "MushJF10 Q^-1 at Eilon max phi (0.15), 1 Hz, eilon_T, d_min (upper bound of this model)"
+ },
+ "nomeltTLo": {
+  "value": 1546.1595635450367,
+  "latex": "1546",
+  "note": "melt-free T [K] for NoMelt Q, surface-wave f, d in d_range"
+ },
+ "nomeltTHi": {
+  "value": 1903.6526279258997,
+  "latex": "1904",
+  "note": ""
+ },
+ "antWarsTLo": {
+  "value": 1464.7984387547308,
+  "latex": "1465",
+  "note": "Wars melt-free T [K], surface-wave f, d in d_range"
+ },
+ "antWarsTHi": {
+  "value": 1857.3758668523021,
+  "latex": "1857",
+  "note": ""
+ },
+ "antEantTLo": {
+  "value": 1285.812283353806,
+  "latex": "1286",
+  "note": "Eant melt-free T [K], surface-wave f, d in d_range"
+ },
+ "antEantTHi": {
+  "value": 1573.7951389952373,
+  "latex": "1574",
+  "note": ""
+ },
+ "thT": {
+  "value": 1550.0,
+  "latex": "1550",
+  "note": "thermometry example: true temperature [K]"
+ },
+ "thP": {
+  "value": 3.0,
+  "latex": "3",
+  "note": "thermometry example: pressure [GPa]"
+ },
+ "thD": {
+  "value": 5.0,
+  "latex": "5",
+  "note": "thermometry example: true grain size [mm]"
+ },
+ "thF": {
+  "value": 0.02,
+  "latex": "0.02",
+  "note": "thermometry example: observation frequency [Hz]"
+ },
+ "thShareTlo": {
+  "value": 1300.0,
+  "latex": "1300",
+  "note": "thermometry: cold temperature of the anelastic-share / low-loss comparison [K]"
+ },
+ "thShareThi": {
+  "value": 1700.0,
+  "latex": "1700",
+  "note": "thermometry: hot temperature [K]"
+ },
+ "anelShareLo": {
+  "value": 0.18131015399112538,
+  "latex": "0.18",
+  "note": "anelastic share of dlnV_S/dT at thShareTlo"
+ },
+ "anelShareHi": {
+  "value": 0.4263123664617281,
+  "latex": "0.43",
+  "note": "anelastic share of dlnV_S/dT at thShareThi"
+ },
+ "dlnVdTAnharm": {
+  "value": -8.546819504529068e-05,
+  "latex": "-8.5\\times10^{-5}",
+  "note": "anharmonic dlnV_S/dT at 1600 K [1/K]"
+ },
+ "dlnVdTTotal": {
+  "value": -0.0001362744856630016,
+  "latex": "-1.4\\times10^{-4}",
+  "note": "total dlnV_S/dT at 1600 K [1/K]"
+ },
+ "lowLossRatioCold": {
+  "value": 2.047562154353659,
+  "latex": "2.05",
+  "note": "low-loss/exact V reduction, thShareTlo"
+ },
+ "lowLossRatioHot": {
+  "value": 1.068288333003286,
+  "latex": "1.07",
+  "note": "low-loss/exact V reduction, thShareThi"
+ },
+ "thSigVlo": {
+  "value": 0.5,
+  "latex": "0.5",
+  "note": "thermometry: V_S uncertainty, small [%]"
+ },
+ "thSigVhi": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "large [%]"
+ },
+ "thSigQlo": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "thermometry: Q^-1 uncertainty, small [%]"
+ },
+ "thSigQhi": {
+  "value": 20.0,
+  "latex": "20",
+  "note": "large [%]"
+ },
+ "thPriorWideLo": {
+  "value": 0.1,
+  "latex": "0.1",
+  "note": "thermometry: grain-size prior lower bound [mm] (0.1-100 mm)"
+ },
+ "thPriorWideHi": {
+  "value": 100.0,
+  "latex": "100",
+  "note": "thermometry: grain-size prior upper bound [mm] (0.1-100 mm)"
+ },
+ "thPriorSeisLo": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "thermometry: grain-size prior lower bound [mm] (1-30 mm)"
+ },
+ "thPriorSeisHi": {
+  "value": 30.0,
+  "latex": "30",
+  "note": "thermometry: grain-size prior upper bound [mm] (1-30 mm)"
+ },
+ "thPriorNarrowLo": {
+  "value": 3.0,
+  "latex": "3",
+  "note": "thermometry: grain-size prior lower bound [mm] (3-10 mm)"
+ },
+ "thPriorNarrowHi": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "thermometry: grain-size prior upper bound [mm] (3-10 mm)"
+ },
+ "thGUErrPct": {
+  "value": 0.5,
+  "latex": "0.5",
+  "note": "thermometry: G_U error for the bias estimate [%]"
+ },
+ "thRhoErrPct": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "thermometry: density error for the bias estimate [%]"
+ },
+ "thDAssumeLo": {
+  "value": 2.0,
+  "latex": "2",
+  "note": "thermometry: assumed (wrong) grain size, small [mm]"
+ },
+ "thDAssumeHi": {
+  "value": 12.0,
+  "latex": "12",
+  "note": "thermometry: assumed (wrong) grain size, large [mm]"
+ },
+ "thFLaw": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "thermometry: frequency of the wrong anelastic law [Hz]"
+ },
+ "thSigTVHalfWide": {
+  "value": 63.71912649260665,
+  "latex": "64",
+  "note": "posterior sd of T [K], V 0.5%, d prior 0.1-100 mm"
+ },
+ "thSigTVOneWide": {
+  "value": 93.69280565887749,
+  "latex": "94",
+  "note": "posterior sd of T [K], V 1%, d prior 0.1-100 mm"
+ },
+ "thSigTQTenWide": {
+  "value": 144.38744228004603,
+  "latex": "144",
+  "note": "posterior sd of T [K], Q 10%, d prior 0.1-100 mm"
+ },
+ "thSigTQTwentyWide": {
+  "value": 151.56766531412555,
+  "latex": "152",
+  "note": "posterior sd of T [K], Q 20%, d prior 0.1-100 mm"
+ },
+ "thSigTJointHalfTenWide": {
+  "value": 60.375690230922345,
+  "latex": "60",
+  "note": "posterior sd of T [K], V 0.5% + Q 10%, d prior 0.1-100 mm"
+ },
+ "thSigTJointOneTwentyWide": {
+  "value": 102.16893990755288,
+  "latex": "102",
+  "note": "posterior sd of T [K], V 1% + Q 20%, d prior 0.1-100 mm"
+ },
+ "thSigTVHalf": {
+  "value": 46.27415579346088,
+  "latex": "46",
+  "note": "posterior sd of T [K], V 0.5%, d prior 1-30 mm"
+ },
+ "thSigTVOne": {
+  "value": 83.7725247470035,
+  "latex": "84",
+  "note": "posterior sd of T [K], V 1%, d prior 1-30 mm"
+ },
+ "thSigTQTen": {
+  "value": 76.26582103677211,
+  "latex": "76",
+  "note": "posterior sd of T [K], Q 10%, d prior 1-30 mm"
+ },
+ "thSigTQTwenty": {
+  "value": 87.9249606419049,
+  "latex": "88",
+  "note": "posterior sd of T [K], Q 20%, d prior 1-30 mm"
+ },
+ "thSigTJointHalfTen": {
+  "value": 51.12128534092071,
+  "latex": "51",
+  "note": "posterior sd of T [K], V 0.5% + Q 10%, d prior 1-30 mm"
+ },
+ "thSigTJointOneTwenty": {
+  "value": 68.8579593599587,
+  "latex": "69",
+  "note": "posterior sd of T [K], V 1% + Q 20%, d prior 1-30 mm"
+ },
+ "thSigTVHalfNarrow": {
+  "value": 40.38915088018337,
+  "latex": "40",
+  "note": "posterior sd of T [K], V 0.5%, d prior 3-10 mm"
+ },
+ "thSigTVOneNarrow": {
+  "value": 80.53642682397242,
+  "latex": "81",
+  "note": "posterior sd of T [K], V 1%, d prior 3-10 mm"
+ },
+ "thSigTQTenNarrow": {
+  "value": 35.513720996463675,
+  "latex": "36",
+  "note": "posterior sd of T [K], Q 10%, d prior 3-10 mm"
+ },
+ "thSigTQTwentyNarrow": {
+  "value": 55.37928150417277,
+  "latex": "55",
+  "note": "posterior sd of T [K], Q 20%, d prior 3-10 mm"
+ },
+ "thSigTJointHalfTenNarrow": {
+  "value": 28.973826494904472,
+  "latex": "29",
+  "note": "posterior sd of T [K], V 0.5% + Q 10%, d prior 3-10 mm"
+ },
+ "thSigTJointOneTwentyNarrow": {
+  "value": 45.88784370416589,
+  "latex": "46",
+  "note": "posterior sd of T [K], V 1% + Q 20%, d prior 3-10 mm"
+ },
+ "thLndSdJoint": {
+  "value": 0.799898212624394,
+  "latex": "0.80",
+  "note": "posterior sd of ln d, joint V 0.5% + Q 10%, d prior 1-30 mm"
+ },
+ "thLndSdPrior": {
+  "value": 0.9818411119348479,
+  "latex": "0.98",
+  "note": "prior sd of ln d, 1-30 mm log-uniform"
+ },
+ "thRidgeV": {
+  "value": 24.540194189164424,
+  "latex": "25",
+  "note": "dT/dln d at fixed V_S [K]"
+ },
+ "thRidgeQ": {
+  "value": 71.3671822218408,
+  "latex": "71",
+  "note": "dT/dln d at fixed Q [K]"
+ },
+ "thBiasGU": {
+  "value": 19.168237998653012,
+  "latex": "19",
+  "note": "T bias [K] of V_S thermometry from +0.5% G_U error"
+ },
+ "thBiasRho": {
+  "value": -39.55341653261257,
+  "latex": "-40",
+  "note": "T bias [K] of V_S thermometry from +1% density error"
+ },
+ "thBiasDSmall": {
+  "value": -23.682001032903145,
+  "latex": "-24",
+  "note": "V_S: T bias [K] if d = 2 mm is assumed (truth 5 mm)"
+ },
+ "thBiasDLarge": {
+  "value": 20.2881242822275,
+  "latex": "20",
+  "note": "V_S: T bias [K] if d = 12 mm is assumed"
+ },
+ "thBiasDSmallQ": {
+  "value": -62.75665362209588,
+  "latex": "-63",
+  "note": "Q: T bias [K] if d = 2 mm is assumed"
+ },
+ "thBiasDLargeQ": {
+  "value": 65.11617091601147,
+  "latex": "65",
+  "note": "Q: T bias [K] if d = 12 mm is assumed"
+ },
+ "thBiasOneHz": {
+  "value": 63.824866114050565,
+  "latex": "64",
+  "note": "T bias [K] from interpreting 0.02 Hz V_S with a 1 Hz law"
+ },
+ "idT": {
+  "value": 1573.0,
+  "latex": "1573",
+  "note": "identifiability example: true temperature [K]"
+ },
+ "idP": {
+  "value": 3.0,
+  "latex": "3",
+  "note": "identifiability example: pressure [GPa]"
+ },
+ "idD": {
+  "value": 5.0,
+  "latex": "5",
+  "note": "identifiability example: true grain size [mm]"
+ },
+ "idNf": {
+  "value": 12.0,
+  "latex": "12",
+  "note": "identifiability example: number of data frequencies"
+ },
+ "idFmin": {
+  "value": 0.005,
+  "latex": "0.005",
+  "note": "lowest data frequency [Hz]"
+ },
+ "idFmax": {
+  "value": 0.1,
+  "latex": "0.1",
+  "note": "highest data frequency [Hz]"
+ },
+ "idSigPct": {
+  "value": 5.0,
+  "latex": "5",
+  "note": "identifiability: log noise of the seismic data [%]"
+ },
+ "idSigMTwoPct": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "identifiability: log uncertainty of the M2 datum [%]"
+ },
+ "idNboot": {
+  "value": 100.0,
+  "latex": "100",
+  "note": "identifiability: number of noise realisations per smoothing weight"
+ },
+ "idPriorWideLo": {
+  "value": 0.3,
+  "latex": "0.3",
+  "note": "identifiability: grain-size prior lower bound [mm] (0.3-100 mm)"
+ },
+ "idPriorWideHi": {
+  "value": 100.0,
+  "latex": "100",
+  "note": "identifiability: grain-size prior upper bound [mm] (0.3-100 mm)"
+ },
+ "idPriorSeisLo": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "identifiability: grain-size prior lower bound [mm] (1-30 mm)"
+ },
+ "idPriorSeisHi": {
+  "value": 30.0,
+  "latex": "30",
+  "note": "identifiability: grain-size prior upper bound [mm] (1-30 mm)"
+ },
+ "idPriorNarrowLo": {
+  "value": 3.0,
+  "latex": "3",
+  "note": "identifiability: grain-size prior lower bound [mm] (3-10 mm)"
+ },
+ "idPriorNarrowHi": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "identifiability: grain-size prior upper bound [mm] (3-10 mm)"
+ },
+ "idRidge": {
+  "value": 74.16590310357698,
+  "latex": "74",
+  "note": "T-d ridge slope dT/dln d [K], seismic band"
+ },
+ "idSigTSeis": {
+  "value": 72.89384316639169,
+  "latex": "73",
+  "note": "T sd [K], seismic band only, d prior 1-30 mm"
+ },
+ "idSigTMTwo": {
+  "value": 72.89795794242332,
+  "latex": "73",
+  "note": "T sd [K], seismic + M2"
+ },
+ "idMTwoRidgeVar": {
+  "value": 1.9134239709296175,
+  "latex": "1.9",
+  "note": "variation of Q^-1(M2) along the seismic ridge [%]"
+ },
+ "idSigTWide": {
+  "value": 128.6451305308563,
+  "latex": "129",
+  "note": "T sd [K], seismic band, d prior 0.3-100 mm"
+ },
+ "idSigTNarrow": {
+  "value": 27.062575317322466,
+  "latex": "27",
+  "note": "T sd [K], seismic band, d prior 3-10 mm"
+ },
+ "idEdgeBias": {
+  "value": 111.02367590067252,
+  "latex": "111",
+  "note": "posterior-mean bias [K], truth near prior edge"
+ },
+ "idTideWeakLo": {
+  "value": 0.003189844137274887,
+  "latex": "3.2\\times10^{-3}",
+  "note": "16th pct of predicted/true Q^-1(M2), smoothing 0.003"
+ },
+ "idTideWeakHi": {
+  "value": 17.078633092218254,
+  "latex": "17",
+  "note": "84th pct of predicted/true Q^-1(M2), smoothing 0.003"
+ },
+ "idOutWeak": {
+  "value": 0.5133930059641287,
+  "latex": "0.51",
+  "note": "rel. sd of out-of-window strength, smoothing 0.003"
+ },
+ "idInWeak": {
+  "value": 0.6031799002473162,
+  "latex": "0.60",
+  "note": "rel. sd of in-window strength, smoothing 0.003"
+ },
+ "idTideMidLo": {
+  "value": 0.04081311151218747,
+  "latex": "0.041",
+  "note": "16th pct of predicted/true Q^-1(M2), smoothing 0.03"
+ },
+ "idTideMidHi": {
+  "value": 5.3660098464629415,
+  "latex": "5.4",
+  "note": "84th pct of predicted/true Q^-1(M2), smoothing 0.03"
+ },
+ "idOutMid": {
+  "value": 0.6285805120807637,
+  "latex": "0.63",
+  "note": "rel. sd of out-of-window strength, smoothing 0.03"
+ },
+ "idInMid": {
+  "value": 0.33792389389516536,
+  "latex": "0.34",
+  "note": "rel. sd of in-window strength, smoothing 0.03"
+ },
+ "idTideStrongLo": {
+  "value": 0.5558792596952976,
+  "latex": "0.56",
+  "note": "16th pct of predicted/true Q^-1(M2), smoothing 0.3"
+ },
+ "idTideStrongHi": {
+  "value": 1.4821024359650325,
+  "latex": "1.5",
+  "note": "84th pct of predicted/true Q^-1(M2), smoothing 0.3"
+ },
+ "idOutStrong": {
+  "value": 0.5340709504726602,
+  "latex": "0.53",
+  "note": "rel. sd of out-of-window strength, smoothing 0.3"
+ },
+ "idInStrong": {
+  "value": 0.05436783766503927,
+  "latex": "0.054",
+  "note": "rel. sd of in-window strength, smoothing 0.3"
+ },
+ "syNf": {
+  "value": 13.0,
+  "latex": "13",
+  "note": "synthetic inversion: number of data frequencies"
+ },
+ "syFmin": {
+  "value": 0.001,
+  "latex": "0.001",
+  "note": "synthetic inversion: lowest data frequency [Hz]"
+ },
+ "syFmax": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "synthetic inversion: highest data frequency [Hz]"
+ },
+ "syPerMin": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "synthetic inversion: shortest data period [s]"
+ },
+ "syPerMax": {
+  "value": 1000.0,
+  "latex": "1000",
+  "note": "synthetic inversion: longest data period [s]"
+ },
+ "syNoiseOne": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "synthetic inversion: noise level (sd of ln Q^-1) [%]"
+ },
+ "syNoiseFive": {
+  "value": 5.0,
+  "latex": "5",
+  "note": "synthetic inversion: noise level (sd of ln Q^-1) [%]"
+ },
+ "syNoiseTwenty": {
+  "value": 20.0,
+  "latex": "20",
+  "note": "synthetic inversion: noise level (sd of ln Q^-1) [%]"
+ },
+ "syNdraw": {
+  "value": 50.0,
+  "latex": "50",
+  "note": "synthetic inversion: noise realisations per level"
+ },
+ "syNmodes": {
+  "value": 57.0,
+  "latex": "57",
+  "note": "synthetic inversion: modes on the fixed log-tau grid"
+ },
+ "syTauMin": {
+  "value": 0.0001,
+  "latex": "10^{-4}",
+  "note": "synthetic inversion: tau grid, shortest [s]"
+ },
+ "syTauMax": {
+  "value": 10000000000.0,
+  "latex": "10^{10}",
+  "note": "synthetic inversion: tau grid, longest [s]"
+ },
+ "syWinLo": {
+  "value": 0.15915494309189535,
+  "latex": "0.16",
+  "note": "sensitivity window 1/(2 pi f_max) [s]"
+ },
+ "syWinHi": {
+  "value": 159.15494309189532,
+  "latex": "159",
+  "note": "sensitivity window 1/(2 pi f_min) [s]"
+ },
+ "syLamMod": {
+  "value": 0.6,
+  "latex": "0.6",
+  "note": "smoothness weight in chi^2 units (w = lambda sigma), Mod"
+ },
+ "syLamStr": {
+  "value": 6.0,
+  "latex": "6",
+  "note": "smoothness weight in chi^2 units (w = lambda sigma), Str"
+ },
+ "syFHi": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "short-period extrapolation frequency [Hz]"
+ },
+ "syChiMin": {
+  "value": 0.20381616546161002,
+  "latex": "0.2",
+  "note": "min over noise levels and weights of the median chi^2 per datum"
+ },
+ "syChiMax": {
+  "value": 0.7630823061551348,
+  "latex": "0.8",
+  "note": "max of the same"
+ },
+ "syRmsInModOne": {
+  "value": 0.7956239337417209,
+  "latex": "0.80",
+  "note": "median rms of ln(Q_fit/Q_true) in the data band [%], noise 1%, weight Mod"
+ },
+ "syQMTwoModOneLo": {
+  "value": 0.2490376075048261,
+  "latex": "0.25",
+  "note": "16th pct of Q_fit/Q_true at M2, noise 1%, weight Mod"
+ },
+ "syQMTwoModOneHi": {
+  "value": 3.099761578179571,
+  "latex": "3.1",
+  "note": "84th pct of Q_fit/Q_true at M2, noise 1%, weight Mod"
+ },
+ "syQHiModOneLo": {
+  "value": 0.5983682002841695,
+  "latex": "0.60",
+  "note": "16th pct of Q_fit/Q_true at f_hi, noise 1%, weight Mod"
+ },
+ "syQHiModOneHi": {
+  "value": 2.411533964964382,
+  "latex": "2.4",
+  "note": "84th pct of Q_fit/Q_true at f_hi, noise 1%, weight Mod"
+ },
+ "syQYrModOneLo": {
+  "value": 0.005208925092038777,
+  "latex": "5.2\\times10^{-3}",
+  "note": "16th pct of Q_fit/Q_true at annual, noise 1%, weight Mod"
+ },
+ "syQYrModOneHi": {
+  "value": 5.287498951371378,
+  "latex": "5.3",
+  "note": "84th pct of Q_fit/Q_true at annual, noise 1%, weight Mod"
+ },
+ "syJDayModOneLo": {
+  "value": 0.8919792848863611,
+  "latex": "0.89",
+  "note": "16th pct of J_fit/J_true at 1 day, noise 1%, weight Mod"
+ },
+ "syJDayModOneHi": {
+  "value": 1.6153443521128918,
+  "latex": "1.6",
+  "note": "84th pct of J_fit/J_true at 1 day, noise 1%, weight Mod"
+ },
+ "syJYrModOneLo": {
+  "value": 0.5662930828860467,
+  "latex": "0.57",
+  "note": "16th pct of J_fit/J_true at 1 yr, noise 1%, weight Mod"
+ },
+ "syJYrModOneHi": {
+  "value": 8.822907607674033,
+  "latex": "8.8",
+  "note": "84th pct of J_fit/J_true at 1 yr, noise 1%, weight Mod"
+ },
+ "syRmsInStrOne": {
+  "value": 0.7054865085444849,
+  "latex": "0.71",
+  "note": "median rms of ln(Q_fit/Q_true) in the data band [%], noise 1%, weight Str"
+ },
+ "syQMTwoStrOneLo": {
+  "value": 0.8086366646302926,
+  "latex": "0.81",
+  "note": "16th pct of Q_fit/Q_true at M2, noise 1%, weight Str"
+ },
+ "syQMTwoStrOneHi": {
+  "value": 1.2197548828047895,
+  "latex": "1.2",
+  "note": "84th pct of Q_fit/Q_true at M2, noise 1%, weight Str"
+ },
+ "syQHiStrOneLo": {
+  "value": 0.9570282111282403,
+  "latex": "0.96",
+  "note": "16th pct of Q_fit/Q_true at f_hi, noise 1%, weight Str"
+ },
+ "syQHiStrOneHi": {
+  "value": 1.2537206053407193,
+  "latex": "1.3",
+  "note": "84th pct of Q_fit/Q_true at f_hi, noise 1%, weight Str"
+ },
+ "syQYrStrOneLo": {
+  "value": 0.7337952058395789,
+  "latex": "0.73",
+  "note": "16th pct of Q_fit/Q_true at annual, noise 1%, weight Str"
+ },
+ "syQYrStrOneHi": {
+  "value": 1.3072726644888557,
+  "latex": "1.3",
+  "note": "84th pct of Q_fit/Q_true at annual, noise 1%, weight Str"
+ },
+ "syJDayStrOneLo": {
+  "value": 0.9650476489222487,
+  "latex": "0.97",
+  "note": "16th pct of J_fit/J_true at 1 day, noise 1%, weight Str"
+ },
+ "syJDayStrOneHi": {
+  "value": 1.0364561857610286,
+  "latex": "1.0",
+  "note": "84th pct of J_fit/J_true at 1 day, noise 1%, weight Str"
+ },
+ "syJYrStrOneLo": {
+  "value": 0.8767325437324885,
+  "latex": "0.88",
+  "note": "16th pct of J_fit/J_true at 1 yr, noise 1%, weight Str"
+ },
+ "syJYrStrOneHi": {
+  "value": 1.2290896865571044,
+  "latex": "1.2",
+  "note": "84th pct of J_fit/J_true at 1 yr, noise 1%, weight Str"
+ },
+ "syRmsInModFive": {
+  "value": 3.655083426322729,
+  "latex": "3.7",
+  "note": "median rms of ln(Q_fit/Q_true) in the data band [%], noise 5%, weight Mod"
+ },
+ "syQMTwoModFiveLo": {
+  "value": 0.1469114013164109,
+  "latex": "0.15",
+  "note": "16th pct of Q_fit/Q_true at M2, noise 5%, weight Mod"
+ },
+ "syQMTwoModFiveHi": {
+  "value": 4.122360026176958,
+  "latex": "4.1",
+  "note": "84th pct of Q_fit/Q_true at M2, noise 5%, weight Mod"
+ },
+ "syQHiModFiveLo": {
+  "value": 0.45107880642888026,
+  "latex": "0.45",
+  "note": "16th pct of Q_fit/Q_true at f_hi, noise 5%, weight Mod"
+ },
+ "syQHiModFiveHi": {
+  "value": 3.4198573107603143,
+  "latex": "3.4",
+  "note": "84th pct of Q_fit/Q_true at f_hi, noise 5%, weight Mod"
+ },
+ "syQYrModFiveLo": {
+  "value": 0.0012938017440455027,
+  "latex": "1.3\\times10^{-3}",
+  "note": "16th pct of Q_fit/Q_true at annual, noise 5%, weight Mod"
+ },
+ "syQYrModFiveHi": {
+  "value": 6.8244672655051595,
+  "latex": "6.8",
+  "note": "84th pct of Q_fit/Q_true at annual, noise 5%, weight Mod"
+ },
+ "syJDayModFiveLo": {
+  "value": 0.8827755679512534,
+  "latex": "0.88",
+  "note": "16th pct of J_fit/J_true at 1 day, noise 5%, weight Mod"
+ },
+ "syJDayModFiveHi": {
+  "value": 1.8119352373932467,
+  "latex": "1.8",
+  "note": "84th pct of J_fit/J_true at 1 day, noise 5%, weight Mod"
+ },
+ "syJYrModFiveLo": {
+  "value": 0.5597079496327704,
+  "latex": "0.56",
+  "note": "16th pct of J_fit/J_true at 1 yr, noise 5%, weight Mod"
+ },
+ "syJYrModFiveHi": {
+  "value": 16.952816517748442,
+  "latex": "17",
+  "note": "84th pct of J_fit/J_true at 1 yr, noise 5%, weight Mod"
+ },
+ "syRmsInStrFive": {
+  "value": 3.0075455135633673,
+  "latex": "3.0",
+  "note": "median rms of ln(Q_fit/Q_true) in the data band [%], noise 5%, weight Str"
+ },
+ "syQMTwoStrFiveLo": {
+  "value": 0.7211866844538285,
+  "latex": "0.72",
+  "note": "16th pct of Q_fit/Q_true at M2, noise 5%, weight Str"
+ },
+ "syQMTwoStrFiveHi": {
+  "value": 1.2965858180452337,
+  "latex": "1.3",
+  "note": "84th pct of Q_fit/Q_true at M2, noise 5%, weight Str"
+ },
+ "syQHiStrFiveLo": {
+  "value": 0.8730660217605585,
+  "latex": "0.87",
+  "note": "16th pct of Q_fit/Q_true at f_hi, noise 5%, weight Str"
+ },
+ "syQHiStrFiveHi": {
+  "value": 1.6426284689660453,
+  "latex": "1.6",
+  "note": "84th pct of Q_fit/Q_true at f_hi, noise 5%, weight Str"
+ },
+ "syQYrStrFiveLo": {
+  "value": 0.6309762766697077,
+  "latex": "0.63",
+  "note": "16th pct of Q_fit/Q_true at annual, noise 5%, weight Str"
+ },
+ "syQYrStrFiveHi": {
+  "value": 1.366106176825928,
+  "latex": "1.4",
+  "note": "84th pct of Q_fit/Q_true at annual, noise 5%, weight Str"
+ },
+ "syJDayStrFiveLo": {
+  "value": 0.9531055644023049,
+  "latex": "0.95",
+  "note": "16th pct of J_fit/J_true at 1 day, noise 5%, weight Str"
+ },
+ "syJDayStrFiveHi": {
+  "value": 1.0546226738474151,
+  "latex": "1.1",
+  "note": "84th pct of J_fit/J_true at 1 day, noise 5%, weight Str"
+ },
+ "syJYrStrFiveLo": {
+  "value": 0.8226949200257473,
+  "latex": "0.82",
+  "note": "16th pct of J_fit/J_true at 1 yr, noise 5%, weight Str"
+ },
+ "syJYrStrFiveHi": {
+  "value": 1.2857838557026653,
+  "latex": "1.3",
+  "note": "84th pct of J_fit/J_true at 1 yr, noise 5%, weight Str"
+ },
+ "syRmsInModTwenty": {
+  "value": 12.904923514940918,
+  "latex": "13",
+  "note": "median rms of ln(Q_fit/Q_true) in the data band [%], noise 20%, weight Mod"
+ },
+ "syQMTwoModTwentyLo": {
+  "value": 0.15455163733961347,
+  "latex": "0.15",
+  "note": "16th pct of Q_fit/Q_true at M2, noise 20%, weight Mod"
+ },
+ "syQMTwoModTwentyHi": {
+  "value": 4.8119517599885855,
+  "latex": "4.8",
+  "note": "84th pct of Q_fit/Q_true at M2, noise 20%, weight Mod"
+ },
+ "syQHiModTwentyLo": {
+  "value": 0.3232234864553774,
+  "latex": "0.32",
+  "note": "16th pct of Q_fit/Q_true at f_hi, noise 20%, weight Mod"
+ },
+ "syQHiModTwentyHi": {
+  "value": 5.700698273761252,
+  "latex": "5.7",
+  "note": "84th pct of Q_fit/Q_true at f_hi, noise 20%, weight Mod"
+ },
+ "syQYrModTwentyLo": {
+  "value": 0.0009415806500659729,
+  "latex": "9.4\\times10^{-4}",
+  "note": "16th pct of Q_fit/Q_true at annual, noise 20%, weight Mod"
+ },
+ "syQYrModTwentyHi": {
+  "value": 8.35598861936482,
+  "latex": "8.4",
+  "note": "84th pct of Q_fit/Q_true at annual, noise 20%, weight Mod"
+ },
+ "syJDayModTwentyLo": {
+  "value": 0.8778525137058085,
+  "latex": "0.88",
+  "note": "16th pct of J_fit/J_true at 1 day, noise 20%, weight Mod"
+ },
+ "syJDayModTwentyHi": {
+  "value": 2.196149261216565,
+  "latex": "2.2",
+  "note": "84th pct of J_fit/J_true at 1 day, noise 20%, weight Mod"
+ },
+ "syJYrModTwentyLo": {
+  "value": 0.5625404673218823,
+  "latex": "0.56",
+  "note": "16th pct of J_fit/J_true at 1 yr, noise 20%, weight Mod"
+ },
+ "syJYrModTwentyHi": {
+  "value": 23.603835838617865,
+  "latex": "24",
+  "note": "84th pct of J_fit/J_true at 1 yr, noise 20%, weight Mod"
+ },
+ "syRmsInStrTwenty": {
+  "value": 10.060891187132015,
+  "latex": "10",
+  "note": "median rms of ln(Q_fit/Q_true) in the data band [%], noise 20%, weight Str"
+ },
+ "syQMTwoStrTwentyLo": {
+  "value": 0.38467979117721085,
+  "latex": "0.38",
+  "note": "16th pct of Q_fit/Q_true at M2, noise 20%, weight Str"
+ },
+ "syQMTwoStrTwentyHi": {
+  "value": 1.4379906265544362,
+  "latex": "1.4",
+  "note": "84th pct of Q_fit/Q_true at M2, noise 20%, weight Str"
+ },
+ "syQHiStrTwentyLo": {
+  "value": 0.7498955729142851,
+  "latex": "0.75",
+  "note": "16th pct of Q_fit/Q_true at f_hi, noise 20%, weight Str"
+ },
+ "syQHiStrTwentyHi": {
+  "value": 2.1698419418887505,
+  "latex": "2.2",
+  "note": "84th pct of Q_fit/Q_true at f_hi, noise 20%, weight Str"
+ },
+ "syQYrStrTwentyLo": {
+  "value": 0.12410811732971974,
+  "latex": "0.12",
+  "note": "16th pct of Q_fit/Q_true at annual, noise 20%, weight Str"
+ },
+ "syQYrStrTwentyHi": {
+  "value": 1.3813703813791867,
+  "latex": "1.4",
+  "note": "84th pct of Q_fit/Q_true at annual, noise 20%, weight Str"
+ },
+ "syJDayStrTwentyLo": {
+  "value": 0.8960440465331844,
+  "latex": "0.90",
+  "note": "16th pct of J_fit/J_true at 1 day, noise 20%, weight Str"
+ },
+ "syJDayStrTwentyHi": {
+  "value": 1.076890516114801,
+  "latex": "1.1",
+  "note": "84th pct of J_fit/J_true at 1 day, noise 20%, weight Str"
+ },
+ "syJYrStrTwentyLo": {
+  "value": 0.6054193774033446,
+  "latex": "0.61",
+  "note": "16th pct of J_fit/J_true at 1 yr, noise 20%, weight Str"
+ },
+ "syJYrStrTwentyHi": {
+  "value": 1.3228802186789885,
+  "latex": "1.3",
+  "note": "84th pct of J_fit/J_true at 1 yr, noise 20%, weight Str"
+ },
+ "syDPriorLo": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "synthetic inversion: grain-size prior, low [mm]"
+ },
+ "syDPriorHi": {
+  "value": 30.0,
+  "latex": "30",
+  "note": "synthetic inversion: grain-size prior, high [mm]"
+ },
+ "syRidge": {
+  "value": 73.2345000617969,
+  "latex": "73",
+  "note": "synthetic inversion: fitted ridge slope dT/dln d [K]"
+ },
+ "syPriorLimited": {
+  "value": 71.90464297266735,
+  "latex": "72",
+  "note": "ridge slope x sd of the log-uniform d prior [K]"
+ },
+ "syCredPct": {
+  "value": 90.0,
+  "latex": "90",
+  "note": "central credible interval used for the coverage count [%]"
+ },
+ "syCoverageMinPct": {
+  "value": 100.0,
+  "latex": "100",
+  "note": "min over noise levels of the share of draws whose credible interval contains the true T [%]"
+ },
+ "sySigTOne": {
+  "value": 72.16110239776788,
+  "latex": "72",
+  "note": "median posterior sd of T [K], noise 1%"
+ },
+ "syAcrossOne": {
+  "value": 0.6994756012114598,
+  "latex": "0.70",
+  "note": "median posterior sd across the ridge [K], noise 1%"
+ },
+ "sySigTFive": {
+  "value": 72.2548900259292,
+  "latex": "72",
+  "note": "median posterior sd of T [K], noise 5%"
+ },
+ "syAcrossFive": {
+  "value": 3.410764795094182,
+  "latex": "3.4",
+  "note": "median posterior sd across the ridge [K], noise 5%"
+ },
+ "sySigTTwenty": {
+  "value": 73.54755469321297,
+  "latex": "74",
+  "note": "median posterior sd of T [K], noise 20%"
+ },
+ "syAcrossTwenty": {
+  "value": 13.62485429194028,
+  "latex": "14",
+  "note": "median posterior sd across the ridge [K], noise 20%"
+ },
+ "rdQPrem": {
+  "value": 80.0,
+  "latex": "80",
+  "note": "PREM LVZ Q_S (Dziewonski & Anderson 1981)"
+ },
+ "rdQQlsix": {
+  "value": 70.0,
+  "latex": "70",
+  "note": "QL6 LVZ Q_S (Durek & Ekstrom 1996)"
+ },
+ "rdSigLnQ": {
+  "value": 0.2,
+  "latex": "0.2",
+  "note": "ASSUMED log-uncertainty of the radial-model Q"
+ },
+ "rdFmin": {
+  "value": 0.002,
+  "latex": "0.002",
+  "note": "radial-model band, low [Hz]"
+ },
+ "rdFmax": {
+  "value": 0.02,
+  "latex": "0.02",
+  "note": "high [Hz]"
+ },
+ "rdP": {
+  "value": 4.7,
+  "latex": "4.7",
+  "note": "LVZ pressure of the radial-model inversion [GPa]"
+ },
+ "rdDmin": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "grain-size prior, low [mm]"
+ },
+ "rdDmax": {
+  "value": 30.0,
+  "latex": "30",
+  "note": "high [mm]"
+ },
+ "rdTmin": {
+  "value": 1400.0,
+  "latex": "1400",
+  "note": "lower bound of the uniform T prior [K]"
+ },
+ "rdTSolidus": {
+  "value": 1906.0,
+  "latex": "1900",
+  "note": "dry peridotite solidus at rdP (Hirschmann 2000) [K], quoted to 100 K"
+ },
+ "rdDfixLo": {
+  "value": 3.0,
+  "latex": "3",
+  "note": "fixed grain size of the point temperatures, small [mm]"
+ },
+ "rdDfixHi": {
+  "value": 10.0,
+  "latex": "10",
+  "note": "fixed grain size of the point temperatures, large [mm]"
+ },
+ "rdDbgPeak": {
+  "value": 5.0,
+  "latex": "5",
+  "note": "grain size of the bg_peak calibration-sensitivity temperature [mm]"
+ },
+ "jfDeltaBPeak": {
+  "value": 1.13,
+  "latex": "1.13",
+  "note": "VBRc band strength Delta_B of the JF10 bg_peak fit"
+ },
+ "mantlePmin": {
+  "value": 1.3,
+  "latex": "1.3",
+  "note": "lowest pressure of the mantle applications [GPa]"
+ },
+ "mantlePmax": {
+  "value": 4.7,
+  "latex": "4.7",
+  "note": "highest pressure of the mantle applications [GPa]"
+ },
+ "figSixTmin": {
+  "value": 1300.0,
+  "latex": "1300",
+  "note": "Fig. 6a temperature range, low [K]"
+ },
+ "figSixTmax": {
+  "value": 1800.0,
+  "latex": "1800",
+  "note": "high [K]"
+ },
+ "TPremLVZ": {
+  "value": 1667.0764612680719,
+  "latex": "1670",
+  "note": "PREM LVZ in-situ T posterior mean [K]"
+ },
+ "TPremLVZsd": {
+  "value": 94.53163043701716,
+  "latex": "90",
+  "note": "PREM posterior sd [K]"
+ },
+ "TPremLVZlo": {
+  "value": 1516.2438561111867,
+  "latex": "1520",
+  "note": "PREM 5th percentile [K]"
+ },
+ "TPremLVZhi": {
+  "value": 1823.5188331774154,
+  "latex": "1820",
+  "note": "PREM 95th percentile [K]"
+ },
+ "TPremLVZdThree": {
+  "value": 1606.3362393026773,
+  "latex": "1610",
+  "note": "PREM T [K] at d = 3 mm"
+ },
+ "TPremLVZdTen": {
+  "value": 1699.231741512583,
+  "latex": "1700",
+  "note": "PREM T [K] at d = 10 mm"
+ },
+ "TPremLVZbgPeakShift": {
+  "value": -15.545824223018826,
+  "latex": "-20",
+  "note": "PREM: T(bg_peak) - T(bg_only) at d = 5 mm [K] (calibration sensitivity)"
+ },
+ "TQlsixLVZ": {
+  "value": 1699.8151722226946,
+  "latex": "1700",
+  "note": "QL6 LVZ in-situ T posterior mean [K]"
+ },
+ "TQlsixLVZsd": {
+  "value": 95.12655957055068,
+  "latex": "100",
+  "note": "QL6 posterior sd [K]"
+ },
+ "TQlsixLVZlo": {
+  "value": 1545.6973386930083,
+  "latex": "1550",
+  "note": "QL6 5th percentile [K]"
+ },
+ "TQlsixLVZhi": {
+  "value": 1855.1503278843886,
+  "latex": "1860",
+  "note": "QL6 95th percentile [K]"
+ },
+ "TQlsixLVZdThree": {
+  "value": 1639.900788753522,
+  "latex": "1640",
+  "note": "QL6 T [K] at d = 3 mm"
+ },
+ "TQlsixLVZdTen": {
+  "value": 1736.836105263057,
+  "latex": "1740",
+  "note": "QL6 T [K] at d = 10 mm"
+ },
+ "TQlsixLVZbgPeakShift": {
+  "value": -20.43815738323042,
+  "latex": "-20",
+  "note": "QL6: T(bg_peak) - T(bg_only) at d = 5 mm [K] (calibration sensitivity)"
+ },
+ "dislT": {
+  "value": 1473.0,
+  "latex": "1473",
+  "note": "Fig. 5b-d temperature [K]"
+ },
+ "dislD": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "Fig. 5b-d grain size [mm]"
+ },
+ "dislBiasLo": {
+  "value": 5.0,
+  "latex": "5",
+  "note": "small bias stress [MPa]"
+ },
+ "dislBiasHi": {
+  "value": 20.0,
+  "latex": "20",
+  "note": "large bias stress [MPa]"
+ },
+ "dislSweepF": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "frequency of the amplitude sweep [mHz]"
+ },
+ "dislAmpMin": {
+  "value": 0.25,
+  "latex": "0.25",
+  "note": "amplitude sweep, smallest sigma_A [MPa]"
+ },
+ "dislAmpMax": {
+  "value": 15.0,
+  "latex": "15",
+  "note": "amplitude sweep, largest sigma_A [MPa]"
+ },
+ "dislFmin": {
+  "value": 1e-05,
+  "latex": "10^{-5}",
+  "note": "small-amplitude Q^-1(f) comparison, lowest frequency [Hz]"
+ },
+ "dislFmax": {
+  "value": 0.03162277660168379,
+  "latex": "0.03",
+  "note": "highest frequency [Hz]"
+ },
+ "dislDipMin": {
+  "value": 5.0,
+  "latex": "5",
+  "note": "smallest stress reduction of Fig. 5a [%]"
+ },
+ "dislDipMax": {
+  "value": 79.0,
+  "latex": "79",
+  "note": "largest [%]"
+ },
+ "dislDipT": {
+  "value": 1523.0,
+  "latex": "1523",
+  "note": "Breithaupt stress-dip set-up temperature [K] (code default)"
+ },
+ "dislTangentDevFull": {
+  "value": 0.8992852275338525,
+  "latex": "0.90",
+  "note": "max |nonlinear/exact tangent - 1| [%], FULL polycrystal, 1e-5 and 1e-3 Hz, both biases"
+ },
+ "dislTangentDev": {
+  "value": 0.0338125420320079,
+  "latex": "0.034",
+  "note": "max |nonlinear/exact tangent GSM - 1| [%], dislFmin-dislFmax, both biases (large-grain)"
+ },
+ "dislHeinDevTwenty": {
+  "value": 21.585491994549066,
+  "latex": "22",
+  "note": "max |nonlinear/back-stress SLS - 1| [%] at the large bias (low-f flank: missing steady-creep dashpot)"
+ },
+ "dislHeinDevFive": {
+  "value": 0.8660236439872238,
+  "latex": "0.87",
+  "note": "same at the small bias [%]"
+ },
+ "dislQflat": {
+  "value": 0.7207351744055401,
+  "latex": "0.72",
+  "note": "max variation of Q^-1 over the amplitude sweep at fixed large bias [%]"
+ },
+ "dislTHDratio": {
+  "value": 60.27032741603795,
+  "latex": "60",
+  "note": "THD(largest)/THD(smallest amplitude)"
+ },
+ "vbrSigPFactor": {
+  "value": 0.8,
+  "latex": "0.8",
+  "note": "VBRc back-stress linearisation stress sigma_p / bias (Params_Anelastic.m)"
+ },
+ "linPointRatio": {
+  "value": 1.5624143296404098,
+  "latex": "1.56",
+  "note": "Q^-1(sigma_p = bias)/Q^-1(sigma_p = factor x bias) on the high-f flank: the glide viscosity, hence tau, scales as sigma_p^-2 while Delta barely changes (Hein et al. 2025 chose 0.8 to match their nonlinear model)"
+ },
+ "scamPeak": {
+  "value": 1143.607962688347,
+  "latex": "1144",
+  "note": "SCAM peak differential stress [MPa], Westerly granite"
+ },
+ "scamPc": {
+  "value": 150.0,
+  "latex": "150",
+  "note": "SCAM confining pressure [MPa]"
+ },
+ "andradeProny": {
+  "value": 0.04460596668789396,
+  "latex": "0.04",
+  "note": "median |Q_prony/Q_closed - 1| [%], Andrade discretised band over andradeFmin-andradeFmax (andrade_retardation defaults)"
+ },
+ "andradeFmin": {
+  "value": 0.01,
+  "latex": "0.01",
+  "note": "Andrade Prony check band, low [Hz]"
+ },
+ "andradeFmax": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "high [Hz]"
+ },
+ "alphaRounded": {
+  "value": 0.26,
+  "latex": "0.26",
+  "note": "JF10 bg_only band exponent rounded to 2 decimals"
+ },
+ "alphaPremelt": {
+  "value": 0.38,
+  "latex": "0.38",
+  "note": "band exponent alpha_B of the VBRc pre-melting model (code default)"
+ },
+ "andradeFRounded": {
+  "value": 2.120805807675569,
+  "latex": "2.12",
+  "note": "cot/sec error factor at alpha=0.260"
+ },
+ "andradeFCalib": {
+  "value": 2.1528851021652224,
+  "latex": "2.15",
+  "note": "cot/sec error factor at alpha=0.257"
+ },
+ "sumRuleWorstRelErr": {
+  "value": 9.859542640347804e-16,
+  "latex": "1\\times10^{-15}",
+  "note": "max relative sum-rule error, random SPD, N<=sumRuleNmax"
+ },
+ "sumRuleNmax": {
+  "value": 200.0,
+  "latex": "200",
+  "note": "largest number of internal variables in the sum-rule check"
+ },
+ "secFacTwentySix": {
+  "value": 1.0896158646487053,
+  "latex": "1.09",
+  "note": "sec(pi a/2), a=0.26: exact/narrow-kernel loss factor"
+ },
+ "storFacTwentySix": {
+  "value": 1.0283500292898358,
+  "latex": "1.03",
+  "note": "(pi a/2)csc(pi a/2), a=0.26: exact/narrow-kernel storage factor"
+ },
+ "kkMismatchTwentySix": {
+  "value": 1.0595768304700481,
+  "latex": "1.06",
+  "note": "tan(x)/x = 1/F(a), a=0.26: amplitude inconsistency of the pair"
+ },
+ "secFacThirtyEight": {
+  "value": 1.2090720434065412,
+  "latex": "1.21",
+  "note": "sec(pi a/2), a=0.38: exact/narrow-kernel loss factor"
+ },
+ "storFacThirtyEight": {
+  "value": 1.0619467283714803,
+  "latex": "1.06",
+  "note": "(pi a/2)csc(pi a/2), a=0.38: exact/narrow-kernel storage factor"
+ },
+ "kkMismatchThirtyEight": {
+  "value": 1.138543027728595,
+  "latex": "1.14",
+  "note": "tan(x)/x = 1/F(a), a=0.38: amplitude inconsistency of the pair"
+ },
+ "nkTnCold": {
+  "value": 0.85,
+  "latex": "0.85",
+  "note": "pre-melting T/T_s well below the solidus"
+ },
+ "nkTnNear": {
+  "value": 0.98,
+  "latex": "0.98",
+  "note": "near the solidus"
+ },
+ "nkPmax": {
+  "value": 0.001,
+  "latex": "10^{-3}",
+  "note": "upper end of the seismic-tidal band in normalised period p"
+ },
+ "premeltExactGapCold": {
+  "value": 22.590765337308905,
+  "latex": "23",
+  "note": "median |exact/VBRc - 1| [%] premelt, T/Ts=0.85, p<=nkPmax"
+ },
+ "premeltCalibMaxCold": {
+  "value": 2.0748218421880793,
+  "latex": "2.1",
+  "note": "max |calibrated/VBRc - 1| [%] premelt, T/Ts=0.85, p<=nkPmax"
+ },
+ "premeltExactGapNear": {
+  "value": 8.704813898941177,
+  "latex": "8.7",
+  "note": "median |exact/VBRc - 1| [%] premelt, T/Ts=0.98, p<=nkPmax"
+ },
+ "premeltCalibMaxNear": {
+  "value": 1.5883422659697999,
+  "latex": "1.6",
+  "note": "max |calibrated/VBRc - 1| [%] premelt, T/Ts=0.98, p<=nkPmax"
+ },
+ "calibVmax": {
+  "value": 0.5594028737127443,
+  "latex": "0.56",
+  "note": "max |phase velocity GSM/published - 1| [%], calibrated premelt (both T/Ts) and mxw, p<=nkPmax"
+ },
+ "mxwExactGap": {
+  "value": 4.985729154810015,
+  "latex": "5.0",
+  "note": "median |exact/approx - 1| [%] master curve, p<=nkPmax"
+ },
+ "mxwCalibMax": {
+  "value": 4.14608855027736,
+  "latex": "4.1",
+  "note": "max |calibrated/approx - 1| [%] master curve, p<=nkPmax"
+ },
+ "nkExactJOneMax": {
+  "value": 0.6070369854241253,
+  "latex": "0.6",
+  "note": "max |J1(exact kernels)/J1(narrow kernel) - 1| [%], premelt (both T/Ts) and master curve, p<=nkPmax"
+ },
+ "nkFastFactor": {
+  "value": 0.01,
+  "latex": "10^{-2}",
+  "note": "calibrated master-curve GSM: modes with tau' < factor x p_fit[0] are excluded"
+ },
+ "nkFastShareMin": {
+  "value": 0.49909144221041474,
+  "latex": "0.5",
+  "note": "min over premelt/mxw of the J_U share [%] parked in unconstrained fast modes if allowed"
+ },
+ "nkFastShareMax": {
+  "value": 0.7493380589245794,
+  "latex": "0.7",
+  "note": "max of the same [%]"
+ },
+ "vOneQinvTrefBody": {
+  "value": 0.007289307670408497,
+  "latex": "7.3\\times10^{-3}",
+  "note": "v1 anchor Q^-1(1 Hz, 1273 K, 3.1 mm)"
+ },
+ "vOneJFTrefBody": {
+  "value": 0.0015492098226312387,
+  "latex": "1.5\\times10^{-3}",
+  "note": "JF10 Q^-1 at the same state (1 Hz, 1273 K, 0.2 GPa, 3.1 mm)"
+ },
+ "vOneTPremLVZ": {
+  "value": 1370.665426323559,
+  "latex": "1371",
+  "note": "v1 T [K] matching Q=80 at 1 Hz (lab anchor, 1 Hz: wrong band)"
+ },
+ "vOneRolloverTSurf": {
+  "value": 1460.0,
+  "latex": "1460",
+  "note": "v1: T [K] above which Q^-1(f_surf) decreases with T (truncated-band artefact)"
+ },
+ "vOneFBody": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "v1 calibration (laboratory) frequency [Hz]"
+ },
+ "vOneFSurf": {
+  "value": 0.01,
+  "latex": "0.01",
+  "note": "v1 roll-over check frequency [Hz]"
+ },
+ "vOneTideQMTwo": {
+  "value": 844.6653524159404,
+  "latex": "845",
+  "note": "v1 Q at M2, 1400 K (roll-over artefact)"
+ },
+ "vOneMushEnhFiveBody": {
+  "value": 2.737072389846339,
+  "latex": "2.74",
+  "note": "v1 Q^-1(5% melt)/Q^-1(0) at 1 Hz (C_relax-ansatz artefact)"
+ },
+ "TCalibRSS": {
+  "value": 125.741397851452,
+  "latex": "130",
+  "note": "root-sum-square of the mean one-parameter shifts of the PREM LVZ temperature over the calibration constants [K]"
+ },
+ "TVstarShift": {
+  "value": 92.98289715006968,
+  "latex": "90",
+  "note": "mean shift of the PREM LVZ temperature for V* +/- 5 cm3/mol [K]"
+ },
+ "TTotalSd": {
+  "value": 157.31220005682306,
+  "latex": "160",
+  "note": "grain size + datum and calibration in quadrature [K]"
+ },
+ "TPriorSd": {
+  "value": 146.06961810497532,
+  "latex": "150",
+  "note": "sd of the uniform temperature prior [K]"
+ },
+ "nomeltSolidus": {
+  "value": 1704.84436,
+  "latex": "1700",
+  "note": "dry peridotite solidus at the NoMelt pressure (Hirschmann 2000) [K]"
+ },
+ "rdTSolidusCheck": {
+  "value": 1905.6879400000003,
+  "latex": "1910",
+  "note": "Hirschmann solidus at the LVZ pressure, check against rdTSolidus [K]"
+ },
+ "olPeakTYr": {
+  "value": 1645.0,
+  "latex": "1640",
+  "note": "T of the maximum of Q^-1 at a 3.16e+07 s period (P_ref, d_ref) [K]"
+ },
+ "olPeakTDecade": {
+  "value": 1510.0,
+  "latex": "1510",
+  "note": "T of the maximum of Q^-1 at a 3.16e+08 s period (P_ref, d_ref) [K]"
+ },
+ "olMonoMTwoMinStep": {
+  "value": 0.010758949329273015,
+  "latex": "0.011",
+  "note": "min d ln Q^-1 per T step at M2 over the long-period grid (>0: monotonic)"
+ },
+ "olLongTmax": {
+  "value": 1900.0,
+  "latex": "1900",
+  "note": "upper end of the long-period check grid [K]"
+ },
+ "hkEta": {
+  "value": 4.048575054749839e+20,
+  "latex": "4\\times10^{20}",
+  "note": "HK03 dry diffusion-creep shear viscosity at T_sens, P_ref, d_ref [Pa s]"
+ },
+ "etaJFoverHK": {
+  "value": 558.6286810049925,
+  "latex": "559",
+  "note": "JF10 Maxwell viscosity / HK03 dry diffusion-creep viscosity at the LVZ state"
+ }
+}

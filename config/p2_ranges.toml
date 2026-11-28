@@ -1,0 +1,189 @@
+# config/p2_ranges.toml -- Paper 2: plausible range and source of every input parameter (Table S1) and the ranges over
+# which repro/paper2/robustness.py varies them one at a time (Table S2). Values themselves live in config/params.toml
+# (read by path; `key` overrides the path, `value` gives a fixed display value). Created 2026-09-26.
+# Entry fields: tex (symbol/label), unit, scale (display factor), range [lo, hi] in SI (same units as params.toml),
+# source (bib keys separated by ';' or 'assumed' / 'physical bound' / 'derived'), why (justification; not printed).
+# Ranges are literature spans or physical bounds; 'assumed' marks spans without a constraint (reason in `why`).
+# Sources verified 2026-09-26 (Crossref). Quoted phrases are < 15 words.
+
+[_blocks]
+order = ["bulk_example", "p2_wiff", "p2_squirt", "p2_phase", "p2_thermo", "p2_texture", "p2_fabric", "p2_partition",
+         "p2_hawaii", "p2_hawaii_derived", "p2_hawaii_fit", "p2_asthenosphere", "p2_reservoir", "p2_geothermal"]
+[_blocks.title]
+bulk_example = "Mesoscopic flow, fractured crust (Figs \\ref{M-fig:map}, \\ref{M-fig:co2}c,d)"
+p2_wiff = "Melt-banded fabric (Figs \\ref{M-fig:map}, \\ref{M-fig:wiff})"
+p2_squirt = "Grain-scale squirt, sandstone (Figs \\ref{M-fig:map}, \\ref{M-fig:squirt})"
+p2_phase = "Melting and freezing (Figs \\ref{M-fig:map}, \\ref{M-fig:phase}, \\ref{M-fig:hawaii}, \\ref{M-fig:asthenosphere})"
+p2_thermo = "Thermoelastic upper bound (Fig.~\\ref{M-fig:map})"
+p2_texture = "Melt texture, olivine + basalt (Figs \\ref{M-fig:map}, \\ref{M-fig:texture}, \\ref{M-fig:asthenosphere})"
+p2_fabric = "Cracks and fabric (Fig.~\\ref{M-fig:fabric})"
+p2_partition = "Hawaiian observations at 10~Hz (\\citealt{Butler2025}; Fig.~\\ref{M-fig:partition})"
+p2_hawaii = "Hawaiian frame at 6--9~km and candidates (Fig.~\\ref{M-fig:hawaii}, Table~\\ref{M-tab:hawaii})"
+p2_hawaii_derived = "Hawaiian frame, derived (Gassmann inversion of the measured velocities)"
+p2_hawaii_fit = "Hawaiian fit to digitized $Q_K(f)$ (Fig.~\\ref{M-fig:hawaii}c,d)"
+p2_asthenosphere = "Asthenosphere (Fig.~\\ref{M-fig:asthenosphere}; also melting, melt texture above)"
+p2_reservoir = "CO$_2$ storage, Utsira Sand at Sleipner (Fig.~\\ref{M-fig:co2}a,b)"
+p2_geothermal = "Supercritical geothermal water (Fig.~\\ref{M-fig:co2}c,d; frame of the first block)"
+[_blocks.table]
+p2_hawaii_derived = "p2_hawaii"
+
+# ------------------------------------------------------------------------------------------------------------------
+[bulk_example]
+K_dry = { tex = "$K_{\\mathrm{dry}}$", unit = "GPa", scale = 1e-9, range = [15e9, 45e9], source = "physical bound; assumed", why = "cracked crystalline rock; K_dry < (1 - phi) K_s so that alpha_B >= phi" }
+K_s = { tex = "$K_s$", unit = "GPa", scale = 1e-9, range = [55e9, 75e9], source = "Christensen1996", why = "felsic to mafic crystalline crust (granite to gabbro Poisson ratios 0.24-0.29)" }
+phi = { tex = "porosity", range = [0.005, 0.05], source = "assumed", why = "crack-dominated crystalline porosity; 0.05 is the upper end" }
+kappa = { tex = "permeability", unit = "m$^2$", range = [1e-18, 1e-15], source = "ManningIngebritsen1999", why = "'decrease from ~1e-16 m2 to ~1e-18 m2 between 5- and 12-km depth'" }
+L = { tex = "drainage half-length $L$", unit = "m", range = [0.05, 5.0], source = "assumed", why = "fracture spacing 0.1-10 m" }
+"fluids.H2O.K_f" = { tex = "water $K_f$", unit = "GPa", scale = 1e-9, range = [1.1e9, 2.7e9], source = "WagnerPruss2002", why = "IAPWS-95 via CoolProp: 50 C 2.4-2.7 GPa; 250 C, 10-60 MPa 1.1-1.6 GPa" }
+"fluids.H2O.eta_f" = { tex = "water $\\eta_f$", unit = "Pa\\,s", range = [1e-4, 1e-3], source = "Huber2009", why = "IAPWS 2008 viscosity, 20-250 C" }
+"fluids.CO2.K_f" = { tex = "CO$_2$ $K_f$", unit = "GPa", scale = 1e-9, range = [0.02e9, 0.6e9], source = "SpanWagner1996", why = "CoolProp: 40 C/20 MPa 0.22; 60 C/50 MPa 0.48; 150 C/50 MPa 0.19 GPa" }
+"fluids.CO2.eta_f" = { tex = "CO$_2$ $\\eta_f$", unit = "Pa\\,s", range = [2.5e-5, 1.2e-4], source = "LaeseckeMuzny2017", why = "reference viscosity correlation over the same states" }
+
+# ------------------------------------------------------------------------------------------------------------------
+[p2_wiff]
+K_s = { tex = "$K_s$", unit = "GPa", scale = 1e-9, range = [50e9, 135e9], source = "Isaak1992; Christensen1996", why = "crustal skeleton ~55-75 (granite ~60); hot olivine 105-135 (dK/dT ~ -1.7e-2 GPa/K). Adopted 50 is the soft end." }
+G_s = { tex = "$G_s$", unit = "GPa", scale = 1e-9, range = [30e9, 82e9], source = "Isaak1992; Christensen1996", why = "crust 30-40; hot olivine 60-82 GPa" }
+d_grain = { tex = "grain size", unit = "m", range = [1e-3, 1e-2], source = "HirthKohlstedt2003", why = "mantle grain sizes 1-10 mm (Paper 1 [jf10] range 3-10 mm); kappa ~ d^2" }
+C_perm = { tex = "permeability constant $C$", range = [10.0, 300.0], source = "Miller2014; WarkWatson1998", why = "k = phi^n d^2/C: Miller et al. n = 2.6, C = 58 (C_eff 12-23 in phi^3 form); Wark & Watson C = 200-270" }
+eta_melt = { tex = "melt viscosity", unit = "Pa\\,s", range = [1.0, 1000.0], source = "Kushiro1976", why = "tholeiite 0.8-4 Pa s at 1.5-3 GPa; andesite ~320 Pa s; upper end cooler/evolved melt" }
+phi_band = { tex = "band melt fraction", range = [0.05, 0.25], source = "HoltzmanKohlstedt2007", why = "'average amount of melt in the bands ... f_b = 0.10'; upper bound disaggregation ~0.25" }
+phi_matrix = { tex = "matrix melt fraction", range = [0.005, 0.03], source = "HoltzmanKohlstedt2007", why = "'in the melt-depleted lenses, f_n = 0.02'" }
+K_melt = { tex = "$K_f$ volatile-free melt", unit = "GPa", scale = 1e-9, range = [15e9, 25e9], source = "Bajgain2015", why = "dry basalt K0 24 +- 2 GPa; 15-18 GPa common 1-bar estimates" }
+K_volatile = { tex = "$K_f$ bubble-bearing melt", unit = "GPa", scale = 1e-9, range = [0.1e9, 5e9], source = "Wood1955; physical bound", why = "Wood average of melt and gas (K_gas ~ 0.05-0.3 GPa at 40-250 MPa) for 1-40 per cent bubbles" }
+period = { tex = "band + matrix period", unit = "m", range = [0.01, 10.0], source = "HoltzmanKohlstedt2007; assumed", why = ">> grain size; Earth band spacings scaled to 10-1000 m (period ~ f^-1/2 moves only the frequency)" }
+f_band = { tex = "band volume fraction", range = [0.1, 0.5], source = "HoltzmanKohlstedt2007; assumed", why = "mass balance 0.06 = f 0.10 + (1-f) 0.02 gives 0.5; lower end assumed" }
+
+# ------------------------------------------------------------------------------------------------------------------
+[p2_squirt]
+K_dry = { tex = "$K_{\\mathrm{dry}}$", unit = "GPa", scale = 1e-9, range = [15e9, 30e9], source = "Han1986; physical bound", why = "sandstones of 2-30 per cent porosity; K_dry < K_h" }
+mu_dry = { tex = "$G_{\\mathrm{dry}}$", unit = "GPa", scale = 1e-9, range = [15e9, 30e9], source = "Han1986; physical bound", why = "dry Poisson ratio 0-0.2; below HS+ (39.6 GPa at phi = 0.05)" }
+K_h = { tex = "$K_h$ (cracks closed)", unit = "GPa", scale = 1e-9, range = [28e9, 34e9], source = "physical bound", why = "K_dry < K_h <= HS+ bound of the stiff porosity (34.1 GPa at phi_s = 0.05)" }
+K_s = { tex = "$K_s$ (quartz)", unit = "GPa", scale = 1e-9, range = [36e9, 38e9], source = "physical bound", why = "Voigt-Reuss spread of single-crystal quartz" }
+phi_c = { tex = "crack porosity", range = [1e-4, 2e-3], source = "assumed", why = "phi_c = (4 pi/3) alpha eps with eps ~ 0.13 from K_h/K_dry" }
+phi_s = { tex = "stiff porosity", range = [0.02, 0.10], source = "Han1986", why = "porosity 2-30 per cent; upper end limited by the K_h bound" }
+aspect = { tex = "crack aspect ratio", range = [1e-4, 1e-2], source = "Walsh1969; physical bound", why = "closure pressure ~ (pi/4) alpha E': open at 10-50 MPa needs alpha >~ 2e-4" }
+K_f = { tex = "water $K_f$", unit = "GPa", scale = 1e-9, range = [2.2e9, 2.7e9], source = "WagnerPruss2002", why = "IAPWS-95, 20-100 C, 0.1-30 MPa" }
+eta_f = { tex = "water $\\eta_f$", unit = "Pa\\,s", range = [2e-4, 1e-3], source = "Huber2009", why = "IAPWS 2008, 20-100 C" }
+E_prime = { tex = "$E'$", unit = "GPa", scale = 1e-9, range = [90e9, 120e9], source = "physical bound", why = "E/(1 - nu^2) of quartz (K 37, G 44 GPa) is 95 GPa; 120 adopted" }
+"melt.K_f" = { tex = "melt $K_f$", unit = "GPa", scale = 1e-9, range = [15e9, 40e9], source = "Bajgain2015", why = "1-bar 15-25 GPa, ~30-45 GPa at 3-5 GPa" }
+"melt.eta" = { tex = "melt $\\eta_f$", unit = "Pa\\,s", range = [1.0, 100.0], source = "Kushiro1976", why = "basaltic melt at pressure" }
+
+# ------------------------------------------------------------------------------------------------------------------
+[p2_phase]
+K_U = { tex = "$K_U$", unit = "GPa", scale = 1e-9, range = [105e9, 135e9], source = "WeidnerLi2021; Isaak1992", why = "sub-solidus 125 GPa (Weidner & Li); olivine 105-135 at 1600 K, 0-5 GPa" }
+dv = { tex = "$\\Delta v$", range = [0.05, 0.14], source = "Katz2003; Stolper1981", why = "rho_s/rho_f - 1 = 0.138 at low P (Katz Table 2), smaller at depth. Varied only through Clausius-Clapeyron (dv = rho dS dT_s/dP)" }
+dphi_dT = { tex = "$\\dd\\phi/\\dd T$", unit = "K$^{-1}$", range = [1e-3, 4e-3], source = "Katz2003", why = "Katz dry parameterization: dF/dT 0.8-1.6e-3 at F <= 0.02, 2-3.5e-3 at F = 0.1-0.2" }
+clapeyron = { tex = "Clapeyron slope", unit = "K\\,GPa$^{-1}$", scale = 1e9, range = [80e-9, 125e-9], source = "Hirschmann2000", why = "derivative of the solidus fit: 123, 112, 102, 82 K/GPa at 1, 2, 3, 5 GPa" }
+T = { tex = "$T$", unit = "K", range = [1520.0, 1750.0], source = "Hirschmann2000", why = "dry solidus at 1-3 GPa" }
+alpha_T = { tex = "$\\alpha_T$", unit = "K$^{-1}$", range = [3.0e-5, 4.5e-5], source = "Bouhifd1996; Katz2003", why = "forsterite 2.8-4.5e-5 (400-2160 K, 1 bar)" }
+rho = { tex = "$\\rho$", unit = "kg\\,m$^{-3}$", range = [3200.0, 3400.0], source = "Katz2003; physical bound", why = "olivine at 1600 K, 0-3 GPa" }
+c_p = { tex = "$c_p$", unit = "J\\,kg$^{-1}$\\,K$^{-1}$", range = [1000.0, 1300.0], source = "Katz2003; physical bound", why = "Katz 1000; Dulong-Petit 1190-1240 plus anharmonic excess" }
+dS = { tex = "$\\Delta S$", unit = "J\\,kg$^{-1}$\\,K$^{-1}$", range = [300.0, 420.0], source = "Katz2003; KojitaniAkaogi1997", why = "Katz 300; Kojitani & Akaogi melting enthalpies 590-807 J/g -> 387-420" }
+tau_pc = { tex = "reaction times", unit = "s", source = "assumed", why = "kinetics unknown: two illustrative cases" }
+tau_map = { tex = "reaction time in the map", unit = "s", source = "assumed", why = "kinetics unknown" }
+
+# ------------------------------------------------------------------------------------------------------------------
+[p2_thermo]
+K = { tex = "$K$", unit = "GPa", scale = 1e-9, range = [105e9, 135e9], source = "Isaak1992", why = "olivine at 300-1600 K" }
+alpha_v = { tex = "$\\alpha_T$", unit = "K$^{-1}$", range = [3.0e-5, 4.5e-5], source = "Bouhifd1996", why = "forsterite, 400-2160 K" }
+T = { tex = "$T$", unit = "K", range = [1300.0, 1700.0], source = "assumed", why = "upper-mantle temperatures of Paper 1" }
+rho = { tex = "$\\rho$", unit = "kg\\,m$^{-3}$", range = [3200.0, 3400.0], source = "physical bound", why = "olivine" }
+c_p = { tex = "$c_p$", unit = "J\\,kg$^{-1}$\\,K$^{-1}$", range = [1150.0, 1300.0], source = "physical bound", why = "Dulong-Petit 1190-1240" }
+D_th = { tex = "$D_{\\mathrm{th}}$", unit = "m$^2$\\,s$^{-1}$", range = [0.5e-6, 1.0e-6], source = "PertermannHofmeister2006", why = "dunite 0.55-0.56 mm2/s at 890-1080 C; single crystals up to ~0.9" }
+grain = { tex = "grain size", unit = "m", range = [1e-3, 3e-2], source = "assumed", why = "Paper 1 grain-size prior 1-30 mm" }
+
+# ------------------------------------------------------------------------------------------------------------------
+[p2_texture]
+K_s = { tex = "$K_s$", unit = "GPa", scale = 1e-9, range = [105e9, 135e9], source = "Isaak1992", why = "olivine, 300-1600 K" }
+G_s = { tex = "$G_s$", unit = "GPa", scale = 1e-9, range = [60e9, 82e9], source = "Isaak1992", why = "olivine, 300-1600 K" }
+K_melt = { tex = "$K_m$", unit = "GPa", scale = 1e-9, range = [15e9, 40e9], source = "Bajgain2015", why = "1-bar 15-25 GPa; ~30-45 GPa at 3-5 GPa" }
+eta_melt = { tex = "melt viscosity", unit = "Pa\\,s", range = [1.0, 100.0], source = "Kushiro1976", why = "0.8-4 Pa s at 1.5-3 GPa on the liquidus; 100 a conservative upper value" }
+phi_ref = { tex = "melt fraction (panel c)", range = [0.002, 0.03], source = "Chantel2016; Saikia2021", why = "LVZ 'for melt fractions as low as ~0.2%'; PI-LAB 1-3 per cent" }
+aspect_tubule = { tex = "tubule aspect ratio", range = [0.05, 1.0], source = "Faul1994; physical bound", why = "alpha <= 1; tubules far thicker than films" }
+aspect_film = { tex = "film aspect ratio", range = [1e-4, 1e-2], source = "Faul1994; Faul1997; assumed", why = "'much smaller aspect ratios than triple junction tubules'; no numbers" }
+sigma_ln_aspect = { tex = "$\\sigma_{\\ln\\alpha}$", range = [0.5, 1.5], source = "assumed", why = "no measured value; brackets the sweep of Fig. 3" }
+film_fraction = { tex = "film share of melt", range = [0.0, 0.9], source = "Faul1997; Zhu2011", why = "tubules 'contain only ~10% of the total melt' (Faul) vs triple junctions dominate (Zhu)" }
+Lambda_range = { tex = "$\\Lambda$ range", range_tex = "3.7--16", source = "YamauchiTakei2024; HammondHumphreys2000a", why = "Hammond & Humphreys: V_S drop >= 7.9 per cent per per cent melt -> Lambda ~ 16" }
+
+# ------------------------------------------------------------------------------------------------------------------
+[p2_fabric]
+K0 = { tex = "host $K_0$", unit = "GPa", scale = 1e-9, range = [55e9, 65e9], source = "Christensen1996", why = "granitic crust" }
+G0 = { tex = "host $G_0$", unit = "GPa", scale = 1e-9, range = [33e9, 38e9], source = "Christensen1996", why = "granitic Poisson ratio 0.24" }
+eps_aligned = { tex = "aligned crack density", range = [0.01, 0.1], source = "Crampin1994; Hudson1981", why = "intact rock 'about 1.5 to 4.5 per cent'; criticality ~0.1; dilute theory" }
+"layer.T" = { tex = "layers: $T$", unit = "K", range = [1500.0, 1750.0], source = "Hirschmann2000", why = "dry solidus 1747 K at 3 GPa (below it volatiles are implied)" }
+"layer.P" = { tex = "layers: $P$", unit = "GPa", scale = 1e-9, range = [1e9, 5e9], source = "assumed", why = "asthenospheric depths" }
+"layer.d" = { tex = "layers: grain size", unit = "m", range = [3e-3, 1e-2], source = "HirthKohlstedt2003", why = "mantle grain sizes" }
+"layer.phi_rich" = { tex = "melt-rich melt fraction", range = [0.02, 0.10], source = "HoltzmanKohlstedt2007", why = "band values 0.10 / 0.02" }
+"layer.frac_rich" = { tex = "melt-rich share", range = [0.1, 0.5], source = "assumed", why = "mass balance as for the band fraction" }
+"layer.f_Hz" = { tex = "frequency", unit = "Hz", source = "assumed", why = "long-period example" }
+
+# ------------------------------------------------------------------------------------------------------------------
+[p2_partition]
+"MaunaLoa.Q_K" = { tex = "Mauna Loa $Q_K$", range = [25.0, 39.0], source = "Butler2025", why = "quoted 25; digitized Fig. 4 median at 10 Hz 39 (build/p2_hawaii_fit.json)" }
+"MaunaLoa.Q_mu" = { tex = "Mauna Loa $Q_S$", range = [108.0, 128.0], source = "Butler2025", why = "quoted 115, digitized 121, +- 7 digitizing error" }
+"Kilauea.Q_K" = { tex = "K\\={\\i}lauea $Q_K$", range = [403.0, 430.0], source = "Butler2025", why = "quoted 425, digitized 408 +- 5" }
+"Kilauea.Q_mu" = { tex = "K\\={\\i}lauea $Q_S$", range = [393.0, 430.0], source = "Butler2025", why = "quoted 400, digitized 423 +- 7" }
+VpVs = { tex = "$V_P/V_S$ for the weights", range = [1.7, 1.9], source = "Lin2014", why = "Mauna Loa 1.8-1.9, Kilauea 1.7-1.8 at 5-12 km" }
+mu_real = { tex = "shear modulus (weights)", unit = "GPa", scale = 1e-9, source = "assumed", why = "cancels in the shares" }
+rho = { tex = "density (weights)", unit = "kg\\,m$^{-3}$", source = "assumed", why = "cancels in the shares" }
+
+# ------------------------------------------------------------------------------------------------------------------
+[p2_hawaii]
+V_P = { tex = "$V_P$ at 6--9~km", unit = "km\\,s$^{-1}$", scale = 1e-3, range = [7000.0, 7500.0], source = "Lin2014", why = "'high-Vp (~7-7.5 km/s) ... between 5 and 12 km depth'" }
+VpVs_ML = { tex = "$V_P/V_S$, Mauna Loa", range = [1.80, 1.90], source = "Lin2014; Butler2025", why = "'high-Vp/Vs (1.8-1.9) values between 5 and 12 km depth'" }
+rho = { tex = "density", unit = "kg\\,m$^{-3}$", range = [2900.0, 3100.0], source = "Moore2001; Flinders2013", why = "dikes and sills 2.8-3.1 g/cc; intrusive cores > 2.85" }
+phi = { tex = "porosity", range = [0.01, 0.05], source = "Moore2001; Garcia2007; derived", why = "(rho_s - rho_b)/(rho_s - rho_f) with rho_b 2950-3000, rho_s 3000-3100; no direct measurement at depth" }
+K_s = { tex = "grain $K_s$", unit = "GPa", scale = 1e-9, range = [104e9, 120e9], source = "Christensen1996; physical bound", why = "gabbro 92 - peridotite 118 GPa at 200 MPa; lower bound K_sat of the stiffest measured velocities" }
+G_s = { tex = "grain $G_s$", unit = "GPa", scale = 1e-9, range = [52e9, 70e9], source = "Christensen1996; physical bound", why = "gabbro 44 - peridotite 70 GPa; lower bound G_sat" }
+kappa = { tex = "permeability", unit = "m$^2$", range = [1e-19, 1e-15], source = "ManningIngebritsen1999; IngebritsenScholl1993; Nara2011", why = "log k = -3.2 log z - 14; Kilauea rift at depth '< 1e-15 m2'; intact basalt 1e-19" }
+K_w = { tex = "pore water $K_f$", unit = "GPa", scale = 1e-9, range = [2.57e9, 2.75e9], source = "WagnerPruss2002; Stolper2009", why = "IAPWS-95 at hydrostatic 60-90 MPa, 365-440 K (19 K/km)" }
+eta_w = { tex = "pore water $\\eta_f$", unit = "Pa\\,s", range = [1.8e-4, 3.3e-4], source = "Huber2009", why = "same states" }
+K_g = { tex = "exsolved CO$_2$ $K_f$", unit = "GPa", scale = 1e-9, range = [0.32e9, 0.95e9], source = "SpanWagner1996; Gerlach2002", why = "CO2 at 160-265 MPa, 700-1100 K (CoolProp)" }
+eta_g = { tex = "exsolved CO$_2$ $\\eta_f$", unit = "Pa\\,s", range = [6.7e-5, 1.1e-4], source = "LaeseckeMuzny2017", why = "same states" }
+zeta_J = { tex = "Johnson $\\zeta_J$", range = [0.3, 1.0], source = "Johnson2001; assumed", why = "patch geometry unknown; the range of Fig. 2c" }
+eps_scan = { tex = "crack density allowed", source = "Schubnel2006", why = "Etna basalt 0.35-0.5 at 5-80 MPa is the heavily cracked end" }
+K_melt = { tex = "melt $K_m$", unit = "GPa", scale = 1e-9, range = [7e9, 25e9], source = "Bajgain2015", why = "hydrous MORB 7-14, dry basalt 24 +- 2 GPa" }
+eta_melt = { tex = "melt viscosity", unit = "Pa\\,s", range = [3.0, 300.0], source = "Kushiro1976; assumed", why = "basalt at 1100-1250 C, low pressure" }
+phi_max = { tex = "largest melt fraction (films)", source = "assumed", why = "near disaggregation" }
+film_fraction = { tex = "film share of melt", range = [0.0, 0.9], source = "Faul1997; Zhu2011", why = "as for the olivine texture" }
+aspect_tubule = { tex = "tubule aspect ratio", range = [0.05, 1.0], source = "Faul1994; physical bound", why = "alpha <= 1" }
+sigma_ln_aspect = { tex = "$\\sigma_{\\ln\\alpha}$", range = [0.5, 1.5], source = "assumed", why = "no measured value" }
+K_dry = { tex = "drained $K_{\\mathrm{dry}}$ ($=K_h$)", unit = "GPa", scale = 1e-9, block = "p2_hawaii_derived", source = "derived", why = "Gassmann inversion of rho, V_P, V_S with K_s, K_w, phi" }
+G_dry = { tex = "drained $G_{\\mathrm{dry}}$ ($=G_h$)", unit = "GPa", scale = 1e-9, block = "p2_hawaii_derived", source = "derived", why = "rho V_S^2" }
+
+[p2_hawaii_fit]
+band_fit = { tex = "fitted band", unit = "Hz", range_tex = "--", source = "Butler2025", why = "below the scattering band" }
+"dQ_dig.Q_K" = { tex = "digitizing error of $Q_K$", source = "derived", why = "digitizer calibration" }
+Q_frame = { tex = "censoring level of $Q_K$", source = "derived", why = "curve on the frame line" }
+corr_Hz = { tex = "correlation length for $n_{\\mathrm{eff}}$", unit = "Hz", range = [1.0, 2.0], source = "derived", why = "residual autocorrelation length; 2 Hz sensitivity" }
+
+# ------------------------------------------------------------------------------------------------------------------
+[p2_asthenosphere]
+obs_ratio = { tex = "observed $Q_K^{-1}/Q_S^{-1}$", range = [0.15, 0.6], source = "DurekEkstrom1995", why = "~30 per cent, no error bar; factor-of-2 band (ratio_tol, assumed)" }
+ratio_tol = { tex = "tolerance factor", source = "assumed", why = "no error bar given" }
+phi_list = { tex = "melt fractions", range = [0.002, 0.03], source = "Chantel2016; Saikia2021", why = "LVZ 0.2 per cent upwards; PI-LAB ~1 per cent" }
+eta_melt = { tex = "melt viscosities", unit = "Pa\\,s", range = [0.5, 100.0], source = "Kushiro1976", why = "0.8-4 Pa s at 1.5-3 GPa; hydrous/alkalic lower" }
+tau_pc = { tex = "reaction times", unit = "s", range = [1.0, 1e4], source = "assumed", why = "no kinetic constraint" }
+
+# ------------------------------------------------------------------------------------------------------------------
+[p2_geothermal]
+P_MPa = { tex = "isobar", unit = "MPa", range = [23.0, 30.0], source = "assumed", why = "just above the critical pressure 22.064 MPa (Wagner & Pruss 2002)" }
+T_range = { tex = "temperature range", unit = "K", source = "assumed", why = "brackets the pseudo-critical temperature" }
+kappa = { tex = "permeability", unit = "m$^2$", range = [1e-16, 1e-13], source = "ManningIngebritsen1999; assumed", why = "'permeabilities in the range of 1e-17 to 1e-14 m2'; fractured reservoirs up to 1e-13" }
+L = { tex = "drainage half-length", unit = "m", range = [0.05, 5.0], source = "assumed", why = "fracture spacing 0.1-10 m" }
+
+# ------------------------------------------------------------------------------------------------------------------
+[p2_reservoir]
+V_P = { tex = "$V_P$, brine-saturated", unit = "km\\,s$^{-1}$", scale = 1e-3, range = [1950.0, 2100.0], source = "WilliamsChadwick2012; Chadwick2012; FalconSuarez2018", why = "2050 (Table 1); logs 2013-2057; ~1950 to ~2100 m/s" }
+V_S = { tex = "$V_S$, brine-saturated", unit = "km\\,s$^{-1}$", scale = 1e-3, range = [620.0, 645.0], source = "WilliamsChadwick2012; Chadwick2012", why = "620 (Table 1); single shear log 643 m/s" }
+rho = { tex = "bulk density", unit = "kg\\,m$^{-3}$", range = [2030.0, 2060.0], source = "WilliamsChadwick2012; FalconSuarez2018", why = "2050 in both" }
+K_s = { tex = "grain $K_s$", unit = "GPa", scale = 1e-9, range = [36.9e9, 40e9], source = "WilliamsChadwick2012; FalconSuarez2018; Carcione2006", why = "36.9; 38.7 (XRD); 40 GPa" }
+phi = { tex = "porosity", range = [0.35, 0.42], source = "Chadwick2012; Zweigel2004", why = "'in the range 0.35 to 0.42 with a mean of 0.38'" }
+kappa = { tex = "permeability", unit = "m$^2$", range = [1e-12, 8e-12], source = "Chadwick2012; Zweigel2004; WilliamsChadwick2017", why = "1-3 D core/log; pumping tests 1.1-8.1 D" }
+patch_period = { tex = "patch period", unit = "m", range = [0.1, 8.0], source = "Savioli2016; Carcione2006; Chadwick2010", why = "80 cm (Savioli); 0.1 m patches (Carcione); CO2 layers < 8 m thick" }
+K_w = { tex = "brine $K_f$", unit = "GPa", scale = 1e-9, range = [2.30e9, 2.61e9], source = "WilliamsChadwick2012; FalconSuarez2018; Carcione2006", why = "2.305; 2.32-2.35 lab; 2.61 GPa" }
+eta_w = { tex = "brine $\\eta_f$", unit = "Pa\\,s", range = [7e-4, 1.2e-3], source = "FalconSuarez2018; Carcione2006", why = "8.5e-4 lab at 31-32 C; 1.2e-3" }
+K_c = { tex = "CO$_2$ $K_f$", unit = "GPa", scale = 1e-9, range = [0.026e9, 0.15e9], source = "SpanWagner1996; Alnes2011", why = "EOS from the 48 C plume core (10.5 MPa) to 12 MPa, 31 C" }
+eta_c = { tex = "CO$_2$ $\\eta_f$", unit = "Pa\\,s", range = [3.5e-5, 7.2e-5], source = "LaeseckeMuzny2017; WilliamsChadwick2017", why = "same states; 40-60 uPa s" }
+K_dry = { tex = "drained $K_{\\mathrm{dry}}$", unit = "GPa", scale = 1e-9, source = "derived", why = "Gassmann inversion of the log velocities (FalconSuarez2018 quote 3.1 GPa)" }
+G_dry = { tex = "drained $G_{\\mathrm{dry}}$", unit = "GPa", scale = 1e-9, source = "derived", why = "rho V_S^2 (FalconSuarez2018 quote 0.8 GPa)" }

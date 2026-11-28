@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]   # SPDX `license` string and `license-files` (PEP 639)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gsmq"
+dynamic = ["version"]           # single source: gsmq/__init__.py __version__
+description = "Seismic attenuation and transient rheology from two thermodynamic potentials (GSM)"
+readme = "README.md"
+requires-python = ">=3.11"      # tomllib (gsmq/composite.py)
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tushar Mittal" }]
+# numpy>=2.0: np.trapezoid (bipotential, dislocation, vbr_bridge); scipy>=1.13: first release built against NumPy 2.
+# sympy/mpmath: symbolic potentials and exact tangents (gsmq.linearise, gsmq.composite).
+dependencies = ["numpy>=2.0", "scipy>=1.13", "sympy>=1.11", "mpmath>=1.2"]
+
+[project.urls]
+Source = "https://github.com/PSU-Geofluids-Lab/gsmq-attenuation"
+Issues = "https://github.com/PSU-Geofluids-Lab/gsmq-attenuation/issues"
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.9"]   # first matplotlib release series built against NumPy 2
+test = ["pytest>=7.0", "nbformat>=5", "nbconvert>=7", "ipykernel"]   # notebooks: tests/test_tutorials.py
+repro = ["matplotlib>=3.9", "iapws>=1.5"]   # iapws: IAPWS-95 water properties (Paper 2 geothermal case)
+gui = ["streamlit>=1.40", "plotly>=5.20", "pandas>=2.0"]   # gsmq-gui: forward models and data fits in the browser
+
+[project.scripts]
+gsmq-gui = "gsmq.gui:main"
+
+[tool.setuptools]
+packages = ["gsmq", "gsmq.gui", "gsmq.data"]   # gsmq.data holds package data only (no __init__.py)
+
+[tool.setuptools.dynamic]
+version = { attr = "gsmq.__version__" }
+
+[tool.setuptools.package-data]
+"gsmq.data" = ["*.toml"]        # [composite] defaults for gsmq.composite after a non-editable install
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

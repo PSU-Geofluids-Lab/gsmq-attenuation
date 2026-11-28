@@ -1,0 +1,58 @@
+# Paper 2 geothermal application: published Q_P/Q_S models and the exact partition (repro/paper2/geothermal_partition.py)
+[p2_geothermal_data]
+sf_max          = 4.0                 # resolved nodes: spread function SF < 4 in both Q models, the "limit of adequate
+                                      # resolution" of Eberhart-Phillips et al. (2020, 2021); SF after Michelini & McEvilly
+                                      # (1991), small = compact resolution kernel. SF = 6.00 is the unconstrained default.
+                                      # The Zenodo README wording ("where SF<4, there is little information") is inverted.
+sf_strict       = 3.0                 # sensitivity: EP2021 regard SF 3-4 as patterns reasonable, values weakly constrained
+depth_range_km  = [1.0, 8.0]          # selects the model node depths 1, 3, 5, 8 km (the next node is 15 km)
+tvz_polygon     = "config/regions/nz_taupo_volcanic_2.coords"   # NSHM 2022 Taupo Rift domain (Gerstenberger et al. 2024;
+                                      # GNS-Science/nzshm-opensha, MIT licence; sha256 13b9f0d3...fce63)
+tvz_box         = [-39.3, -37.8, 175.6, 177.0]   # first-draft lat/lon box; now used only as the window of adjacent crust
+north_island_box = [-41.6, -34.4, 172.6, 178.6]
+field_radius_km = 10.0                # nodes within this distance of a field centre; 5 km keeps 3 columns, 15 km 15-16
+field_radius_sens_km = [5.0, 15.0]
+profile_max_km  = 15.0
+vpvs_ref        = 1.73
+vpvs_range      = [1.65, 1.85]
+n_perm          = 20000               # column permutations
+n_spatial       = 1000                # translation / random-centre placements
+n_region        = 2000                # TVZ-outline translations over the North Island
+perm_seed       = 1
+# EP2021 (GJI 227, 1204; refs/nz/ggab272.pdf): the 2.3 update solved frequency-independent Q over 1-22 Hz but only in
+# the Kaikoura region, fixing model parameters elsewhere at NZ-wide 2.2, so TVZ values are inherited from 2.2.
+# Q_P frequency convention. The NZ-wide Q_P (Eberhart-Phillips et al. 2015, SRL 86, 1655; refs/nz/0220150124.full.pdf)
+# is a merged model re-inverted in two final iterations over the combined data; it gives eq. (4),
+# Q_P(f) ~ 0.54 Q_P(alpha=0) (f/10)^0.5, for users who want frequency-dependent Q, and the 2021 update (EP2021) solved
+# frequency-independent Q. The TVZ values were started from the central North Island model of EP2008, which referred
+# Q to 10 Hz with alpha = 0.5 below 10 Hz and states that its Q10 "would appear larger" than frequency-independent
+# results equivalent to Q at ~5 Hz. If TVZ values kept the 2008 convention, the frequency-independent equivalent of
+# Q_S/Q_P is Q_S/Q_P x qsqp_factors: 1/0.54 inverted = x0.54 by SRL eq. (4), x(10/5)^0.5 = x1.41 by EP2008 -- the two
+# published relations point in OPPOSITE directions, so only the magnitude (< ~2) is bounded.
+qsqp_factors    = [0.54, 1.41]
+qsqp_factor_src = ["Eberhart-Phillips et al. 2015 eq. 4", "Eberhart-Phillips et al. 2008"]
+# convention-free comparison: TVZ vs adjacent crust imaged by the same regional study (EP2008 area D of SRL 2015
+# Fig. 1b, central North Island): nodes inside `adjacent_window` but outside the TVZ polygon
+adjacent_window = [-39.3, -37.8, 175.6, 177.0]
+# producing fields: power-station coordinates (all within 0.5-1.1 km of published positions; field centroids may be ~2 km off)
+fields = { Wairakei = [-38.62, 176.10], Ohaaki = [-38.53, 176.30], Rotokawa = [-38.62, 176.20], Kawerau = [-38.07, 176.73], Mokai = [-38.53, 175.92] }
+# Hauksson & Shearer (2006, JGR 111, B05302) sections 3.3, 4.3: regional Q_S/Q_P median 1.2, mean 1.3.
+# Schlotterbeck & Abers (2001, JGR 106, 30719): Q_S/Q_P ~ 0.5-0.7 in the LOWER CRUST beneath the Salton Trough (thermal).
+socal = { socal_median = 1.2, socal_mean = 1.3, salton_sw_lo = 0.5, salton_sw_hi = 0.7 }
+# Ponko & Sanders (1994, JGR 99, 2619-2635) abstract: positive P-wave dQ^-1 at 6-8 km beneath the SW edge of the resurgent
+# dome; S-wave near average at 6-7 km; "a compressible fluid such as supercritical water".
+ponko = { p_depth_km = [6, 8], s_avg_depth_km = [6, 7] }
+# literature values quoted in the text (sources cited in Paper II, geothermal section; checked against the publications)
+[p2_geothermal_data.lit]
+coso_depth_km        = [4, 10]        # Hauksson & Shearer 2006 sec. 3.3: Q_S/Q_P > 1 zones at 4-10 km in the greater Coso region
+yoshimoto_ratio      = [1.3, 2.4]     # Yoshimoto et al. 1993: Q_P^-1/Q_S^-1 in Kanto (coda normalisation), attributed to scattering
+yoshimoto_band_Hz    = [1.5, 24]
+infill_km            = [2, 3]         # low-density caldera infill (Eberhart-Phillips et al. 2008; Bannister et al. 2025)
+plume_bdt_km         = [6, 7]         # convection plumes to the brittle-ductile transition (Bertrand et al. 2012)
+mush_km              = [5, 11]        # low-V_P crystal mush (Bannister et al. 2025)
+vpvs_2km_depth       = 2              # depth of that observation [km]
+vpvs_2km             = 1.8            # V_P/V_S above this at 2 km near Wairakei, Rotokawa, Ngatamariki (Bannister et al. 2025)
+boiling_top_km       = [1, 2]         # natural-state boiling / steam zones confined to the upper reservoir (Bixley 2009; Solms 2026)
+ep08_equiv_Hz        = 5              # EP2008: earlier frequency-independent Q ~ Q near this frequency
+ep21_band_Hz         = [1, 22]        # EP2021: frequency-independent Q fitted over this band (Kaikoura update only)
+qp_ref_Hz            = 10             # Eberhart-Phillips et al. 2008: Q_P is Q at 10 Hz, ~ (f/10)^0.5 below

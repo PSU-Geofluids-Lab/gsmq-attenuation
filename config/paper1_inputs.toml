@@ -1,0 +1,49 @@
+# Paper-1 inputs that are NOT in config/params.toml (numbers-policy sweep, 2026-09-25).
+# Read by repro/paper_numbers.py, which writes them (and the results they produce) as LaTeX macros in
+# build/numbers_paper1.tex. These values were previously hard-coded in repro/paper_numbers.py; moving
+# them here changes no number (checked against repro/expected_numbers_paper1.json).
+# Values that are defaults of gsmq functions (VBRc sigma_p factor, premelt alpha_B, MushJF10 c_mu and
+# alpha_phi, SCAM Westerly parameters, Breithaupt stress-dip temperature) are NOT copied here: the
+# macros read them from the code. Units: SI unless the key name says otherwise.
+
+[olivine_monotone]              # no-roll-over check of OlivineJF10 Q^-1(f_surf) against temperature
+T_grid     = [1200.0, 1800.0, 25.0]   # [K] min, max, step
+
+[sum_rule]                      # random SPD check of the sum rule, eq. (sumrule)
+N_list     = [2, 10, 50, 200]   # numbers of internal variables
+n_rep      = 5                  # random systems per N
+seed       = 0
+
+[andrade_prony]                 # continuous Andrade band vs its discretised retardation series
+f_band     = [0.01, 1.0]        # [Hz] band of the median misfit
+n_f        = 60
+G_U        = 66e9
+n          = 0.27               # Andrade exponent
+eta        = 1e20               # [Pa s] steady viscosity
+beta_frac  = 0.02               # Andrade beta as a fraction of J_U (2 pi)^n / [Gamma(1+n) sin(n pi/2)]
+
+[narrow_kernel]                 # VBRc master-curve (pre-melting, McCarthy) narrow-kernel forms vs exact GSM
+Tn         = [0.85, 0.98]       # homologous temperatures T/T_s ("cold", "near"); must match fig04_narrow_kernel.py
+p_band     = [1e-14, 1e-3]      # normalised period band p = 1/(omega tau_M): seismic and tidal band
+n_p        = 23
+G_U        = 60e9               # scale only (results are normalised)
+tau_M      = 1e9                # [s] scale only
+
+[scam]                          # SCAM (Petit et al. 2024) constant-strain-rate test, Westerly granite
+rate       = 1e-5               # [1/s] axial strain rate
+pc         = 150e6              # [Pa] confining pressure
+
+[solidus]                       # dry peridotite solidus, Hirschmann (2000, G3 1:1042): T[C] = a P^2 + b P + c, P in GPa
+coeffs     = [-5.104, 132.899, 1120.66]
+
+[olivine_long_period]           # final review 2026-11-27: is Q^-1 at long periods monotonic in T? (JF10 at P_ref, d_ref)
+periods_s  = [3.15576e7, 3.15576e8]   # 1 yr, 10 yr
+T_grid     = [1300.0, 1900.0, 5.0]
+
+[hk03_diffusion]                # Hirth & Kohlstedt (2003) dry diffusion creep of olivine, Table 1 (eps = A s^n d^-p exp(-(E+PV)/RT))
+A          = 1.5e9              # [MPa^-n um^p s^-1]
+n          = 1.0
+p          = 3.0
+E          = 375e3              # [J/mol]
+V          = 6e-6               # [m^3/mol] (2-10 cm^3/mol)
+shear_factor = 3.0              # eta = sigma/(3 eps) (axial strain rate under differential stress -> shear viscosity)
