@@ -3,6 +3,7 @@
 Style: one categorical palette in fixed order, thin lines for the GSM route, open markers for the
 published closed form, recessive grid. Every figure is saved twice: demos/figs/<demo>.png (regenerated)
 and docs/figs/models/<page>.png (used by docs/models/*.md)."""
+import os
 import pathlib
 import numpy as np
 import matplotlib
@@ -31,9 +32,10 @@ plt.rcParams.update({
 
 
 def save(fig, demo_name, doc_name=None):
-    """Save to demos/figs/<demo_name>.png and (optionally) docs/figs/models/<doc_name>.png."""
+    """Save to demos/figs/<demo_name>.png and (optionally) docs/figs/models/<doc_name>.png. GSMQ_DEMO_DOC_FIGS=0 skips
+    the docs copy (the tests set it, so running them leaves the tracked documentation figures untouched)."""
     fig.savefig(DEMO_FIGS / f"{demo_name}.png", bbox_inches="tight")
-    if doc_name:
+    if doc_name and os.environ.get("GSMQ_DEMO_DOC_FIGS", "1") != "0":
         fig.savefig(DOC_FIGS / f"{doc_name}.png", bbox_inches="tight")
     plt.close(fig)
     print(f"saved demos/figs/{demo_name}.png" + (f" and docs/figs/models/{doc_name}.png" if doc_name else ""))

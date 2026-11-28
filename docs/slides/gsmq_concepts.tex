@@ -1,0 +1,681 @@
+% Concepts, theory and method behind gsmq. Build: tectonic gsmq_concepts.tex (figures: python make_slide_figs.py).
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{fontspec}
+\setsansfont{Fira Sans}[UprightFont=* Regular, BoldFont=* SemiBold, ItalicFont=* Italic,
+  BoldItalicFont=* SemiBold Italic]
+\setmonofont{Fira Mono}[Scale=0.92]
+\usefonttheme[onlymath]{serif}
+\usepackage{amsmath,amssymb,bm,booktabs,array,listings}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,decorations.pathreplacing,arrows.meta,positioning,calc,fit,backgrounds}
+
+% ---------------------------------------------------------------------------------------------- look
+\definecolor{ink}{HTML}{1F2A37}\definecolor{muted}{HTML}{5B6470}\definecolor{accent}{HTML}{1F5FA8}
+\definecolor{accent2}{HTML}{C8602B}\definecolor{rule}{HTML}{C9CED6}\definecolor{paper}{HTML}{FBFBF8}
+\definecolor{panel}{HTML}{EEF1F5}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamercolor{normal text}{fg=ink}\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=ink}\setbeamercolor{title}{fg=ink}\setbeamercolor{subtitle}{fg=muted}
+\setbeamercolor{block title}{fg=accent}\setbeamercolor{block body}{fg=ink}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\color{accent}\rule{0.42em}{0.42em}}}
+\setbeamertemplate{itemize subitem}{\color{muted}\textendash}
+\setbeamertemplate{enumerate item}{\color{accent}\bfseries\insertenumlabel.}
+\setlength{\leftmargini}{1.2em}
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.6em}{\usebeamerfont{footnote}\color{accent}\MakeUppercase{\insertsection}}\par\vspace{0.1em}%
+  \insertframetitle\par\vspace{0.15em}{\color{rule}\rule{\textwidth}{0.5pt}}}
+\setbeamertemplate{footline}{%
+  \hspace{1.3em}{\color{muted}\tiny gsmq \textperiodcentered\ two thermodynamic potentials: concepts and method}%
+  \hfill{\color{muted}\tiny\insertframenumber}\hspace{1.3em}\vspace{0.8em}}
+\setbeamersize{text margin left=1.3em,text margin right=1.3em}
+\lstset{basicstyle=\ttfamily\footnotesize\color{ink},keywordstyle=\color{accent},commentstyle=\color{muted},
+  language=Python,columns=fullflexible,keepspaces=true,showstringspaces=false}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ---------------------------------------------------------------------------------------------- symbols
+\newcommand{\bK}{\mathbf K}\newcommand{\bH}{\mathbf H}\newcommand{\bB}{\mathbf B}
+\newcommand{\bv}{\mathbf v}\newcommand{\balpha}{\boldsymbol\alpha}
+\newcommand{\Cu}{C_{\mathrm u}}\newcommand{\Cr}{C_{\mathrm r}}\newcommand{\Qinv}{Q^{-1}}
+\newcommand{\Dpot}{\mathcal D}\newcommand{\dd}{\mathrm d}
+\newcommand{\muted}[1]{{\color{muted}\small #1}}
+\newcommand{\refs}[1]{\par\vfill{\color{muted}\scriptsize #1}\par\vspace{0.2em}}
+
+% ---------------------------------------------------------------------------------------------- tikz parts
+\tikzset{
+  box/.style={draw=rule,fill=white,rounded corners=2pt,align=center,inner sep=4pt,font=\small},
+  key/.style={box,draw=accent,fill=panel},
+  arr/.style={-{Stealth[length=5pt]},thick,color=muted},
+  spring/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=3pt},thick,color=ink},
+  lbl/.style={font=\scriptsize,color=muted},
+}
+% spring from (a) to (b), horizontal
+\newcommand{\spring}[3]{\draw[thick] (#1) -- ++(0.15,0) coordinate(s1);
+  \draw[spring] (s1) -- ($(#2)+(-0.15,0)$); \draw[thick] ($(#2)+(-0.15,0)$) -- (#2);
+  \node[lbl,above] at ($(#1)!0.5!(#2)+(0,0.12)$) {#3};}
+% dashpot from (a) to (b), horizontal
+\newcommand{\dashpot}[3]{\path (#1) -- (#2) coordinate[pos=0.42](d1) coordinate[pos=0.58](d2);
+  \draw[thick] (#1) -- (d1); \draw[thick] ($(d1)+(0,0.16)$) -- ($(d1)+(0,-0.16)$);
+  \draw[thick] ($(d2)+(-0.24,0.24)$) -- ($(d2)+(0.04,0.24)$) -- ($(d2)+(0.04,-0.24)$) -- ($(d2)+(-0.24,-0.24)$);
+  \draw[thick] ($(d2)+(0.04,0)$) -- (#2); \node[lbl,below] at ($(#1)!0.5!(#2)+(0,-0.28)$) {#3};}
+% Kelvin element between (a) and (b): spring above, dashpot below
+\newcommand{\kelvin}[4]{\draw[thick] ($(#1)+(0,0.35)$) -- ($(#1)+(0,-0.35)$); \draw[thick] ($(#2)+(0,0.35)$) -- ($(#2)+(0,-0.35)$);
+  \spring{$(#1)+(0,0.35)$}{$(#2)+(0,0.35)$}{#3}\dashpot{$(#1)+(0,-0.35)$}{$(#2)+(0,-0.35)$}{#4}}
+
+\title{Seismic attenuation from two thermodynamic potentials}
+\subtitle{Concepts, theory and method of the \texttt{gsmq} framework}
+\author{Tushar Mittal}
+\date{}
+
+\begin{document}
+
+% ============================================================================================== title
+{\setbeamertemplate{footline}{}
+\begin{frame}
+\vspace*{2.8em}
+{\Huge\bfseries\color{ink} Seismic attenuation from\\[0.15em] two thermodynamic potentials\par}
+\vspace{0.9em}
+{\large\color{muted} Concepts, theory and method of the \texttt{gsmq} framework\par}
+\vspace{0.6em}{\color{accent}\rule{2.2cm}{1.5pt}}\par\vspace{1.6em}
+{\normalsize Tushar Mittal\par}
+\vspace{0.3em}
+{\small\color{muted} Background for the \texttt{gsmq} Python package and its two companion papers\par
+\texttt{github.com/PSU-Geofluids-Lab/gsmq-attenuation}\par}
+\end{frame}}
+
+\section{Overview}
+\begin{frame}{Contents}
+\vspace{0.6em}
+\begin{columns}[T]
+\column{0.47\textwidth}
+\begin{enumerate}\setlength{\itemsep}{0.9em}
+\item \textbf{Concept}\\\muted{one material, several measurements; internal variables and two potentials}
+\item \textbf{Linear theory}\\\muted{relaxation equation, normal modes, admissibility, read-outs}
+\item \textbf{Building models}\\\muted{Burgers chains, published models, the secular equation, combining mechanisms}
+\end{enumerate}
+\column{0.47\textwidth}
+\begin{enumerate}\setcounter{enumi}{3}\setlength{\itemsep}{0.9em}
+\item \textbf{From data to potentials}\\\muted{fitting as a convex problem; what data identify}
+\item \textbf{The bulk channel}\\\muted{fluids, melt and phase change as internal variables; the $Q_P$ partition}
+\item \textbf{Using \texttt{gsmq}}\\\muted{workflow and summary}
+\end{enumerate}
+\end{columns}
+\end{frame}
+
+% ============================================================================================== 1 concept
+\section{1 \textperiodcentered\ Concept}
+\begin{frame}{One material, several measurements}
+\vspace{0.4em}
+\centering
+\begin{tikzpicture}
+\node[key,minimum width=3.0cm,minimum height=1.4cm] (pot) at (0,0) {\textbf{Two potentials}\\[2pt] free energy $\Psi(\varepsilon,\balpha)$\\ dissipation $\Dpot(\dot\balpha)$};
+\node[key,minimum width=3.0cm,minimum height=1.4cm] (spec) at (5.0,0) {\textbf{Relaxation spectrum}\\[2pt] times $\tau_n$, strengths $\Delta_n$};
+\node[box,minimum width=3.9cm] (lab) at (10.2,1.45) {\textbf{Laboratory}\\ stress--strain records,\\ creep, forced oscillation};
+\node[box,minimum width=3.9cm] (seis) at (10.2,0) {\textbf{Seismology}\\ $\Qinv(\omega)$, phase velocity $V(\omega)$};
+\node[box,minimum width=3.9cm] (geo) at (10.2,-1.35) {\textbf{Geodesy and tides}\\ transients $J(t)$, Love number $k_2$};
+\draw[arr] (pot) -- (spec) node[lbl,midway,above=2pt]{normal modes};
+\foreach \t in {lab,seis,geo} \draw[arr,{Stealth[length=5pt]}-{Stealth[length=5pt]}] (spec.east) -- (\t.west);
+\node[lbl,align=center] at (5.0,-1.15) {read-outs $\rightarrow$ \quad $\leftarrow$ fits};
+\end{tikzpicture}
+\vfill
+\begin{minipage}{0.9\textwidth}
+A linear material at one state has one relaxation spectrum. Laboratory records, seismic attenuation and geodetic
+transients sample it in different windows of time and under different controls (strain or stress). Every read-out is
+computed from the spectrum, and each kind of data can be fitted to return it.
+\end{minipage}
+\vspace{0.8em}
+\end{frame}
+
+\begin{frame}{Models in use}
+\footnotesize
+\begin{tabular}{@{}L{4.0cm}L{4.4cm}L{5.4cm}@{}}
+\toprule
+Family & Typical use & Form \\
+\midrule
+Maxwell, standard linear solid & tides, simple anelasticity & one or two springs and a dashpot \\
+Burgers, extended Burgers & transient creep, broadband olivine & Kelvin elements, an absorption band \\
+Andrade & creep of ice and rock, tides & power-law transient creep \\
+Master curves, pre-melting & polycrystals near the solidus & normalised spectra in $\tau/\tau_M$ \\
+Power-law $Q(\omega)$ & seismology & $\Qinv\propto\omega^{-a}$ in a band \\
+\bottomrule
+\end{tabular}
+\vspace{1.1em}
+
+\normalsize\textbf{Questions a common framework should answer}
+\begin{itemize}\setlength{\itemsep}{0.15em}
+\item Is a given model thermodynamically admissible (stable, passive, causal)?
+\item How do mechanisms that act at the same time combine?
+\item How is a time series related to $\Qinv(\omega)$, and creep to relaxation?
+\item What can a given kind of data determine?
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Internal variables and two potentials}
+\begin{columns}[c]
+\column{0.44\textwidth}\centering
+\begin{tikzpicture}
+\coordinate (a) at (0,0); \coordinate (b) at (1.6,0); \coordinate (c) at (3.6,0);
+\draw[thick] (-0.25,0.6) -- (-0.25,-0.6); \draw[thick] (-0.25,0) -- (a);
+\spring{a}{b}{$k_1$}
+\kelvin{b}{c}{$k_2$}{$\eta$}
+\draw[thick] (c) -- ++(0.4,0) node[right]{$\sigma$};
+\draw[{Stealth[length=4pt]}-{Stealth[length=4pt]},muted] (-0.25,-1.05) -- (4.0,-1.05) node[midway,below,lbl]{total strain $\varepsilon$};
+\draw[{Stealth[length=4pt]}-{Stealth[length=4pt]},accent] (1.6,0.95) -- (3.6,0.95) node[midway,above,font=\scriptsize,color=accent]{internal variable $\beta$};
+\end{tikzpicture}\\[0.8em]
+$\Psi=\tfrac12k_1(\varepsilon-\beta)^2+\tfrac12k_2\beta^2,\quad \Dpot=\tfrac12\eta\dot\beta^2$\\[0.4em]
+\muted{standard linear solid: a spring in series with a Kelvin element}
+\column{0.52\textwidth}
+\begin{itemize}\setlength{\itemsep}{0.55em}
+\item The state is the strain $\varepsilon$ and internal variables $\balpha$ that record the history (here one, $\beta$).
+\item The \textbf{free energy} $\Psi(\varepsilon,\balpha)$ stores recoverable work: the springs.
+\item The \textbf{dissipation potential} $\Dpot(\dot\balpha)$ sets the rate of loss: the dashpot.
+\item With both convex the model is a \textbf{generalized standard material} (GSM), and the second law holds by
+construction.
+\end{itemize}
+\end{columns}
+\refs{Halphen \& Nguyen (1975); Biot (1954); Rice (1971); Maugin \& Muschik (1994)}
+\end{frame}
+
+% ============================================================================================== 2 theory
+\section{2 \textperiodcentered\ Linear theory}
+\begin{frame}{The two potentials}
+\vspace{0.3em}
+\[
+\Psi=\tfrac12\Cu\,\varepsilon^2+\varepsilon\,\bB^{\mathsf T}\balpha+\tfrac12\,\balpha^{\mathsf T}\bK\balpha,
+\qquad
+\Dpot=\tfrac12\,\dot\balpha^{\mathsf T}\bH\,\dot\balpha
+\]
+\vspace{0.4em}
+\begin{columns}[T]
+\column{0.47\textwidth}
+\begin{itemize}\setlength{\itemsep}{0.45em}
+\item $\Cu$: unrelaxed modulus, the instantaneous response
+\item $\bB$: coupling of strain to the internal variables
+\item $\bK$, $\bH$: Hessians of $\Psi$ and $\Dpot$ in $\balpha$, symmetric and positive definite (a stiffness and a
+viscosity matrix)
+\end{itemize}
+\column{0.47\textwidth}
+\begin{itemize}\setlength{\itemsep}{0.45em}
+\item Stress: $\sigma=\partial\Psi/\partial\varepsilon=\Cu\varepsilon+\bB^{\mathsf T}\balpha$
+\item Any smooth convex pair has this form as its second-order term about a reference state, so the linear theory is
+also the tangent of a nonlinear model.
+\item In an isotropic material bulk and shear decouple; each channel has its own pair.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The relaxation equation}
+\begin{columns}[c]
+\column{0.48\textwidth}
+The force conjugate to $\balpha$ equals the dissipative force (normality):
+\[
+\mathbf A=-\frac{\partial\Psi}{\partial\balpha}=\frac{\partial\Dpot}{\partial\dot\balpha}
+\]
+so the internal variables obey
+\[
+\boxed{\;\bH\,\dot\balpha+\bK\,\balpha=-\bB\,\varepsilon\;}
+\]
+\column{0.48\textwidth}
+\begin{itemize}\setlength{\itemsep}{0.55em}
+\item Rate of dissipation $\dot W_{\mathrm d}=\dot\balpha^{\mathsf T}\bH\dot\balpha=2\Dpot\ge0$ for every history.
+\item A variable with its own stiffness relaxes to equilibrium: recoverable (anelastic) strain.
+\item A variable with no stiffness of its own (a dashpot strain) gives steady flow: the relaxed modulus vanishes and
+the material is a fluid.
+\end{itemize}
+\end{columns}
+\refs{Biot (1954); Nowick \& Berry (1972)}
+\end{frame}
+
+\begin{frame}{Normal modes and the relaxation spectrum}
+\begin{columns}[c]
+\column{0.52\textwidth}
+Unforced relaxation $\balpha=\bv\,e^{-\lambda t}$ gives a generalized eigenproblem,
+\[
+\bK\,\bv_n=\lambda_n\,\bH\,\bv_n,\qquad \bv_m^{\mathsf T}\bH\,\bv_n=\delta_{mn}.
+\]
+Each mode has one time and one strength,
+\[
+\tau_n=1/\lambda_n,\qquad \Delta_n=(\bv_n^{\mathsf T}\bB)^2/\lambda_n,
+\]
+and the complex modulus is a sum of Debye terms,
+\[
+M(\omega)=\Cu-\sum_{n}\frac{\Delta_n}{1+i\omega\tau_n},\qquad \Qinv=M''/M'.
+\]
+\column{0.45\textwidth}\centering
+\includegraphics[width=0.95\linewidth]{figs/spectrum_debye.pdf}\\
+\muted{four illustrative modes: one Debye peak each (dashed) and $\Qinv$ (solid)}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Example: the standard linear solid}
+\begin{columns}[c]
+\column{0.42\textwidth}
+$\Cu=k_1,\enspace \bB=-k_1,\enspace \bK=k_1+k_2,\enspace \bH=\eta$
+\[
+\tau=\frac{\eta}{k_1+k_2},\qquad \Delta=\frac{k_1^2}{k_1+k_2}
+\]
+\[
+\Cr=\Cu-\Delta,\quad \Qinv(\omega)=\frac{\Delta\,\omega\tau}{\Cr+\Cu\,\omega^2\tau^2}
+\]
+\[
+\tau^{\mathrm{ret}}=\frac{\eta}{k_2}=\tau\,\frac{\Cu}{\Cr}
+\]
+\muted{$\Qinv$ peaks at $\omega\tau=\sqrt{\Cr/\Cu}$ (dashed); $k_2\to0$ gives the Maxwell body}
+\column{0.55\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/sls_readouts.pdf}\\[0.2em]
+\muted{$k_1=k_2$: dispersion and attenuation (left); relaxation and creep (right)}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Admissibility follows from convexity}
+\begin{columns}[T]
+\column{0.31\textwidth}
+\begin{block}{Stability and causality}
+$\bK$, $\bH$ positive definite $\Rightarrow\lambda_n>0$: every mode decays, and $M(\omega)$ satisfies the
+Kramers--Kronig relations.
+\end{block}
+\column{0.31\textwidth}
+\begin{block}{Passivity}
+$\Delta_n=(\bv_n^{\mathsf T}\bB)^2/\lambda_n\ge0$, so the loss modulus $M''(\omega)\ge0$ at every frequency.
+\end{block}
+\column{0.31\textwidth}
+\begin{block}{Sum rule}
+$\sum_n\Delta_n=\bB^{\mathsf T}\bK^{-1}\bB=\Cu-\Cr$: the Kramers--Kronig dispersion sum rule in modal form.
+\end{block}
+\end{columns}
+\vspace{1.2em}
+\begin{itemize}\setlength{\itemsep}{0.45em}
+\item $\Cr=\Cu-\bB^{\mathsf T}\bK^{-1}\bB$ is the Schur complement of the Hessian of $\Psi$, so joint convexity of
+the free energy is exactly $\Cr\ge0$.
+\item A linear model is a (possibly infinite) GSM exactly when its spectrum is non-negative.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Strain control and stress control}
+\begin{columns}[c]
+\column{0.52\textwidth}
+\textbf{Strain step} (relaxation):\quad $G(t)=\Cr+\sum_n\Delta_n\,e^{-t/\tau_n}$\\[0.8em]
+\textbf{Stress step} (creep): the same potentials, with a softer stiffness,
+\[
+\bH\,\dot\balpha+\Big(\bK-\frac{\bB\bB^{\mathsf T}}{\Cu}\Big)\balpha=-\frac{\bB}{\Cu}\,\sigma
+\]
+\[
+J(t)=\frac1{\Cu}+\sum_n\delta J_n\big(1-e^{-t/\tau^{\mathrm{ret}}_n}\big)+\frac{t}{\eta}
+\]
+\muted{The relaxation and retardation spectra are Gibbs duals: one material, and their times interlace.}
+\column{0.45\textwidth}\centering
+\includegraphics[width=0.95\linewidth]{figs/gibbs_dual.pdf}\\
+\muted{a chain of three Kelvin elements and a dashpot}
+\end{columns}
+\end{frame}
+
+\begin{frame}{One spectrum, many read-outs}
+\begin{columns}[c]
+\column{0.62\textwidth}
+\small
+\begin{tabular}{@{}L{3.0cm}L{5.4cm}@{}}
+\toprule
+Read-out & From the spectrum \\
+\midrule
+relaxation modulus & $G(t)=\Cr+\sum_n\Delta_ne^{-t/\tau_n}$\\
+creep compliance & $J(t)$ from the dual spectrum\\
+complex modulus & $M(\omega)=\Cu-\sum_n\Delta_n/(1+i\omega\tau_n)$\\
+attenuation & $\Qinv=M''/M'$\\
+energy per cycle & $\Delta W=\pi M''\varepsilon_0^2$,\ \ $\langle\Psi\rangle=\tfrac14M'\varepsilon_0^2$\\
+complex viscosity & $\eta^*=M/(i\omega)$\\
+tidal Love number & $k_2=\tfrac32\big/\big[1+19M/(2\rho gR)\big]$\\
+\bottomrule
+\end{tabular}
+\column{0.35\textwidth}\centering
+\includegraphics[width=0.8\linewidth]{figs/loop.pdf}\\
+\muted{steady loop at the attenuation peak; its area is the work dissipated per cycle}
+\end{columns}
+\refs{Love number of a homogeneous incompressible body: Efroimsky (2012); complex viscosity: Lau \& Holtzman (2019)}
+\end{frame}
+
+% ============================================================================================== 3 models
+\section{3 \textperiodcentered\ Building models}
+\begin{frame}{The generalized Burgers chain}
+\vspace{0.6em}
+\centering
+\begin{tikzpicture}
+\coordinate (p0) at (0,0); \coordinate (p1) at (1.5,0); \coordinate (p2) at (3.4,0);
+\coordinate (p4) at (5.6,0); \coordinate (p5) at (7.5,0); \coordinate (p6) at (9.3,0);
+\draw[thick] (-0.25,0.6) -- (-0.25,-0.6); \draw[thick] (-0.25,0) -- (p0);
+\spring{p0}{p1}{$J_U$}
+\kelvin{p1}{p2}{$\delta J_1$}{$\tau_1$}
+\draw[thick] (p2) -- ++(0.3,0); \node at (4.5,0) {$\cdots$}; \draw[thick] ($(p4)+(-0.3,0)$) -- (p4);
+\kelvin{p4}{p5}{$\delta J_k$}{$\tau_k$}
+\dashpot{p5}{p6}{$\eta$}
+\draw[thick] (p6) -- ++(0.4,0) node[right]{$\sigma$};
+\end{tikzpicture}
+\vspace{1.0em}
+\[
+J(s)=J_U+\sum_k\frac{\delta J_k}{1+s\tau_k}+\frac{1}{s\,\eta},\qquad s=i\omega
+\]
+\begin{itemize}\setlength{\itemsep}{0.35em}
+\item A spring in series with one Kelvin element per retardation time and, for a fluid, a Maxwell dashpot.
+\item Any non-negative retardation density is a chain with infinitely many elements, which a finite chain truncates.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Published models as GSMs}
+\footnotesize
+\begin{tabular}{@{}L{4.6cm}L{3.0cm}L{6.4cm}@{}}
+\toprule
+Model & GSM form & Note \\
+\midrule
+Maxwell, standard linear solid, Burgers & finite chain & one or two internal variables \\
+Andrade, Sundberg--Cooper & infinite chain & power-law retardation density \\
+Extended Burgers (Jackson \& Faul) & infinite chain & bounded absorption band plus a Maxwell element \\
+Master curve, pre-melting & closest admissible & the published $J_1$, $J_2$ are not a Kramers--Kronig pair \\
+Power-law and dislocation creep & tangent GSM & linear about the bias stress \\
+\bottomrule
+\end{tabular}
+\vspace{1.2em}
+
+\normalsize
+\begin{itemize}\setlength{\itemsep}{0.35em}
+\item Each published law is written as potentials, or as a non-negative spectrum, and checked against its equations.
+\item Where the published pair is not Kramers--Kronig consistent, \texttt{gsmq} gives the closest admissible model.
+\end{itemize}
+\refs{One page per model: \texttt{docs/models/} in the repository}
+\end{frame}
+
+\begin{frame}{Solving wide spectra: the secular equation}
+\begin{columns}[c]
+\column{0.5\textwidth}
+For a chain, $\bH^{-1/2}\bK\bH^{-1/2}$ is diagonal plus rank one, so the relaxation rates are the roots of
+\[
+J(-\lambda)=0.
+\]
+\begin{itemize}\setlength{\itemsep}{0.3em}
+\item One root between consecutive poles $1/\tau_k$, one beyond the fastest, and for a fluid one below the slowest.
+\item Strengths are residues: $\Delta_n=-1/\big[\lambda_n J'(-\lambda_n)\big]$.
+\item Bracketed roots stay exact for any span of times.
+\end{itemize}
+\column{0.47\textwidth}\centering
+\includegraphics[width=0.95\linewidth]{figs/secular.pdf}\\
+\muted{poles (dashed) and roots (dots) for a three-element chain with a dashpot}
+\end{columns}
+\refs{Park \& Schapery (1999); Golub \& Van Loan (2013)}
+\end{frame}
+
+\begin{frame}{Several mechanisms at once}
+\begin{columns}[T]
+\column{0.47\textwidth}
+\begin{block}{Common stress (series)}
+\centering
+\begin{tikzpicture}
+\node[box,minimum width=1.4cm] (a) {mech.\ A}; \node[box,right=0.5cm of a,minimum width=1.4cm] (b) {mech.\ B};
+\draw[thick] ($(a.west)+(-0.5,0)$) -- (a.west); \draw[thick] (a) -- (b); \draw[thick] (b.east) -- ++(0.5,0);
+\end{tikzpicture}\\[6pt]
+\raggedright
+Strain rates add, so compliances add:
+\[
+J=J_A+J_B,\qquad \frac1\eta=\sum_k\frac1{\eta_k}
+\]
+The sum is again a Burgers chain, admissible for any admissible inputs, fluids included.
+\end{block}
+\column{0.47\textwidth}
+\begin{block}{Common strain (parallel)}
+\centering
+\begin{tikzpicture}
+\node[box,minimum width=1.4cm] (a) {mech.\ A}; \node[box,below=0.25cm of a,minimum width=1.4cm] (b) {mech.\ B};
+\draw[thick] ($(a.north west)+(-0.35,0.15)$) -- ($(b.south west)+(-0.35,-0.15)$);
+\draw[thick] ($(a.north east)+(0.35,0.15)$) -- ($(b.south east)+(0.35,-0.15)$);
+\foreach \n in {a,b} {\draw[thick] (\n.west) -- ++(-0.35,0); \draw[thick] (\n.east) -- ++(0.35,0);}
+\end{tikzpicture}\\[6pt]
+\raggedright
+Moduli add. Strengths added to one shared $\Cu$ must fit within it, since $\Cr=\Cu-\sum_n\Delta_n\ge0$; a
+generalized Maxwell body, each arm with its own stiffness, stays admissible.
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Beyond the linear case}
+\footnotesize
+\begin{tabular}{@{}L{2.4cm}L{5.4cm}L{5.8cm}@{}}
+\toprule
+ & Associative (normality) & Non-associative \\
+\midrule
+Quadratic & normal modes and a spectrum: SLS, Burgers, Andrade, extended Burgers & linear, but the drag matrix is not
+symmetric: rates may be complex \\
+Not quadratic & power-law creep, brittle damage (convex dual potential) & dislocation back stress; Drucker--Prager and
+Armstrong--Frederick (bipotentials) \\
+\bottomrule
+\end{tabular}
+\vspace{1.0em}
+
+\normalsize
+\begin{itemize}\setlength{\itemsep}{0.4em}
+\item \textbf{Tangent GSM.} About a steady state a smooth nonlinear GSM linearises to the quadratic form, so its
+small-amplitude response is again a spectrum.
+\item \textbf{Attenuation at a bias.} $\Qinv=\tan\delta_1$, the phase lag of the fundamental of the strain under
+sinusoidal stress at fixed bias.
+\item \textbf{Second law without normality.} A separately convex bipotential with $b\ge\mathbf A\cdot\dot\balpha$
+keeps the dissipation non-negative.
+\end{itemize}
+\refs{de Saxc\'e \& Feng (1991); O'Connell \& Budiansky (1978); Hein et al.\ (2025)}
+\end{frame}
+
+% ============================================================================================== 4 fitting
+\section{4 \textperiodcentered\ From data to potentials}
+\begin{frame}{The fitting gauge}
+\begin{columns}[c]
+\column{0.4\textwidth}\centering
+\begin{tikzpicture}[yscale=0.95]
+\draw[thick] (0,1.3) -- (0,-1.9); \draw[thick] (3.8,1.3) -- (3.8,-1.9);
+\coordinate (l0) at (0,1.0); \coordinate (r0) at (3.8,1.0); \spring{l0}{r0}{$\Cr$}
+\foreach \y/\i in {-0.1/1,-1.3/N} {
+  \coordinate (l) at (0,\y); \coordinate (m) at (1.8,\y); \coordinate (r) at (3.8,\y);
+  \spring{l}{m}{$\Delta_{\i}$}\dashpot{m}{r}{$\Delta_{\i}\tau_{\i}$}}
+\node at (1.9,-0.72) {$\vdots$};
+\end{tikzpicture}\\[0.5em]
+\muted{generalized Maxwell (Wiechert) body}
+\column{0.57\textwidth}
+Every non-negative spectrum is the spectrum of a GSM. In the Wiechert gauge, variable $n$ is the viscous strain of
+one Maxwell arm:
+\[
+\Psi=\tfrac12\Cr\varepsilon^2+\tfrac12\sum_n\Delta_n(\varepsilon-\alpha_n)^2
+\]
+\[
+\Dpot=\tfrac12\sum_n\Delta_n\tau_n\,\dot\alpha_n^2
+\]
+so $\bK=\mathrm{diag}(\Delta_n)$, $\bH=\mathrm{diag}(\Delta_n\tau_n)$, $\bB=-(\Delta_1,\dots,\Delta_N)^{\mathsf T}$.
+\\[0.5em]
+Fitting the potentials becomes fitting non-negative strengths $\Delta_n$ on a fixed grid of times $\tau_n$.
+\end{columns}
+\end{frame}
+
+\begin{frame}{The read-outs are linear in the strengths}
+\textbf{Strain control} (relaxation, constant rate, any strain history):
+\[
+\sigma(t)=\Cr\varepsilon(t)+\sum_n\Delta_n\!\int_0^t\!e^{-(t-s)/\tau_n}\,\dd\varepsilon(s)
+\]
+\textbf{Stress control} (creep, recovery, forced oscillation), on a retardation grid:
+\[
+\varepsilon(t)=J_U\sigma(t)+\sum_k\delta J_k\!\int_0^t\!\big[1-e^{-(t-s)/\tau_k}\big]\dd\sigma(s)+\frac1\eta\int_0^t\!\sigma\,\dd s
+\]
+\textbf{Frequency data}: $M'$ and $M''$ are linear in $(\Cr,\Delta_n)$; with $\Qinv$ alone each datum gives
+\[
+\Qinv(\omega_i)\,M'(\omega_i)-M''(\omega_i)=0,\qquad\text{with the scale fixed by }\Cu=1.
+\]
+\muted{All unknowns are non-negative: $(\Cr,\Delta_n)\ge0$ or $(J_U,\delta J_k,1/\eta)\ge0$.}
+\end{frame}
+
+\begin{frame}{Solving the fit}
+\vspace{0.4em}
+\centering
+\begin{tikzpicture}[node distance=0.32cm, every node/.style={font=\footnotesize}]
+\node[box,text width=2.15cm,minimum height=1.25cm] (s1) {\textbf{1. Grid}\\ log-spaced times beyond the data window};
+\node[box,right=of s1,text width=2.15cm,minimum height=1.25cm] (s2) {\textbf{2. Design matrix}\\ exact convolutions, or $M'$, $M''$};
+\node[box,right=of s2,text width=2.15cm,minimum height=1.25cm] (s3) {\textbf{3. Solve}\\ non-negative least squares, curvature penalty};
+\node[box,right=of s3,text width=2.15cm,minimum height=1.25cm] (s4) {\textbf{4. Weight}\\ discrepancy principle};
+\node[key,right=of s4,text width=2.15cm,minimum height=1.25cm] (s5) {\textbf{5. Result}\\ admissible GSM and an ensemble};
+\foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5} \draw[arr] (\a) -- (\b);
+\end{tikzpicture}
+\vspace{1.0em}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Exact convolution.} For an input linear between samples (step $h$, slope $r_j$), each mode updates as
+\[
+q_n(t_j)=e^{-h/\tau_n}q_n(t_{j-1})+r_j\tau_n\big(1-e^{-h/\tau_n}\big)
+\]
+\column{0.45\textwidth}
+\begin{itemize}\setlength{\itemsep}{0.3em}
+\item The problem is convex, with a unique minimiser for a given penalty weight.
+\item The ensemble (bootstrap and a range of weights) shows where the data stop constraining the spectrum.
+\end{itemize}
+\end{columns}
+\refs{Honerkamp \& Weese (1989); \texttt{gsmq.fit} and the GUI \texttt{gsmq-gui}}
+\end{frame}
+
+\begin{frame}{What the data identify}
+\begin{columns}[c]
+\column{0.54\textwidth}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+\item[(i)] $\Qinv$ is a ratio: it fixes $\Delta_n/\Cu$; absolute moduli need $M'$ or a velocity.
+\item[(ii)] A change of internal variables leaves the spectrum unchanged: the spectrum is identifiable, the matrices
+are not.
+\item[(iii)] Data in $[\omega_1,\omega_2]$ constrain the spectrum for $1/\omega_2\lesssim\tau\lesssim1/\omega_1$.
+\item[(iv)] Linear data see only the quadratic part of the potentials.
+\item[(v)] Where temperature and grain size shift a band as a whole, they cannot be separated within it.
+\end{itemize}
+\column{0.43\textwidth}\centering
+\begin{tikzpicture}
+\fill[panel] (1.4,-0.05) rectangle (3.6,1.6);
+\draw[-{Stealth[length=5pt]},thick,muted] (0,0) -- (5.0,0) node[right,lbl]{$\log\tau$};
+\foreach \x/\h in {0.3/0.35,0.8/0.6,1.6/0.9,2.1/1.3,2.6/1.1,3.1/0.8,3.4/0.5,4.2/0.7,4.7/0.3}
+  \draw[line width=2.2pt,color=accent!40] (\x,0) -- (\x,\h);
+\foreach \x/\h in {1.6/0.9,2.1/1.3,2.6/1.1,3.1/0.8,3.4/0.5} \draw[line width=2.2pt,color=accent] (\x,0) -- (\x,\h);
+\node[lbl] at (1.4,-0.35) {$1/\omega_2$}; \node[lbl] at (3.6,-0.35) {$1/\omega_1$};
+\node[font=\scriptsize,color=accent] at (2.5,1.85) {constrained by data};
+\node[lbl,align=center] at (0.6,1.3) {penalty and\\ sum rule};\node[lbl,align=center] at (4.4,1.3) {penalty and\\ sum rule};
+\end{tikzpicture}
+\end{columns}
+\refs{Davies \& Anderssen (1997)}
+\end{frame}
+
+% ============================================================================================== 5 bulk
+\section{5 \textperiodcentered\ The bulk channel}
+\begin{frame}{Bulk mechanisms as internal variables}
+The bulk modulus $K(\omega)$ has its own pair of potentials; each mechanism adds internal variables and a time scale.
+\vspace{0.6em}
+
+\footnotesize
+\begin{tabular}{@{}L{3.6cm}L{4.4cm}L{5.8cm}@{}}
+\toprule
+Mechanism & Internal variable & Time scale \\
+\midrule
+Mesoscopic wave-induced flow & fluid content of layers or patches & diffusion over a patch, $L^2/D$, with $D=\kappa M_B/\eta_f$ \\
+Grain-scale squirt & fluid exchange between pores of different compliance & lubrication of thin pores, $\sim\eta_f/(K\alpha^3)$ \\
+Melting and freezing & melt fraction near the solidus & reaction time $\tau_{pc}$ \\
+Intergranular thermoelastic & temperature differences between grains & thermal diffusion over a grain, $\sim d^2/D_{\mathrm{th}}$ \\
+Biot global flow & flow relative to the frame & $\eta_f\phi/(2\pi\rho_f\kappa\alpha_\infty)$, usually far above the seismic band \\
+\bottomrule
+\end{tabular}
+\vspace{0.5em}
+
+\normalsize Each enters the same relaxation equation, so causality, passivity and the sum rule hold for every
+mechanism and for their combination.
+\refs{White (1975); Norris (1993); Mavko \& Nur (1975); Vaisnys (1968); Budiansky et al.\ (1983); Biot (1956)}
+\end{frame}
+
+\begin{frame}{Poroelastic potentials: a worked example}
+\begin{columns}[c]
+\column{0.47\textwidth}
+\[
+\Psi=\tfrac12K_{\mathrm{dry}}\varepsilon^2+\tfrac12M_B(\alpha_B\varepsilon-\zeta)^2
+\]
+\muted{$\zeta$ fluid content, $\alpha_B$ Biot coefficient, $M_B$ Biot modulus}\\[0.6em]
+Flow in a slab of half-width $L$ between drained boundaries: each Fourier mode of $\zeta$ relaxes on its own, with
+\[
+\tau_n=\frac{4L^2}{(2n-1)^2\pi^2D},\qquad
+\Delta_n=\frac{8\,\alpha_B^2M_B}{(2n-1)^2\pi^2},
+\]
+and $\sum_n\Delta_n=\alpha_B^2M_B=\Cu-\Cr$.
+\column{0.5\textwidth}\centering
+\includegraphics[width=\linewidth]{figs/slab_modes.pdf}\\
+\muted{mode strengths (left) and the bulk attenuation of the slab (right), with a high-frequency tail $\propto\omega^{-1/2}$}
+\end{columns}
+\refs{Biot (1956); Coussy (2004); Paper II, Section 2}
+\end{frame}
+
+\begin{frame}{Partition of P-wave loss}
+\begin{columns}[c]
+\column{0.56\textwidth}
+The P-wave modulus is $M_P=K+\tfrac43G$, so $M_P''=K''+\tfrac43G''$ and
+\[
+Q_P^{-1}=L_K\,Q_K^{-1}+L_S\,Q_S^{-1},\qquad L_K=\frac{K'}{M_P'},\quad L_S=\frac{\tfrac43G'}{M_P'},
+\]
+with $L_K+L_S=1$, exact at every frequency.
+\vspace{0.6em}
+\begin{itemize}\setlength{\itemsep}{0.35em}
+\item Bulk and shear mechanisms enter $Q_P$ with weights set by the real moduli.
+\item The velocity form $L_S=\tfrac43(V_S/V_P)^2$ is its low-loss limit.
+\end{itemize}
+\column{0.4\textwidth}\centering
+\begin{tikzpicture}
+\fill[accent] (0,0) rectangle (1.6,0.55); \fill[accent2] (1.6,0) rectangle (4.4,0.55);
+\node[font=\small,color=white] at (0.8,0.275) {$L_KQ_K^{-1}$}; \node[font=\small,color=white] at (3.0,0.275) {$L_SQ_S^{-1}$};
+\draw[decorate,decoration={brace,amplitude=5pt,mirror},muted] (0,-0.12) -- (4.4,-0.12) node[midway,below=6pt,font=\small,color=ink]{$Q_P^{-1}$};
+\end{tikzpicture}\\[0.5em]
+\muted{schematic: the two contributions to $Q_P^{-1}$}
+\end{columns}
+\refs{Anderson et al.\ (1965); Paper II, Section 2}
+\end{frame}
+
+% ============================================================================================== 6 gsmq
+\section{6 \textperiodcentered\ Using gsmq}
+\begin{frame}[fragile]{Workflow in \texttt{gsmq}}
+\vspace{0.3em}
+\centering
+\begin{tikzpicture}[node distance=0.32cm, every node/.style={font=\footnotesize}]
+\node[box,text width=2.15cm,minimum height=1.1cm] (w1) {\textbf{Potentials}\\ $\Psi$, $\Dpot$ or a spectrum};
+\node[box,right=of w1,text width=2.15cm,minimum height=1.1cm] (w2) {\textbf{Build}\\ \texttt{GSMModel}};
+\node[box,right=of w2,text width=2.15cm,minimum height=1.1cm] (w3) {\textbf{Read out}\\ $\Qinv$, $M'$, $G(t)$, $J(t)$};
+\node[box,right=of w3,text width=2.15cm,minimum height=1.1cm] (w4) {\textbf{Fit}\\ \texttt{gsmq.fit} or the GUI};
+\node[key,right=of w4,text width=2.15cm,minimum height=1.1cm] (w5) {\textbf{Check}\\ sum rule, passivity};
+\foreach \a/\b in {w1/w2,w2/w3,w3/w4,w4/w5} \draw[arr] (\a) -- (\b);
+\end{tikzpicture}
+\vspace{0.6em}
+\raggedright
+\begin{lstlisting}
+import numpy as np, gsmq
+m = gsmq.StandardLinearSolid(k1=60e9, k2=30e9, eta=1e18)   # or gsmq.GSMModel(K, H, B, C_u)
+w = 2 * np.pi * np.logspace(-9, 0, 200)
+q = m.Qinv(w)                                    # attenuation at angular frequencies w
+tau_ret, dJ, eta = m.retardation_spectrum()       # creep: the Gibbs dual spectrum
+res = gsmq.fit.fit_frequency(f_obs, Qinv_obs)     # an admissible GSM fitted to Q(f) data
+\end{lstlisting}
+\vspace{0.4em}
+\small \texttt{gsmq-gui} runs the forward models and fits a stress--strain record or $Q(f)$ data from a CSV file;
+the repository has tutorials, one page per model and runnable examples.
+\end{frame}
+
+\begin{frame}{Summary}
+\begin{columns}[T]
+\column{0.57\textwidth}
+\begin{enumerate}\setlength{\itemsep}{0.2em}
+\item Two convex potentials define the material; normality gives the relaxation equation.
+\item Its normal modes give one relaxation spectrum; stability, passivity and the sum rule follow from convexity.
+\item Relaxation, creep, $\Qinv(\omega)$, energy and tidal response are read-outs of that spectrum.
+\item Published models are chains or tangents of this form, and mechanisms combine without leaving it.
+\item Each kind of data is fitted by a convex problem, with what it can identify stated in advance.
+\item The bulk channel uses the same construction for fluids, melt and phase change.
+\end{enumerate}
+\column{0.38\textwidth}
+\begin{block}{Further reading}
+\small
+Code, documentation and tutorials:\\ \texttt{github.com/PSU-Geofluids-Lab/\\gsmq-attenuation}\\[5pt]
+Paper I: framework and the shear channel\\
+Paper II: the bulk channel, fluids and melt\\[2pt]
+\muted{companion papers for \emph{Geophysical Journal International}}
+\end{block}
+\end{columns}
+\end{frame}
+
+\end{document}

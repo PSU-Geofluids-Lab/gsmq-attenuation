@@ -63,10 +63,14 @@ Four tabs:
    use an example; choose strain or stress control; the fit, its residual, what the record identifies, Q^-1(f) and
    creep predicted with the ensemble, the spectrum and the potentials; JSON and CSV downloads.
 3. **Fit Q(f) data**: frequency or period, Q^-1 or Q, optional sigma of ln Q and M' or V with density (a comment line
-   `# rho_kg_m3 = 3300` in the CSV sets it); the same outputs, normalised when no modulus is given.
+   `# rho_kg_m3 = 3300` in the CSV sets it); the same outputs, normalised when no modulus is given. Columns are
+   recognised from their names (`freq`/`Hz` or `period`, `Q` or `Qinv`, `sigma`), so a file such as
+   `period_s,Q,sigma_lnQ` needs no clicks; a column that is not a positive number gives a message, not a crash.
 4. **How it works**: the equations, what each data type identifies, the CSV formats.
 
 Example CSVs in the upload format: the download button in each tab, or `gsmq.examples.write_csv`. Demos 41 and 42 run
 the same workflow as scripts. Tests: `tests/test_fit.py` (exactness of the convolution basis, a deliberately wrong
 quadrature that the test rejects, independent time-stepping, recovery inside the window, normalisation, gauges) and
-`tests/test_gui.py` (every tab with every example, headless).
+`tests/test_gui.py` (every tab with every example, headless) and `tests/test_gui_upload.py` (uploads in a user's own
+layout: period and Q, velocity in km/s with the density in a comment, a stress-strain record, a text column; the
+misfit shown equals that of a direct `gsmq.fit` call on the same numbers).

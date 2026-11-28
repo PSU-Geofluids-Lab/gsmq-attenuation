@@ -1,7 +1,7 @@
 """
 Demo 05 -- Beyond the associative corner: bipotentials and the second law.
 
-Run (from v2/):  python demos/05_nonassociative.py
+Run (from the repository root):  python demos/05_nonassociative.py
 Shows: Armstrong-Frederick kinematic hardening (dissipation >= 0 every step; back stress saturates at
 a/gamma); the separately convex Drucker-Prager bipotential certified numerically (convexity, Fenchel-Young,
 equality on the non-associated flow rule); SCAM and the full-polycrystal dislocation model with D >= 0.

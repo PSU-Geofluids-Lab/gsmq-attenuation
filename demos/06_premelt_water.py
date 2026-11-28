@@ -1,7 +1,7 @@
 """
 Demo 06 — Pre-melting peak and the water channel: the last two VBRc-consistent spectral channels.
 
-Run:  python demos/06_premelt_water.py (from v2/)
+Run:  python demos/06_premelt_water.py (from the repository root)
 Shows: (a) the Yamauchi-Takei (2016) near-solidus dissipation peak growing in amplitude toward the
 solidus (T_n = T/T_solidus -> 1) through the GSM Gibbs dual, and (b) the water (hydration) channel,
 which enters anelasticity through the diffusion-creep viscosity -- a shift of the Maxwell time tau_m

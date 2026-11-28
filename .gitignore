@@ -30,3 +30,6 @@ paper1/si/SI_main.pdf
 # external datasets: fetched by repro/fetch_external_data.sh (licensed CC-BY 4.0; not redistributed here)
 data/external/*
 !data/external/README.md
+
+# slide deck build logs (tectonic)
+docs/slides/*.log

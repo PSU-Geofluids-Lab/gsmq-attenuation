@@ -1,7 +1,7 @@
 """
 Demo 01 -- Quick start: one GSM, three read-outs (relaxation, creep, Q).
 
-Run (from v2/):  python demos/01_quickstart.py
+Run (from the repository root):  python demos/01_quickstart.py
 Shows: a physical Burgers model and a standard linear solid built from two potentials (K, H, B, C_u);
 their relaxation spectra and the sum rule; Q^-1 = M''/M'; the Gibbs dual (creep) spectrum; and broadband
 olivine (OlivineJF10) at upper-mantle conditions. Figures go to demos/figs/.

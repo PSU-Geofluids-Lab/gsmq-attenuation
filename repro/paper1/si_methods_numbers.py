@@ -12,7 +12,7 @@ Sources parsed (with `ast`, not imported, so nothing is recomputed):
     gsmq/bipotential.py (check_bipotential defaults)
 
 Outputs: build/p1_si_methods.tex (macros \\nM...), build/p1_si_methods.json
-Run (from v2/):  python repro/paper1/si_methods_numbers.py
+Run (from the repository root):  python repro/paper1/si_methods_numbers.py
 """
 from __future__ import annotations
 import ast, inspect, json, math, pathlib, re, sys, tomllib

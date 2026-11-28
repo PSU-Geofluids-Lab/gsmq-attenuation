@@ -23,7 +23,7 @@ Part C  Every chain model of the papers over its fitting and extrapolation range
         (an eigensolver-free check). The default dense driver is run on the same matrices for comparison.
 
 Outputs: build/p1_si_solver.tex (macros \\nSv...), build/p1_si_solver.json, build/p1_si_solver.png
-Run (from v2/): python repro/paper1/si_solver_range.py      (about 2-4 min)
+Run (from the repository root): python repro/paper1/si_solver_range.py      (about 2-4 min)
 """
 from __future__ import annotations
 import json, math, pathlib, sys, time, warnings

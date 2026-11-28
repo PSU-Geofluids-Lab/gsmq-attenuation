@@ -1,4 +1,4 @@
-"""Smoke tests for demos 26-42: each runs as a subprocess from v2/, exits 0 and writes its figure."""
+"""Smoke tests for demos 26-42: each runs as a subprocess from the repository root, exits 0 and writes its figure."""
 import pathlib
 import subprocess
 import sys
@@ -34,7 +34,7 @@ def test_demo_runs_and_writes_figure(name):
         fig.unlink()
     proc = subprocess.run([sys.executable, str(ROOT / "demos" / f"{name}.py")], cwd=ROOT,
                           capture_output=True, text=True, timeout=300,
-                          env={**__import__("os").environ, "MPLBACKEND": "Agg"})
+                          env={**__import__("os").environ, "MPLBACKEND": "Agg", "GSMQ_DEMO_DOC_FIGS": "0"})
     assert proc.returncode == 0, f"{name} failed:\n{proc.stdout[-2000:]}\n{proc.stderr[-4000:]}"
     assert fig.exists(), f"{name} did not write {fig}"
     assert fig.stat().st_size > 10_000

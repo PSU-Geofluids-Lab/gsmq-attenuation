@@ -10,7 +10,7 @@ calibration. Each fit is propagated exactly to Q^-1(f), G'(f) and the creep comp
 (parametric bootstrap x three smoothing weights) shows what noise and penalty weight move.
 
 Outputs: build/fig_datafit.{pdf,png,json}, build/numbers_datafit.tex (macros \\nDf...).
-Run (from v2/):  python repro/paper1/fig_data_to_potentials.py
+Run (from the repository root):  python repro/paper1/fig_data_to_potentials.py
 """
 from __future__ import annotations
 

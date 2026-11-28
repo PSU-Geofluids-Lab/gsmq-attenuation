@@ -1,7 +1,7 @@
 """
 Demo 40 -- The non-associated Drucker-Prager integrator and the general bipotential solver.
 
-Run (from v2/):  python demos/40_druckerprager_and_solver.py
+Run (from the repository root):  python demos/40_druckerprager_and_solver.py
 Shows: (a) drained triaxial compression of a dilatant material: the deviator stress saturates at the analytic strength
 q = (k - a_f sigma_c)/(1/sqrt(3) - a_f/3); (b) plastic volumetric strain against plastic shear strain: slope a_g (the
 dilatancy), where normality (associated flow) would give a_f; (c) the same Armstrong-Frederick cycle integrated by the

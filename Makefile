@@ -4,7 +4,7 @@ PY ?= python
 # single-threaded BLAS: the GSM matrices are small; threaded BLAS only adds overhead and collapses under load
 THREADS1 = OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 
-.PHONY: test numbers examples figures demos docs all
+.PHONY: test numbers examples figures demos docs slides all
 test:            ## full test suite (theory, benchmarks, number-drift guard)
 	$(THREADS1) $(PY) -m pytest -q
 numbers: examples ## regenerate build/numbers_paper1.tex (LaTeX macros) from config/params.toml + examples
@@ -29,8 +29,13 @@ figures: examples ## all Paper-1 figures -> build/fig0*.pdf (Figs 3 and 7 come f
 all: figures numbers paper2-numbers test
 demos:           ## run every demo (demos/figs/)
 	for f in demos/[0-9]*.py; do echo "== $$f"; $(THREADS1) $(PY) $$f > /dev/null || exit 1; done
-docs:            ## regenerate docs/api.md from the docstrings
+docs:            ## regenerate docs/api.md from the docstrings and the landing page docs/index.html
 	$(PY) docs/build_api.py
+	$(PY) docs/build_index.py
+slides:          ## concepts-and-method slide deck docs/slides/gsmq_concepts.pdf (needs Fira Sans and tectonic or xelatex)
+	$(PY) docs/slides/make_slide_figs.py
+	cd docs/slides && tectonic gsmq_concepts.tex
+	cd docs/slides && for n in 3 8 13 20; do pdftoppm -png -scale-to-x 560 -scale-to-y -1 -f $$n -l $$n -singlefile gsmq_concepts.pdf thumbs/slide$$(printf %02d $$n); done   # landing-page cards (poppler)
 
 .PHONY: paper2-figures paper2-numbers paper2 papers butler-digitize
 butler-digitize: ## re-digitize Butler (2025) Fig. 4 from refs/reading/ggaf474.pdf -> data/butler2025_fig4_digitized.csv (needs poppler pdfimages)

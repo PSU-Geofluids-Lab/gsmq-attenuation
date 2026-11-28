@@ -6,7 +6,7 @@ Each check compares a formula typed in paper1/si/*.tex with an independent gsmq 
 records the worst relative (or absolute) error. Nothing here changes gsmq.
 
 Outputs: build/p1_si_checks.json and build/p1_si_checks.tex (macros \\nChk... with the errors)
-Run (from v2/):  python repro/paper1/si_check_formulas.py
+Run (from the repository root):  python repro/paper1/si_check_formulas.py
 """
 from __future__ import annotations
 import json, math, pathlib, sys

@@ -7,7 +7,7 @@ Outputs
     build/p1_si_models_numbers.tex   macros \\nSM... (worked-example numbers and check residuals)
     build/p1_si_models_checks.json   the same values with notes
     build/p1_si_models_log.txt       human-readable log (one line per check, with the residual)
-Run (from v2/):  python repro/paper1/si_models_checks.py      (about 1-2 min)
+Run (from the repository root):  python repro/paper1/si_models_checks.py      (about 1-2 min)
 
 A residual is max |formula / gsmq - 1| over the stated grid unless the note says "absolute".
 Nothing here changes gsmq; parameters come from repro/paper1/si_models_params.py.

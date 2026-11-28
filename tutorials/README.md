@@ -13,7 +13,7 @@ ends with **Try it** exercises. Work through them in order.
 | 5 | [Bulk attenuation and the Q_P partition](05_bulk_and_partition.ipynb) | a fluid-flow bulk mechanism as a GSM; the exact split of P-wave loss into bulk and shear | Paper 2 §2, §6 |
 | 6 | [Inverting Q(f)](06_synthetic_inversion.ipynb) | noisy synthetic data → admissible spectrum; what the data decide and what the regulariser decides | Paper 1 synthetic inversion |
 
-**Running them.** From `v2/`, with the project environment active: `jupyter lab tutorials/`. The notebooks add the
+**Running them.** From the repository root, with the project environment active: `jupyter lab tutorials/`. The notebooks add the
 repository to `sys.path`, so no installation is needed. Requirements: numpy, scipy, sympy, mpmath, matplotlib.
 
 **Editing them.** The notebooks are generated from `build_tutorials.py` so they cannot drift from the code:

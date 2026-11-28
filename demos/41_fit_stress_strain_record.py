@@ -8,7 +8,7 @@ record of a standard linear solid is fitted the same way. The script prints what
 fitted potentials in the generalized Maxwell (Wiechert) gauge, and plots the record, Q^-1(f) predicted from the
 record against the truth with the ensemble spread, and the cumulative relaxation spectrum.
 
-Run from v2/:  python demos/41_fit_stress_strain_record.py      -> demos/figs/41_fit_stress_strain_record.png
+Run from the repository root:  python demos/41_fit_stress_strain_record.py      -> demos/figs/41_fit_stress_strain_record.png
 Your own data: a CSV with columns time_s, strain, stress_Pa (any names; see gsmq.examples.write_csv), then
     gsmq.fit.fit_time_series(t, strain, stress, control="stress" or "strain", noise=<s.d. or None>)
 or the GUI: `gsmq-gui`, tab 2.

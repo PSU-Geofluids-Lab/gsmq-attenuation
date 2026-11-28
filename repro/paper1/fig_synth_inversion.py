@@ -24,7 +24,7 @@ Analysis code: gsmq.inversion (fit + pruning, exact normalised read-outs, sum-ru
 refinement, ridge/coverage statistics). This script holds the configuration wiring, the summary tables and the figure.
 
 Outputs: build/fig_synth_inversion.{pdf,png,json}
-Run (from v2/):  python repro/paper1/fig_synth_inversion.py
+Run (from the repository root):  python repro/paper1/fig_synth_inversion.py
 """
 from __future__ import annotations
 import json, os, pathlib, sys, tomllib

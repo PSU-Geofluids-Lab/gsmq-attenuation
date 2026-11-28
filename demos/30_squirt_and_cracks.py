@@ -1,7 +1,7 @@
 """
 Demo 30 -- Grain-scale squirt flow and cracked-rock moduli.
 
-Run (from v2/):  python demos/30_squirt_and_cracks.py
+Run (from the repository root):  python demos/30_squirt_and_cracks.py
 Physics: thin, compliant cracks are squeezed shut by a passing wave faster than their fluid can escape into the
 stiffer pores ("squirt"). One penny crack drains through the disk-diffusion kernel Phi = 2 I1(g)/(g I0(g)),
 g = sqrt(i w/w_D), whose partial fractions sum_n (4/j_n^2)/(1 + i w/(w_D j_n^2)) (j_n: zeros of J0) are a positive

@@ -1,7 +1,7 @@
 """
 Demo 24 -- Non-associative laws as bipotentials (de Saxce & Feng 1991): Armstrong-Frederick and Drucker-Prager.
 
-Run (from v2/):  python demos/24_bipotentials.py
+Run (from the repository root):  python demos/24_bipotentials.py
 Shows: (a) Armstrong-Frederick kinematic hardening: stress and back stress, which saturates at a/gamma; (b) the
 cumulative dissipation is non-decreasing (every return-map increment D >= 0); (c) the separately convex
 Drucker-Prager bipotential: the Fenchel-Young gap b(x, A) - <A, x> is >= 0 over random admissible pairs and = 0

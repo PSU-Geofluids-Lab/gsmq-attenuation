@@ -1,7 +1,7 @@
 """
 Demo 18 -- Yamauchi & Takei pre-melting (2016) + direct melt effect (2024) as a GSM family.
 
-Run (from v2/):  python demos/18_premelt_melt.py
+Run (from the repository root):  python demos/18_premelt_melt.py
 Shows: the YT24 retardation spectrum X(tau'; T', phi) = (A_B + beta_B phi) tau'^alpha + A_P(T', phi) G(ln tau')
 (beta_B = 6.94, beta_P = 1.38, Delta_poro = 4 phi), its admissible GSMs (exact density and closest admissible
 fit to YT24 eq. 7), the near-solidus viscosity factor A_eta(T', phi) (YT16; YT24 eq. 10), and Q^-1 at 1 Hz

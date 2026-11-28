@@ -10,7 +10,7 @@ GSM status key:
 * parameter law: not a model on its own; it moves $\mathbf K$ or $\mathbf H$ of another model.
 * not a GSM object: a complex modulus or an elastic closure used inside other models; listed for completeness.
 
-Tests are in `tests/` (`ML` = `test_model_library.py`). Demos are in [`../../demos/`](../../demos/README.md). SI sections refer to `paper1/si/` (`SI_models.tex` inputs `SI_models_band.tex` and `SI_models_nonlinear.tex`; those two files were being written in parallel on 2026-09-26, so check the titles against the current SI); "none" means the Paper 1 SI has no section for that model yet.
+Tests are in `tests/` (`ML` = `test_model_library.py`). Demos are in [`../../demos/`](../../demos/README.md). The last column names the section of the Paper 1 Supporting Information (published with the paper, not in this repository) that derives each model; "none" means the Supporting Information has no section for it.
 
 ## Linear models, one shear channel (Paper 1)
 

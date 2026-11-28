@@ -1,7 +1,7 @@
 """
 Demo 37 -- Combining mechanisms and phases: series and parallel mechanisms, Voigt/Reuss/Hashin-Shtrikman.
 
-Run (from v2/):  python demos/37_mixing_and_homogenisation.py
+Run (from the repository root):  python demos/37_mixing_and_homogenisation.py
 Physics: (1) Co-active mechanisms in one volume. Under a COMMON STRAIN on a shared elastic backbone (parallel,
 gsmq.parallel_mechanisms) the dissipation potentials add, the internal-variable spaces form a direct sum, and the
 loss MODULI add exactly: M''_tot = sum_k M''_k (gsmq.loss_decomposition). Under a COMMON STRESS (series,

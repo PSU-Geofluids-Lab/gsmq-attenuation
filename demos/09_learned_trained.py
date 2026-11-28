@@ -2,7 +2,7 @@
 Demo 09 — Learned GSM, for real: (a) TRAIN an input-convex network across temperature so it
 generalises Q^-1(omega, T) to an unseen T; (b) FIT a GSM potential to sparse band-limited Q points.
 
-Run (from v2/):  python demos/09_learned_trained.py
+Run (from the repository root):  python demos/09_learned_trained.py
 Shows:
  (a) an ICNN trained on olivine Q^-1(omega) curves at T = 1200, 1300, 1400, 1500 K interpolates to a
      held-out T = 1350 K — the learned rheology generalises across conditions, and every prediction is

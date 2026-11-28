@@ -13,7 +13,7 @@ What is checked here, each against gsmq/bipotential.py or against an independent
       * closed-form return map (positive root of a quadratic) against ArmstrongFrederick._return_map
 Outputs: build/p1_si2_bipotential.tex (macros \\nSII...), build/p1_si2_bipotential.json,
          build/fig_p1_si2_dp.png/.pdf, build/fig_p1_si2_af.png/.pdf
-Run (from v2/):  python repro/paper1/si2_bipotential.py
+Run (from the repository root):  python repro/paper1/si2_bipotential.py
 """
 from __future__ import annotations
 import json, math, pathlib, sys

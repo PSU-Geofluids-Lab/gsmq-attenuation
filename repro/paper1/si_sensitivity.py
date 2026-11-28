@@ -23,7 +23,7 @@ For each perturbed model we recompute, exactly as repro/paper1/inversion_ql6_pre
 Baseline check: the unperturbed posterior mean must equal build/inversion_ql6_prem.json.
 
 Outputs: build/p1_si_sensitivity.json, build/p1_si_sensitivity.tex (a LaTeX table body + macros)
-Run (from v2/):  python repro/paper1/si_sensitivity.py [--tex-only]   (~4 min on 12 cores)
+Run (from the repository root):  python repro/paper1/si_sensitivity.py [--tex-only]   (~4 min on 12 cores)
 """
 from __future__ import annotations
 import copy, json, multiprocessing as mp, pathlib, sys, time, tomllib

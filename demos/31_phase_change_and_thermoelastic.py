@@ -1,7 +1,7 @@
 """
 Demo 31 -- Bulk relaxation by melting-freezing near the solidus, and by intergranular heat flow.
 
-Run (from v2/):  python demos/31_phase_change_and_thermoelastic.py
+Run (from the repository root):  python demos/31_phase_change_and_thermoelastic.py
 Physics: (1) Phase change. A pressure increment moves the solidus by the Clapeyron slope dT_s/dP, so the equilibrium
 melt fraction changes by (dphi/dT)(dT_s/dP) per unit pressure; melting changes the volume by dv per unit melt
 fraction. If the reaction keeps up (slow forcing) the rock is much more compressible: one retardation mode,

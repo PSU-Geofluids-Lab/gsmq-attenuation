@@ -3,7 +3,7 @@ Demo 16 -- The Andrade family as exact infinite GSM chains: Maxwell-Andrade (Tob
 pure Andrade (Mittag-Leffler relaxation), the pseudo-Andrade effective Maxwell body, Sundberg-Cooper, and a
 gsmq re-drawing of Tobie et al. (2025) Fig. 3 (silicates).
 
-Run (from v2/):  python demos/16_andrade_family.py
+Run (from the repository root):  python demos/16_andrade_family.py
 Shows: (1) the GSM chain (retardation density C tau^alpha per d ln tau, geometric tail sums) reproduces
 J*(w) = 1/G + beta Gamma(1+alpha)(i w)^-alpha + 1/(i w eta) and J(t) = 1/G + beta t^alpha + t/eta to ~1e-9;
 (2) the relaxation spectrum is NOT a power law (pure Andrade: G(t) = G E_alpha(-c t^alpha)); (3) the beta <->

@@ -12,7 +12,7 @@ that explains why v1's mantle checks failed.
 Inputs: config/params.toml, config/paper1_inputs.toml (Paper-1 inputs not in params.toml), plus the JSON written by the worked examples in repro/paper1/
 (`make examples` first; `make numbers` does both).
 
-Run:  python repro/paper_numbers.py [--snapshot]      (from v2/)
+Run:  python repro/paper_numbers.py [--snapshot]      (from the repository root)
 """
 from __future__ import annotations
 import json, math, pathlib, re, sys, tomllib

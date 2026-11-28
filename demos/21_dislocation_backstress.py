@@ -1,7 +1,7 @@
 """
 Demo 21 -- Nonlinear dislocation back stress (Breithaupt et al. 2023; Hein et al. 2025) and its linear tangents.
 
-Run (from v2/):  python demos/21_dislocation_backstress.py
+Run (from the repository root):  python demos/21_dislocation_backstress.py
 Shows: (a) Breithaupt Fig. 2 stress-reduction transients (forward creep for small drops, Bauschinger reverse
 strain for large drops) from the nonlinear GSM (Psi = 1/2 E_U (eps - eps_p)^2 + sigma_rho^2/(2M), convex dual
 dissipation potentials for glide and recovery); (b) at fixed bias, Q^-1 = tan(delta_1) barely depends on the

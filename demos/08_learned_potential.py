@@ -1,7 +1,7 @@
 """
 Demo 08 — Learned (neural-network) GSM potentials: the data-driven alternative to analytic forms.
 
-Run (from v2/):  python demos/08_learned_potential.py
+Run (from the repository root):  python demos/08_learned_potential.py
 Shows: the GSM forward map does not require an analytic potential (Andrade, Burgers, ...). (a) a
 relaxation spectrum LEARNED from data reproduces a target Q^-1(omega) curve to high accuracy while
 remaining thermodynamically admissible by construction (Delta_n>=0, C_relax>0 => Q^-1>=0); and (b)

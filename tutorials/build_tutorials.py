@@ -411,8 +411,11 @@ def build(execute=True):
         nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
         nb.cells = [nbf.v4.new_markdown_cell(src) if kind == "md" else nbf.v4.new_code_cell(src)
                     for kind, src in cells]
+        for i, c in enumerate(nb.cells):          # fixed ids and no timing: a rebuild leaves the files unchanged
+            c["id"] = f"{name[:2]}-cell-{i:02d}"
         if execute:
-            ExecutePreprocessor(timeout=900, kernel_name="python3").preprocess(nb, {"metadata": {"path": str(HERE)}})
+            ExecutePreprocessor(timeout=900, kernel_name="python3", record_timing=False).preprocess(
+                nb, {"metadata": {"path": str(HERE)}})
         nbf.write(nb, HERE / f"{name}.ipynb")
         print("wrote", name)
 

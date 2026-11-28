@@ -1,7 +1,7 @@
 """
 Demo 26 -- One pair of potentials, every read-out (a light version of Paper 1, Fig. 2).
 
-Run (from v2/):  python demos/26_readouts_one_potential.py
+Run (from the repository root):  python demos/26_readouts_one_potential.py
 Physics: a linear GSM is fixed by its free energy Psi = 1/2 C_u eps^2 + eps B^T a + 1/2 a^T K a and dissipation
 potential D = 1/2 adot^T H adot. The normal modes of K v = lambda H v give a relaxation spectrum (tau_n, Delta_n);
 the Gibbs dual gives the creep (retardation) spectrum. Every laboratory or geophysical observable is then a

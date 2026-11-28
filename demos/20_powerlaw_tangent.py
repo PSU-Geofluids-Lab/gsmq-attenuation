@@ -1,7 +1,7 @@
 """
 Demo 20 -- Tangent linearisation of power-law (Glen/dislocation) creep: a Maxwell GSM with eta_tan = eta_sec/n.
 
-Run (from v2/):  python demos/20_powerlaw_tangent.py
+Run (from the repository root):  python demos/20_powerlaw_tangent.py
 Shows: a Maxwell body whose dashpot follows edot = A sigma^n (dissipation potential D = n/(n+1) A^(-1/n)
 |adot|^(1+1/n), non-quadratic) is loaded by a bias stress sigma0 (e.g. convective stress in an ice shell) plus a
 small tidal perturbation. The integrated NONLINEAR response (markers) equals the tangent Maxwell GSM with

@@ -1,6 +1,6 @@
 # gsmq demos
 
-Short, runnable scripts that show what the package does. Run them from `v2/` with the project environment
+Short, runnable scripts that show what the package does. Run them from the repository root with the project environment
 (`make demos` runs them all; `for f in demos/[0-9]*.py; do python "$f"; done` does the same). Every demo exits 0.
 Figures go to `demos/figs/` (regenerated, not tracked). Demos 15–24 also write the figures used by the model
 pages, `docs/figs/models/*.png`, through the shared style module `demos/_plotstyle.py` (not a demo);

@@ -1,7 +1,7 @@
 """
 Demo 02 -- Broadband olivine (Jackson & Faul 2010 as an exact GSM) and partial melt.
 
-Run (from v2/):  python demos/02_olivine_mush.py
+Run (from the repository root):  python demos/02_olivine_mush.py
 Shows: Q^-1(f, T) of OlivineJF10 at upper-mantle conditions (monotone in T at long period -- no
 truncated-band roll-over), the T-grain-size trade-off, MushJF10 melt enhancement, and the melt-T
 degeneracy in Q (melt is a pure time shift in Q: 5% melt = ~80 K of warming).

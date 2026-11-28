@@ -1,7 +1,7 @@
 """
 Demo 28 -- How bulk and shear loss combine into Q_P: the exact partition.
 
-Run (from v2/):  python demos/28_bulk_partition.py
+Run (from the repository root):  python demos/28_bulk_partition.py
 Physics: an isotropic medium has two independent loss channels, K*(w) and mu*(w). The P-wave modulus is
 M_P* = K* + (4/3) mu*, so with REAL-part weights
     Q_P^-1 = L_K Q_K^-1 + L_S Q_S^-1,    L_K = K'/M_P',  L_S = (4/3) mu'/M_P',  L_K + L_S = 1

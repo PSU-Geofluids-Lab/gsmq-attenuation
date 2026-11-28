@@ -14,7 +14,7 @@ Temperature posteriors (grain size marginalised, log-uniform) from V_S only, Q o
 The data are noise-free (the posterior widths are the stated data errors, not a noise draw).
 
 Outputs: build/thermometry_joint.json, build/fig_p1_thermometry.{pdf,png}
-Run (from v2/):  python repro/paper1/thermometry_joint.py
+Run (from the repository root):  python repro/paper1/thermometry_joint.py
 """
 from __future__ import annotations
 import json, pathlib, sys

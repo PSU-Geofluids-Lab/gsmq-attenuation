@@ -15,7 +15,7 @@ each. The three span the expected physical range — hot ridge (high Q^-1) to ol
 HONEST CAVEAT: the studies report Q ranges/bands, not fully digitised Q^-1(f) curves; the points used
 here are representative values within each reported range. The fit is a proof-of-concept of the
 data-driven workflow (sparse, band-limited data => the spectrum is regularised, non-unique outside
-the measured band). Run (from v2/):  python demos/14_learned_data_examples.py
+the measured band). Run (from the repository root):  python demos/14_learned_data_examples.py
 """
 import numpy as np
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))

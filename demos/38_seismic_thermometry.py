@@ -1,7 +1,7 @@
 """
 Demo 38 -- Seismic thermometry from one spectrum: velocity and Q are two read-outs of the same M*(w).
 
-Run (from v2/):  python demos/38_seismic_thermometry.py
+Run (from the repository root):  python demos/38_seismic_thermometry.py
 Physics: the shear-wave phase velocity V = 1/Re sqrt(rho/M*(w)) and Q^-1 = M''/M' come from ONE complex modulus, so
 a V_S -> T conversion always contains an attenuation model. The temperature derivative splits into an anharmonic
 part (the unrelaxed modulus G_U(T) and density) and an anelastic part (the spectrum sliding with T); the classic

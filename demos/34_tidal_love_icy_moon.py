@@ -1,7 +1,7 @@
 """
 Demo 34 -- Tidal Love number k2 of an icy body for Maxwell, Andrade and Cole ice rheologies.
 
-Run (from v2/):  python demos/34_tidal_love_icy_moon.py
+Run (from the repository root):  python demos/34_tidal_love_icy_moon.py
 Physics: for a homogeneous, incompressible, self-gravitating sphere the degree-2 Love number follows from the
 elastic (Kelvin) solution by the correspondence principle, mu -> M*(w):
     k2(w) = (3/2) / (1 + 19 M*(w) / (2 rho g R)),     g = (4/3) pi G rho R.

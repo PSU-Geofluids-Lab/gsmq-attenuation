@@ -1,7 +1,7 @@
 """
 Demo 29 -- Wave-induced fluid flow (WIFF) and patchy saturation: the compressibility gate.
 
-Run (from v2/):  python demos/29_wiff_patchy_saturation.py
+Run (from the repository root):  python demos/29_wiff_patchy_saturation.py
 Physics: a passing wave squeezes a heterogeneous saturated rock; where pore pressure builds up differently
 (different fluids or frames) fluid flows between regions and dissipates energy. Strength = the gap between the
 undrained-per-patch (unrelaxed) and pressure-equilibrated (relaxed) moduli; time = pressure diffusion over the

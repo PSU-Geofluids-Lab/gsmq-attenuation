@@ -1,7 +1,7 @@
 """
 Demo 19 -- Bulk Maxwell vs bulk SLS, and the isotropic GSM (shear GSM + bulk GSM; Tobie et al. 2025 eqs. 15-20).
 
-Run (from v2/):  python demos/19_bulk_maxwell_sls.py
+Run (from the repository root):  python demos/19_bulk_maxwell_sls.py
 Shows: (a, b) T25 eq. 19 bulk Maxwell K~(w) reproduced by the GSM (markers) and the admissible bulk SLS with the
 same unrelaxed modulus and time; (c) K(t): the bulk Maxwell relaxes ALL volumetric stiffness (a bulk fluid), the
 SLS keeps K_R; (d) T25 eq. 20 tidal dissipation, split into its shear and bulk parts, equals the time-averaged

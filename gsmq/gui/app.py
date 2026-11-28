@@ -132,6 +132,44 @@ def read_csv_upload(upload):
     return df, rho
 
 
+def guess_column(cols, patterns, default=None):
+    """Index of the first column whose lower-case name matches a regex in `patterns` (tried in order), else `default`
+    (clipped to the last column; None stays None). Lets a well-labelled file need no clicks."""
+    for pat in patterns:
+        for i, c in enumerate(cols):
+            if re.search(pat, str(c).lower()):
+                return i
+    return None if default is None else min(default, len(cols) - 1)
+
+
+def guess_unit(name, table, rules, default):
+    """Unit key for a column name: the first (regex, unit) rule that matches, else `default`."""
+    n = str(name).lower()
+    for pat, unit in rules:
+        if re.search(pat, n) and unit in table:
+            return list(table).index(unit)
+    return list(table).index(default)
+
+
+QINV_PAT = r"q.?inv|q\^?-1|q⁻¹|1/q|atten"
+Q_PAT = r"^q($|[ _(\[])"
+PERIOD_PAT = r"period|^t_?p($|[ _(\[])"
+FREQ_PAT = r"freq|hz|^f($|[ _(\[])"
+
+
+def numeric_column(df, col, positive=False):
+    """Column `col` of an uploaded table as floats, or None after an error message when it holds text, gaps or (with
+    positive=True) values <= 0. Keeps a wrong column choice from ending in a traceback."""
+    v = pd.to_numeric(df[col], errors="coerce").to_numpy(float)
+    bad = ~np.isfinite(v) | ((v <= 0) if positive else False)
+    if bad.any():
+        what = "positive numbers" if positive else "numbers"
+        st.error(f"Column '{col}' has {int(bad.sum())} of {v.size} values that are not {what}. "
+                 "Pick another column, or remove those rows from the file.")
+        return None
+    return v
+
+
 def example_csv_bytes(ex):
     import tempfile
     with tempfile.NamedTemporaryFile("w+", suffix=".csv", delete=False) as fh:
@@ -380,16 +418,25 @@ def tab_series():
         df, _ = read_csv_upload(up)
         cols = list(df.columns)
         c = st.columns(3)
-        tc = c[0].selectbox("time column", cols, index=0, key="ts_tc")
-        ec = c[1].selectbox("strain column", cols, index=min(1, len(cols) - 1), key="ts_ec")
-        sc = c[2].selectbox("stress column", cols, index=min(2, len(cols) - 1), key="ts_sc")
+        tc = c[0].selectbox("time column", cols, index=guess_column(cols, [r"^t($|[ _(\[])", r"time"], 0), key="ts_tc")
+        ec = c[1].selectbox("strain column", cols, index=guess_column(cols, [r"strain", r"eps", r"^e($|[ _(\[])"], 1),
+                            key="ts_ec")
+        sc = c[2].selectbox("stress column", cols, index=guess_column(cols, [r"stress", r"sig", r"pa($|[ _)\]])"], 2),
+                            key="ts_sc")
         c = st.columns(3)
-        tu = c[0].selectbox("time unit", list(TIME_UNITS), key="ts_tu")
-        eu = c[1].selectbox("strain unit", list(STRAIN_UNITS), key="ts_eu")
-        su = c[2].selectbox("stress unit", list(STRESS_UNITS), key="ts_su")
-        t_s = df[tc].to_numpy(float) * TIME_UNITS[tu]
-        strain = df[ec].to_numpy(float) * STRAIN_UNITS[eu]
-        stress = df[sc].to_numpy(float) * STRESS_UNITS[su]
+        tu = c[0].selectbox("time unit", list(TIME_UNITS), key="ts_tu", index=guess_unit(
+            tc, TIME_UNITS, [(r"day", "day"), (r"hour|_h($|\b)|\(h\)|\[h\]", "h"), (r"min", "min")], "s"))
+        eu = c[1].selectbox("strain unit", list(STRAIN_UNITS), key="ts_eu", index=guess_unit(
+            ec, STRAIN_UNITS, [(r"micro|ustrain|µ", "microstrain"), (r"percent|pct|%", "per cent")],
+            "strain (dimensionless)"))
+        su = c[2].selectbox("stress unit", list(STRESS_UNITS), key="ts_su", index=guess_unit(
+            sc, STRESS_UNITS, [(r"gpa", "GPa"), (r"mpa", "MPa"), (r"kpa", "kPa")], "Pa"))
+        cols_num = [numeric_column(df, tc), numeric_column(df, ec), numeric_column(df, sc)]
+        if any(v is None for v in cols_num):
+            return
+        t_s = cols_num[0] * TIME_UNITS[tu]
+        strain = cols_num[1] * STRAIN_UNITS[eu]
+        stress = cols_num[2] * STRESS_UNITS[su]
         sig_var = np.nanstd(np.diff(stress)) / max(np.nanstd(stress), 1e-300)
         eps_var = np.nanstd(np.diff(strain)) / max(np.nanstd(strain), 1e-300)
         control_default = "stress" if sig_var < eps_var else "strain"
@@ -463,21 +510,34 @@ def tab_frequency():
         df, rho = read_csv_upload(up)
         cols = list(df.columns)
         c = st.columns(4)
-        fc = c[0].selectbox("frequency or period column", cols, index=0, key="qf_fc")
-        fkind = c[1].radio("that column is", ["frequency [Hz]", "period [s]"], key="qf_fk")
-        qc = c[2].selectbox("attenuation column", cols, index=min(1, len(cols) - 1), key="qf_qc")
-        qkind = c[3].radio("that column is", ["Q⁻¹", "Q"], key="qf_qk")
-        f = df[fc].to_numpy(float)
+        fi = guess_column(cols, [FREQ_PAT, PERIOD_PAT], 0)
+        fc = c[0].selectbox("frequency or period column", cols, index=fi, key="qf_fc")
+        is_period = bool(re.search(PERIOD_PAT, str(cols[fi]).lower())) and not re.search(FREQ_PAT, str(cols[fi]).lower())
+        fkind = c[1].radio("that column is", ["frequency [Hz]", "period [s]"], index=1 if is_period else 0,
+                           key="qf_fk")
+        qi = guess_column(cols, [QINV_PAT, Q_PAT], 1)
+        qc = c[2].selectbox("attenuation column", cols, index=qi, key="qf_qc")
+        is_q = bool(re.search(Q_PAT, str(cols[qi]).lower())) and not re.search(QINV_PAT, str(cols[qi]).lower())
+        qkind = c[3].radio("that column is", ["Q⁻¹", "Q"], index=1 if is_q else 0, key="qf_qk")
+        f = numeric_column(df, fc, positive=True)
+        q = numeric_column(df, qc, positive=True)
+        if f is None or q is None:
+            return
         f = 1 / f if fkind.startswith("period") else f
-        q = df[qc].to_numpy(float)
         q = 1 / q if qkind == "Q" else q
         c = st.columns(4)
-        sc = c[0].selectbox("σ of ln Q⁻¹ column (optional)", ["none"] + cols, key="qf_sc")
-        sq = df[sc].to_numpy(float) if sc != "none" else None
+        si = guess_column(cols, [r"sig|sd|err|unc"])
+        sc = c[0].selectbox("σ of ln Q⁻¹ column (optional)", ["none"] + cols, index=0 if si is None else si + 1,
+                            key="qf_sc")
+        sq = numeric_column(df, sc, positive=True) if sc != "none" else None
+        if sc != "none" and sq is None:
+            return
         mc = c[1].selectbox("modulus or velocity column (optional)", ["none"] + cols, key="qf_mc")
         if mc != "none":
             mk = c[2].selectbox("that column is", ["M′ [Pa]", "M′ [GPa]", "V [m/s]", "V [km/s]"], key="qf_mk")
-            vals = df[mc].to_numpy(float)
+            vals = numeric_column(df, mc, positive=True)
+            if vals is None:
+                return
             if mk.startswith("M"):
                 Mp = vals * (1e9 if "GPa" in mk else 1.0)
             else:

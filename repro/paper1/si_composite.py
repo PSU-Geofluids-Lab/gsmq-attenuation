@@ -8,7 +8,7 @@ Outputs
     build/p1_si_composite_log.txt      one line per check
     build/p1_si_composite.{pdf,png}    four-panel figure (Q^-1(f) at three biases, mechanism partition,
                                        deformation-mechanism map with the wattmeter grain size, time scales vs bias)
-Run (from v2/):  python repro/paper1/si_composite.py        (about 1 min)
+Run (from the repository root):  python repro/paper1/si_composite.py        (about 1 min)
 The figure function is reused by demos/25_composite_creep.py. Parameters: config/params.toml [composite].
 """
 from __future__ import annotations

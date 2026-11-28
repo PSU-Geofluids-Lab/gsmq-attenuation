@@ -1,7 +1,7 @@
 """
 Demo 23 -- VBRc anelastic methods and the Paper-1 olivine materials as GSMs (figures for docs/models).
 
-Run (from v2/):  python demos/23_vbrc_olivine.py
+Run (from the repository root):  python demos/23_vbrc_olivine.py
 Shows: (a) OlivineJF10 (Jackson & Faul 2010 extended Burgers, VBRc eburgers_psp) vs the VBRc transcription
 (markers) at three temperatures; (b) MushJF10 melt enhancement; (c) the McCarthy et al. (2011) master curve
 (VBRc xfit_mxw): printed narrow-kernel formula (markers) vs the exact-density and closest-admissible GSMs;

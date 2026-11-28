@@ -13,7 +13,7 @@ This script shows, concretely:
       independent by construction). That is the nonlinear/bipotential branch; the inverted linear
       spectrum is its small-strain limit.
 
-Run (from v2/):  python demos/11_forward_from_inverted.py
+Run (from the repository root):  python demos/11_forward_from_inverted.py
 """
 import sys, pathlib
 import numpy as np

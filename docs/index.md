@@ -10,7 +10,8 @@ shear channel and olivine thermometry) and Paper 2 (bulk attenuation and the $Q_
 | Document | What it is |
 |---|---|
 | [`../tutorials/README.md`](../tutorials/README.md) | **Students start here**: six executed notebooks, from two potentials to $Q$, olivine thermometry, nonlinear tangents, the bulk partition and inversion |
-| [`../README.md`](../README.md) | Install, quick start, layout, module map, relation to v1 |
+| [`../README.md`](../README.md) | Install, quick start, layout, module map |
+| [`slides/gsmq_concepts.pdf`](slides/gsmq_concepts.pdf) | Slides on the concepts and the method: the two potentials, normal modes, admissibility, read-outs, generalized Burgers chains, fitting and the bulk channel (source and rebuild: [`slides/README.md`](slides/README.md)) |
 | [`Q_to_potentials_primer.md`](Q_to_potentials_primer.md) | New-user primer: what $\mathbf K$, $\mathbf H$, $\mathbf B$, $C_u$ mean; $\tau$ vs $f$; how $Q^{-1}(\omega)$ becomes potentials |
 | [`notation.md`](notation.md) | The shared symbol table for both papers and all documentation |
 | [`fitting.md`](fitting.md) | Fitting the two potentials to data (stress--strain records and Q(f)), what each data type identifies, and the GUI (`gsmq-gui`) |
@@ -23,7 +24,7 @@ Classical: [Maxwell](models/maxwell.md), [Kelvin–Voigt](models/kelvin_voigt.md
 Andrade family and review sets: [Andrade and pseudo-Andrade](models/andrade.md), [Sundberg–Cooper](models/sundberg_cooper.md), [Cole & Durell ice](models/cole.md), [the Tobie et al. (2025) family](models/tobie_family.md).
 Olivine and melt: [extended Burgers / OlivineJF10 and the VBRc methods](models/olivine_jf10.md), [MushJF10](models/mush_jf10.md), [Yamauchi–Takei pre-melting and melt](models/premelt_yamauchi_takei.md), [McCarthy master curve](models/mccarthy_master_curve.md).
 Bulk: [bulk Maxwell, bulk SLS and the isotropic GSM](models/bulk_isotropic.md).
-Nonlinear: [power-law tangent](models/powerlaw_tangent.md), [dislocation back stress](models/dislocation_backstress.md), [SCAM brittle damage](models/scam.md), [bipotentials](models/bipotentials.md), [Drucker–Prager integrator and general bipotential solver](models/druckerprager.md).
+Nonlinear: [power-law tangent](models/powerlaw_tangent.md), [dislocation back stress](models/dislocation_backstress.md), [SCAM brittle damage](models/scam.md), [bipotentials](models/bipotentials.md), [Drucker–Prager integrator and general bipotential solver](models/druckerprager.md), [composite creep with grain-size and dislocation-density evolution](models/composite_creep.md).
 Data-driven: [learned potentials](models/learned_potentials.md).
 
 ## Analysis modules behind the papers' numbers
@@ -43,7 +44,7 @@ figures and write the macros.
 | [`Q_to_potentials_primer.md`](Q_to_potentials_primer.md) | From $Q^{-1}$ to potentials, step by step (Paper 1) |
 | [`theory_bulk.md`](theory_bulk.md) | Paper 2 bulk-channel derivations, with the audit errata that override the prototype text |
 | [`mechanisms_catalog.md`](mechanisms_catalog.md), [`framework_attenuation.md`](framework_attenuation.md) | Paper 2 framing: mechanism catalogue and attenuation mode map (`figs/attenuation_mode_map.png`) |
-| Paper 1 Supporting Information | Sections: second law to two potentials (`SI_thermo.tex`), normal modes and the Gibbs dual (`SI_derivations.tex`), the model library (`SI_models.tex`), power-law spectra and narrow kernels (`SI_andrade_prefactor.tex`), bipotentials (`SI_bipotential.tex`), inversion (`SI_inversion.tex`), sensitivity (`SI_sensitivity.tex`) |
+| Paper 1 Supporting Information | Published with Paper 1 (not in this repository): second law to two potentials, normal modes and the Gibbs dual, the model library, power-law spectra and narrow kernels, bipotentials, inversion, sensitivity |
 | [`priors.md`](priors.md) | The physical constraints every result must satisfy, and the tests that enforce them |
 
 ## Conventions (all modules)

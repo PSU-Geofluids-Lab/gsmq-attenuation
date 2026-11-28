@@ -23,7 +23,7 @@ CLAIM demonstrated below:
  (3) What is NOT recovered: gauge-dependent micro-structure (unobservable anyway), unresolved
      spectral detail (genuine loss), and anything nonlinear (Psi, D beyond quadratic).
 
-Run (from v2/):  python demos/12_inverse_vs_forward_potential.py
+Run (from the repository root):  python demos/12_inverse_vs_forward_potential.py
 """
 import sys, pathlib
 import numpy as np

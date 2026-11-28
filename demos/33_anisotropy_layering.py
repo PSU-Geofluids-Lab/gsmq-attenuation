@@ -1,7 +1,7 @@
 """
 Demo 33 -- Anisotropic attenuation: fine layering of attenuating layers, and aligned cracks.
 
-Run (from v2/):  python demos/33_anisotropy_layering.py
+Run (from the repository root):  python demos/33_anisotropy_layering.py
 Physics: (1) A stack of layers much thinner than the wavelength behaves as a transversely isotropic (VTI) medium,
 given by the Backus (1962) average. By the correspondence principle the average applies to the COMPLEX moduli of
 viscoelastic layers, so a layering of melt-rich (MushJF10, 10% melt) and melt-poor (OlivineJF10) mantle gives

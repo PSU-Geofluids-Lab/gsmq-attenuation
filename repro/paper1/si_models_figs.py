@@ -4,7 +4,7 @@ Paper 1 SI, Section S5: the two multi-panel figures of the model library.
 Fig. S1  build/p1_si_models_linear.{pdf,png}     one panel per linear model (classical, band, bulk)
 Fig. S2  build/p1_si_models_nonlinear.{pdf,png}  power-law tangent, dislocation back stress, SCAM, bipotentials
          build/p1_si_models_figs.json            settings and a few plotted values per panel
-Run (from v2/):  python repro/paper1/si_models_figs.py      (about 2 min; the dislocation panel integrates the
+Run (from the repository root):  python repro/paper1/si_models_figs.py      (about 2 min; the dislocation panel integrates the
 nonlinear model at 14 points)
 
 Parameters: repro/paper1/si_models_params.py (the same sets as si_models_checks.py, which writes the macros

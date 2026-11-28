@@ -1,7 +1,7 @@
 """
 Demo 39 -- A virtual forced-oscillation experiment: measure Q in the time domain, compare with M''/M'.
 
-Run (from v2/):  python demos/39_virtual_forced_oscillation.py
+Run (from the repository root):  python demos/39_virtual_forced_oscillation.py
 Physics: a laboratory attenuation apparatus (e.g. Jackson & Faul 2010) applies a small sinusoidal torque/stress and
 records the strain; Q^-1 is the tangent of the phase lag delta of strain behind stress, and the compliance amplitude
 gives the modulus. Here the "sample" is the GSM itself: the evolution law H adot + (K - B B^T/C_u) a = -B sigma(t)/C_u

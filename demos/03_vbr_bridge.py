@@ -1,7 +1,7 @@
 """
 Demo 03 -- The VBR calculator's anelastic methods as GSMs.
 
-Run (from v2/):  python demos/03_vbr_bridge.py
+Run (from the repository root):  python demos/03_vbr_bridge.py
 Shows: Andrade and extended Burgers reproduced by the GSM Gibbs (compliance) dual; Lau & Faul complex
 viscosity; Rudge (2025) tau_H; and the master-curve methods (pre-melting, McCarthy master curve), whose
 narrow-kernel formulas are NOT exact Kramers-Kronig pairs: the exact-kernel reading and the closest

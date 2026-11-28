@@ -1,7 +1,7 @@
 """
 Demo 17 -- The Cole & Durell (1995) ice model (Tobie et al. 2025, eq. 14) as a GSM: the closest-admissible case.
 
-Run (from v2/):  python demos/17_ice_cole.py
+Run (from the repository root):  python demos/17_ice_cole.py
 Shows: T25 eq. 14 pairs J1 = the narrow-kernel integral of a sech retardation density X with J2 = the exact
 Fuoss-Kirkwood loss of a DIFFERENT density F. It is therefore not a Kramers-Kronig pair. Three admissible GSMs:
 'exact' (X as a density: J2 at the peak 0.216 dD vs the printed 0.265 dD, i.e. the formula overstates the peak

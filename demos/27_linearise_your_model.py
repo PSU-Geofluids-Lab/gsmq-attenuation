@@ -1,7 +1,7 @@
 """
 Demo 27 -- Linearise your own nonlinear model: the exact small-amplitude tangent from its potentials.
 
-Run (from v2/):  python demos/27_linearise_your_model.py
+Run (from the repository root):  python demos/27_linearise_your_model.py
 Physics: a nonlinear creep law with a back stress x is written as potentials (sympy):
     glide potential   Omega_g(sigma, x) = A s0 cosh((sigma - x)/s0)       ->  eps_p_dot = dOmega_g/dsigma
     back-stress store Psi_b(x) = x^2/(2h)                                  (hardening modulus h)

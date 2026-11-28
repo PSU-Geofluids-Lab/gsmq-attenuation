@@ -1,7 +1,7 @@
 """
 Demo 36 -- One spectrum at many temperatures, grain sizes and water contents; recovering E_a from data.
 
-Run (from v2/):  python demos/36_arrhenius_and_scaling.py
+Run (from the repository root):  python demos/36_arrhenius_and_scaling.py
 Physics: for a linear GSM, multiplying every relaxation time by one factor a is exact time-temperature
 superposition: M(w; T) = M(a_T w; T_ref), so Q^-1(f; T) = Q^-1(a_T f; T_ref). Thermally activated mechanisms give
     a_T = exp[(E_a/R)(1/T - 1/T_ref)]                      (gsmq.arrhenius_shift; E_a includes P V* at pressure),

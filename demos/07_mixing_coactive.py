@@ -1,7 +1,7 @@
 """
 Demo 07 — Heterogeneous rocks: co-active mechanisms + multiphase / melt / crack mixing.
 
-Run (from v2/):  python demos/07_mixing_coactive.py
+Run (from the repository root):  python demos/07_mixing_coactive.py
 Shows: the linear homogenization layer that lifts the single-RVE, single-mineral models to real
 rocks. (a) CO-ACTIVE MECHANISMS -- several deformation mechanisms under one stress: strain rates add,
 so the compliances add exactly (J''_tot = sum_k J''_k), built as one admissible Burgers chain. (b) MULTIMINERALIC mixing: complex Voigt/Reuss bracket the response and

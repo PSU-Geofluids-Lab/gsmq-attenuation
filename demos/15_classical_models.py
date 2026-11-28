@@ -1,7 +1,7 @@
 """
 Demo 15 -- The classical finite GSMs: Maxwell, Kelvin-Voigt, standard linear solid, Burgers.
 
-Run (from v2/):  python demos/15_classical_models.py
+Run (from the repository root):  python demos/15_classical_models.py
 Shows, for each model, the four read-outs of ONE pair of potentials (creep J(t), relaxation G(t), Q^-1(f),
 storage M'(f)), computed by the GSM route (normal modes of K v = lambda H v, Gibbs dual for creep) and
 compared with the published closed forms (Tobie et al. 2025, Fig. 2; Nowick & Berry 1972) as open

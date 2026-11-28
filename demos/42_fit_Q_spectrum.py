@@ -7,7 +7,7 @@ same state. Q^-1 alone fixes only Delta_n/C_u inside its band: the fit is normal
 creep is set by the smoothing penalty, not the data. Adding G' makes the moduli absolute; the time-domain record
 constrains steady flow as well. A surface-wave Q^-1 with V_S and density (mantle example) shows the same with velocity.
 
-Run from v2/:  python demos/42_fit_Q_spectrum.py      -> demos/figs/42_fit_Q_spectrum.png
+Run from the repository root:  python demos/42_fit_Q_spectrum.py      -> demos/figs/42_fit_Q_spectrum.png
 Your own data: CSV with freq_Hz (or period), Qinv (or Q), optional sigma_lnQ and M_prime_Pa or V_m_s, then
     gsmq.fit.fit_frequency(f, Qinv, M_prime=..., or V=..., rho=..., sigma_lnQ=...)
 or the GUI: `gsmq-gui`, tab 3.

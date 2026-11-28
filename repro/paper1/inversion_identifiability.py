@@ -19,7 +19,7 @@ Data: Q^-1 at 12 frequencies in 0.005-0.1 Hz (surface-wave band), 5% (1-sigma, l
       * truth near the prior edge -> biased posterior mean (reported).
 
 Outputs: build/fig_p1_inversion_identifiability.{pdf,png}, build/inversion_identifiability.json
-Run (from v2/):  python repro/paper1/inversion_identifiability.py
+Run (from the repository root):  python repro/paper1/inversion_identifiability.py
 """
 from __future__ import annotations
 import json, pathlib, sys
