@@ -304,6 +304,29 @@ put_K("pilabTMeltFreeHi", T_for(qc, fc, mk["pilab_P"], dlo), "melt-free T [K] fo
 # Eilon & Abers: MushJF10 cannot reach the observed Q^-1 at plausible melt -> report the maximum
 put("eilonModelMax", q_mush(max(mk["eilon_phi"]), 1.0, mk["eilon_T"], mk["eilon_P"], dlo), 2,
     "MushJF10 Q^-1 at Eilon max phi (0.15), 1 Hz, eilon_T, d_min (upper bound of this model)")
+# Eilon & Abers with the near-solidus pre-melting model of Yamauchi & Takei (2016) and the direct melt effect of
+# Yamauchi & Takei (2024), VBRc xfit_premelt defaults (anelastic and viscous), dry solidus of Hirschmann (2000),
+# anharmonic G_U of the JF10 model at the same state; 1 Hz, the reference frequency of the observation.
+from gsmq import vbr_bridge as _vbp  # noqa: E402
+_sa, _sb, _sc = P1CFG["solidus"]["coeffs"]
+_TsE = _sa * (mk["eilon_P"] / 1e9) ** 2 + _sb * (mk["eilon_P"] / 1e9) + _sc + 273.15
+
+
+def q_premelt_eilon(phi, d, f=1.0, T=mk["eilon_T"], P=mk["eilon_P"]):
+    G = float(np.ravel(ol(T, P, d).G_U)[0])
+    tau_m = float(np.ravel(_vbp.premelt_viscosity(T, _TsE, P, d, phi))[0]) / G
+    return float(_vbp.premelt_yt24_gsm(G, tau_m, T / _TsE, phi).Qinv(W([f]))[0])
+
+
+_pp = mk["eilon_premelt_phi"]
+put("eilonPreTn", mk["eilon_T"] / _TsE, 3, "T/T_solidus at the ridge-axis check (Hirschmann 2000 dry solidus)")
+put_g("eilonPrePhiLo", 100 * _pp[0], "pre-melting comparison, lowest melt fraction [%]")
+put_g("eilonPrePhiHi", 100 * _pp[1], "pre-melting comparison, highest melt fraction [%]")
+put("eilonPreQLo", q_premelt_eilon(_pp[0], dlo), 2, "YT16+YT24 Q^-1 at 1 Hz, ridge-axis state, d_min, lowest phi")
+put("eilonPreQHi", q_premelt_eilon(_pp[1], dlo), 2, "YT16+YT24 Q^-1 at 1 Hz, ridge-axis state, d_min, highest phi")
+put_g("eilonPreDFine", mk["eilon_premelt_d_fine"] * 1e3, "finer grain size of the pre-melting comparison [mm]")
+put("eilonPreQFineLo", q_premelt_eilon(_pp[0], mk["eilon_premelt_d_fine"]), 2, "YT16+YT24 Q^-1 at 1 Hz, ridge-axis state, fine d, lowest phi")
+put("eilonPreQFineHi", q_premelt_eilon(_pp[1], mk["eilon_premelt_d_fine"]), 2, "YT16+YT24 Q^-1 at 1 Hz, ridge-axis state, fine d, highest phi")
 # NoMelt and Antarctica: melt-free T ranges over (Q, f, d)
 Tn = [T_for(1 / Q, f, mk["nomelt_P"], d) for f in mk["nomelt_f"] for Q in mk["nomelt_Q_obs"] for d in (dlo, dhi)]
 put_K("nomeltTLo", min(Tn), "melt-free T [K] for NoMelt Q, surface-wave f, d in d_range")

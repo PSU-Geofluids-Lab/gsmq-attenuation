@@ -599,6 +599,46 @@
   "latex": "0.018",
   "note": "MushJF10 Q^-1 at Eilon max phi (0.15), 1 Hz, eilon_T, d_min (upper bound of this model)"
  },
+ "eilonPreTn": {
+  "value": 1.0418479007459622,
+  "latex": "1.04",
+  "note": "T/T_solidus at the ridge-axis check (Hirschmann 2000 dry solidus)"
+ },
+ "eilonPrePhiLo": {
+  "value": 0.5,
+  "latex": "0.5",
+  "note": "pre-melting comparison, lowest melt fraction [%]"
+ },
+ "eilonPrePhiHi": {
+  "value": 3.0,
+  "latex": "3",
+  "note": "pre-melting comparison, highest melt fraction [%]"
+ },
+ "eilonPreQLo": {
+  "value": 0.015983587599661054,
+  "latex": "0.016",
+  "note": "YT16+YT24 Q^-1 at 1 Hz, ridge-axis state, d_min, lowest phi"
+ },
+ "eilonPreQHi": {
+  "value": 0.031742727218825956,
+  "latex": "0.032",
+  "note": "YT16+YT24 Q^-1 at 1 Hz, ridge-axis state, d_min, highest phi"
+ },
+ "eilonPreDFine": {
+  "value": 1.0,
+  "latex": "1",
+  "note": "finer grain size of the pre-melting comparison [mm]"
+ },
+ "eilonPreQFineLo": {
+  "value": 0.02939585876005774,
+  "latex": "0.029",
+  "note": "YT16+YT24 Q^-1 at 1 Hz, ridge-axis state, fine d, lowest phi"
+ },
+ "eilonPreQFineHi": {
+  "value": 0.05306946020245931,
+  "latex": "0.053",
+  "note": "YT16+YT24 Q^-1 at 1 Hz, ridge-axis state, fine d, highest phi"
+ },
  "nomeltTLo": {
   "value": 1546.1595635450367,
   "latex": "1546",

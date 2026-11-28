@@ -86,6 +86,8 @@ pilab_Qinv_obs = [0.0095, 0.0133]  # Saikia et al. 2021 abstract: Q_mu = 90 +/- 
 eilon_f   = [0.05, 1.0]
 eilon_T   = 1623.15         # K, ASSUMED ridge-axis mantle temperature (1350 deg C)
 eilon_phi = [0.10, 0.15]
+eilon_premelt_phi = [0.005, 0.03]  # melt fractions for the pre-melting comparison (Yamauchi & Takei 2016 + 2024 direct melt, VBRc xfit_premelt defaults)
+eilon_premelt_d_fine = 1e-3       # finer grain size for the same comparison [m] (below [jf10].d_range)
 eilon_Qinv_obs = [0.029, 0.056]  # Eilon & Abers 2017 (1 Hz): Q_S <= 25 'as an upper bound' for a <=150 km column, ~18-20 in their melt models, 34 if 250 km deep; Q_S 18-34
 # NoMelt: Russell & Dalton (2022, JGR 127, e2022JB025174): asthenospheric Q_mu ~ 50-70 from Rayleigh waves at
 # 20-150 s (lithosphere Q_mu > 1500); verified 2026-09-25 (the earlier 80-120 had no source)
