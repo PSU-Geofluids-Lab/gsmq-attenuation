@@ -357,7 +357,7 @@ def write_macros(o):
     rng_ = lambda a: f"{a[0]:g}--{a[1]:g}"                                  # noqa: E731
     M.update(GtLitCoso=rng_(L["coso_depth_km"]), GtLitYoshRatio=rng_(L["yoshimoto_ratio"]),
              GtLitYoshBand=rng_(L["yoshimoto_band_Hz"]), GtLitInfill=rng_(L["infill_km"]), GtLitPlume=rng_(L["plume_bdt_km"]),
-             GtLitMush=rng_(L["mush_km"]), GtLitVpVsTwo=f"{L['vpvs_2km']:g}", GtLitVpVsDepth=f"{L['vpvs_2km_depth']:g}", GtLitBoil=rng_(L["boiling_top_km"]),
+             GtLitMush=rng_(L["mush_km"]), GtLitVpVsTwo=f"{L['vpvs_2km']:g}", GtLitVpVsDepth=f"{L['vpvs_2km_depth']:g}", GtLitBoil=f"{L['boiling_top_km']:g}",
              GtLitQpRef=f"{L['qp_ref_Hz']:g}", GtLitEpBand=rng_(L["ep21_band_Hz"]), GtLitEpEquiv=f"{L['ep08_equiv_Hz']:g}")
     pk = CF["ponko"]
     M.update(GtPonkoPlo=f"{pk['p_depth_km'][0]:g}", GtPonkoPhi=f"{pk['p_depth_km'][1]:g}",

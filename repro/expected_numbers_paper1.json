@@ -59,6 +59,11 @@
   "latex": "23",
   "note": "max [um]"
  },
+ "jfCalDcoarse": {
+  "value": 165.1,
+  "latex": "165",
+  "note": "JF10 coarse specimen 6328 grain size [um]"
+ },
  "olTsens": {
   "value": 1600.0,
   "latex": "1600",
@@ -505,19 +510,29 @@
   "note": "upper [mm]"
  },
  "pilabQinvObsLo": {
-  "value": 0.008,
-  "latex": "0.008",
+  "value": 0.0095,
+  "latex": "0.0095",
   "note": "PI-LAB observed Q^-1, low (Saikia et al. 2021)"
  },
  "pilabQinvObsHi": {
-  "value": 0.015,
-  "latex": "0.015",
+  "value": 0.0133,
+  "latex": "0.0133",
   "note": "PI-LAB observed Q^-1, high"
  },
  "pilabTCLo": {
   "value": 1300.0,
   "latex": "1300",
   "note": "PI-LAB temperature, low [deg C]"
+ },
+ "pilabPerLo": {
+  "value": 15.0,
+  "latex": "15",
+  "note": "PI-LAB surface-wave period, low [s]"
+ },
+ "pilabPerHi": {
+  "value": 40.0,
+  "latex": "40",
+  "note": "PI-LAB surface-wave period, high [s]"
  },
  "pilabTCHi": {
   "value": 1350.0,
@@ -535,13 +550,13 @@
   "note": "NoMelt asthenospheric Q_S, high"
  },
  "eilonQinvObsLo": {
-  "value": 0.027,
-  "latex": "0.027",
+  "value": 0.029,
+  "latex": "0.029",
   "note": "ridge-axis observed Q^-1, low (Eilon & Abers 2017)"
  },
  "eilonQinvObsHi": {
-  "value": 0.045,
-  "latex": "0.045",
+  "value": 0.056,
+  "latex": "0.056",
   "note": "ridge-axis observed Q^-1, high"
  },
  "eilonPhiMaxPct": {
@@ -550,33 +565,33 @@
   "note": "largest melt fraction tried at the ridge axis [%]"
  },
  "pilabMeltFreeLo": {
-  "value": 0.007949579150615222,
-  "latex": "7.9\\times10^{-3}",
+  "value": 0.006488140275378926,
+  "latex": "6.5\\times10^{-3}",
   "note": "melt-free Q^-1 min, PI-LAB box"
  },
  "pilabMeltFreeHi": {
-  "value": 0.018120705922873813,
-  "latex": "0.018",
+  "value": 0.014447730231439386,
+  "latex": "0.014",
   "note": "melt-free Q^-1 max, PI-LAB box"
  },
  "pilabModelLo": {
-  "value": 0.008466803279907974,
-  "latex": "8.5\\times10^{-3}",
+  "value": 0.006912082818405636,
+  "latex": "6.9\\times10^{-3}",
   "note": "MushJF10 Q^-1 min over PI-LAB box (phi, T, f, d)"
  },
  "pilabModelHi": {
-  "value": 0.021775429805734454,
-  "latex": "0.022",
+  "value": 0.017393591521057003,
+  "latex": "0.017",
   "note": "MushJF10 Q^-1 max over PI-LAB box"
  },
  "pilabTMeltFreeLo": {
-  "value": 1643.0828445233562,
-  "latex": "1643",
+  "value": 1691.2055622774344,
+  "latex": "1691",
   "note": "melt-free T [K] for PI-LAB centre, d = d_max"
  },
  "pilabTMeltFreeHi": {
-  "value": 1550.293260279089,
-  "latex": "1550",
+  "value": 1593.063454339258,
+  "latex": "1593",
   "note": "melt-free T [K] for PI-LAB centre, d = d_min"
  },
  "eilonModelMax": {
@@ -1855,8 +1870,8 @@
   "note": "cot/sec error factor at alpha=0.257"
  },
  "sumRuleWorstRelErr": {
-  "value": 9.859542640347804e-16,
-  "latex": "1\\times10^{-15}",
+  "value": 8.666850203518887e-16,
+  "latex": "9\\times10^{-16}",
   "note": "max relative sum-rule error, random SPD, N<=sumRuleNmax"
  },
  "sumRuleNmax": {

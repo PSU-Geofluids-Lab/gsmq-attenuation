@@ -18,6 +18,7 @@ ntau       = 150
 cal_T      = [1173.0, 1473.0]   # 900-1200 deg C (JF10 abstract, verified 2026-09-25)
 cal_P      = 0.2e9
 cal_d_um   = [3.0, 23.0]        # JF10 new specimen 3.1 um + Jackson et al. (2002) series 3-23 um (verified from J02 text)
+cal_d_coarse_um = 165.1          # JF10 Table 2 coarse specimen 6328 (d = 165.1 um, as quoted by Ivins et al. 2022, GJI 228, 1975)
 cal_periods_s = [1.0, 1000.0]   # JF10 forced-oscillation periods
 
 [mush_jf10]                     # Paper-1 melt: MushJF10 (c_mu = 4.0, alpha_phi = 25; verified)
@@ -77,15 +78,15 @@ eilon_P   = 1.3e9
 nomelt_P  = 2.6e9
 antarctic_P = 3.2e9
 # PI-LAB (Saikia et al. 2021): surface-wave band
-pilab_f   = [0.01, 0.03]
-pilab_T   = [1573.15, 1623.15]  # K (Saikia et al. 2021 quote 1300-1350 deg C)
+pilab_f   = [0.025, 0.067]       # Saikia et al. 2021 abstract: Rayleigh-wave attenuation at 15-40 s periods
+pilab_T   = [1573.15, 1623.15]  # K, ASSUMED 1300-1350 deg C below 60 km (stated as our assumption in the text)
 pilab_phi = [0.01, 0.03]
-pilab_Qinv_obs = [0.008, 0.015]
+pilab_Qinv_obs = [0.0095, 0.0133]  # Saikia et al. 2021 abstract: Q_mu = 90 +/- 15 below 60 km
 # Eilon & Abers 2017: MOR axis, body waves
 eilon_f   = [0.05, 1.0]
-eilon_T   = 1623.15         # K (Eilon & Abers 2017: 1350 deg C)
+eilon_T   = 1623.15         # K, ASSUMED ridge-axis mantle temperature (1350 deg C)
 eilon_phi = [0.10, 0.15]
-eilon_Qinv_obs = [0.027, 0.045]
+eilon_Qinv_obs = [0.029, 0.056]  # Eilon & Abers 2017 (1 Hz): Q_S <= 25 'as an upper bound' for a <=150 km column, ~18-20 in their melt models, 34 if 250 km deep; Q_S 18-34
 # NoMelt: Russell & Dalton (2022, JGR 127, e2022JB025174): asthenospheric Q_mu ~ 50-70 from Rayleigh waves at
 # 20-150 s (lithosphere Q_mu > 1500); verified 2026-09-25 (the earlier 80-120 had no source)
 nomelt_f  = [0.0067, 0.05]

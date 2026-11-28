@@ -141,6 +141,7 @@ put("olDref", d0 * 1e3, 1, "reference grain size [mm]")
 put_K("jfCalTmin", jc["cal_T"][0], "JF10 calibration T min [K]"); put_K("jfCalTmax", jc["cal_T"][1], "JF10 calibration T max [K]")
 put("jfCalP", jc["cal_P"] / 1e9, 1, "JF10 calibration pressure [GPa]")
 put("jfCalDmin", jc["cal_d_um"][0], 2, "JF10 calibration grain size min [um]"); put("jfCalDmax", jc["cal_d_um"][1], 2, "max [um]")
+put("jfCalDcoarse", jc["cal_d_coarse_um"], 3, "JF10 coarse specimen 6328 grain size [um]")
 assert Ts in jc["T_list"] and TAGS[int(Ts)] == "SixteenHundred", "macros *SixteenHundred assume T_sens = 1600 K"
 put_K("olTsens", Ts, "reference temperature of the LVZ state (sensitivities, spectrum, tides) [K]")
 put("olGUSixteen", ol(Ts).G_U / 1e9, 3, "anharmonic G_U at 1600 K, P_ref [GPa]")
@@ -281,6 +282,8 @@ put("dRangeLo", dlo * 1e3, 1, "grain-size range lower bound [mm]"); put("dRangeH
 put_g("pilabQinvObsLo", mk["pilab_Qinv_obs"][0], "PI-LAB observed Q^-1, low (Saikia et al. 2021)")
 put_g("pilabQinvObsHi", mk["pilab_Qinv_obs"][1], "PI-LAB observed Q^-1, high")
 put_g("pilabTCLo", round(mk["pilab_T"][0] - 273.15, 2), "PI-LAB temperature, low [deg C]")
+put_g("pilabPerLo", round(1 / mk["pilab_f"][1]), "PI-LAB surface-wave period, low [s]")
+put_g("pilabPerHi", round(1 / mk["pilab_f"][0]), "PI-LAB surface-wave period, high [s]")
 put_g("pilabTCHi", round(mk["pilab_T"][1] - 273.15, 2), "PI-LAB temperature, high [deg C]")
 put_g("nomeltQObsLo", mk["nomelt_Q_obs"][0], "NoMelt asthenospheric Q_S, low (Russell & Dalton 2022)")
 put_g("nomeltQObsHi", mk["nomelt_Q_obs"][1], "NoMelt asthenospheric Q_S, high")
@@ -295,8 +298,9 @@ _mq = [q_mush(p, f, T, mk["pilab_P"], d) for p in mk["pilab_phi"] for T, f, d in
 put("pilabModelLo", min(_mq), 2, "MushJF10 Q^-1 min over PI-LAB box (phi, T, f, d)")
 put("pilabModelHi", max(_mq), 2, "MushJF10 Q^-1 max over PI-LAB box")
 qc = 0.5 * sum(mk["pilab_Qinv_obs"])
-put_K("pilabTMeltFreeLo", T_for(qc, 0.02, mk["pilab_P"], dhi), "melt-free T [K] for PI-LAB centre, d = d_max")
-put_K("pilabTMeltFreeHi", T_for(qc, 0.02, mk["pilab_P"], dlo), "melt-free T [K] for PI-LAB centre, d = d_min")
+fc = float(np.sqrt(mk["pilab_f"][0] * mk["pilab_f"][1]))   # geometric centre of the PI-LAB band
+put_K("pilabTMeltFreeLo", T_for(qc, fc, mk["pilab_P"], dhi), "melt-free T [K] for PI-LAB centre, d = d_max")
+put_K("pilabTMeltFreeHi", T_for(qc, fc, mk["pilab_P"], dlo), "melt-free T [K] for PI-LAB centre, d = d_min")
 # Eilon & Abers: MushJF10 cannot reach the observed Q^-1 at plausible melt -> report the maximum
 put("eilonModelMax", q_mush(max(mk["eilon_phi"]), 1.0, mk["eilon_T"], mk["eilon_P"], dlo), 2,
     "MushJF10 Q^-1 at Eilon max phi (0.15), 1 Hz, eilon_T, d_min (upper bound of this model)")
