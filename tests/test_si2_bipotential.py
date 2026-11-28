@@ -1,6 +1,6 @@
 """SI2 (bipotential theory): the identities and screens quoted in paper1/si2/SI2_main.tex, recomputed
 by repro/paper1/si2_bipotential.py. The claims tested are the ones the text makes."""
-import json, pathlib, subprocess, sys
+import json, math, pathlib, subprocess, sys
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -36,3 +36,11 @@ def test_no_potential_two_point_test(R):
 def test_af_closed_form_return_map(R):
     assert R["af_closed_form"] < 1e-9 and R["af_closed_form_n"] > 1000
     assert R["af_min_increment"] > 0
+
+
+def test_general_route_cost_is_quoted_as_an_order_of_magnitude(R):
+    """SI2 Section 7 says the general route is about 10^k times slower than the closed form; k is the rounded
+    log10 of a best-of-n timing ratio, so the sentence needs the route to be slower and k to match the ratio."""
+    c = R["slv_af_cycle"]
+    assert c["ratio"] > 3 and c["ratio_log10_rounded"] >= 1
+    assert abs(math.log10(c["ratio"]) - c["ratio_log10_rounded"]) <= 0.5

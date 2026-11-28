@@ -24,8 +24,6 @@ paper[12]/**/*.fdb_latexmk
 paper[12]/**/*.synctex.gz
 paper[12]/**/build.log
 paper[12]/**/build.out
-paper1/main.pdf
-paper1/si/SI_main.pdf
 
 # external datasets: fetched by repro/fetch_external_data.sh (licensed CC-BY 4.0; not redistributed here)
 data/external/*

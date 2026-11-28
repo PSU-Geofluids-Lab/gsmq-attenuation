@@ -252,9 +252,23 @@ R["slv_af"] = dict(n=nplastic, worst=worst, bad=nbad, plain=float(np.mean(passes
 # cyclic history: general vs closed
 ep_h = np.concatenate([np.linspace(0, .02, 100), np.linspace(.02, -.02, 200), np.linspace(-.02, .02, 200)])
 a1 = ArmstrongFrederick(SE, SA, SG, SSY); a2 = ArmstrongFrederick(SE, SA, SG, SSY)
-t0 = time.time(); sc1, Xc1 = a1.simulate(ep_h); tc = time.time() - t0
-t0 = time.time(); sc2, Xc2 = a2.simulate(ep_h, method="general"); tg = time.time() - t0
-R["slv_af_cycle"] = dict(dsig=float(np.abs(sc1 - sc2).max()), dW=float(abs(a1.Dcum - a2.Dcum) / a1.Dcum), t_closed=tc, t_general=tg, n=len(ep_h))
+sc1, Xc1 = a1.simulate(ep_h); sc2, Xc2 = a2.simulate(ep_h, method="general")
+
+
+def _best_time(method, n):
+    """Shortest wall-clock time of n fresh runs of the cycle (the minimum is the least affected by other load)."""
+    best = math.inf
+    for _ in range(n):
+        a = ArmstrongFrederick(SE, SA, SG, SSY); t0 = time.perf_counter(); a.simulate(ep_h, method=method)
+        best = min(best, time.perf_counter() - t0)
+    return best
+
+
+# The text quotes only the order of magnitude of the ratio: it is about 70 on an idle workstation and 80-90 under
+# load even as a best-of-n time, and it depends on the machine.
+tc, tg = _best_time("closed", 10), _best_time("general", 3)
+R["slv_af_cycle"] = dict(dsig=float(np.abs(sc1 - sc2).max()), dW=float(abs(a1.Dcum - a2.Dcum) / a1.Dcum), t_closed=tc,
+                         t_general=tg, ratio=tg / tc, ratio_log10_rounded=round(math.log10(tg / tc)), n=len(ep_h))
 # DP reduced solver vs closed form
 KK, GG = 10.0, 6.0
 def _closed(ptr, ttr, ag=AG_):
@@ -323,7 +337,7 @@ R["conv"] = dict(errs=errs, ratios=[errs[16] / errs[32], errs[32] / errs[64], er
 M.update({
     "nSIIslvAFn": f"{R['slv_af']['n']}", "nSIIslvAFworst": e10(R["slv_af"]["worst"]), "nSIIslvAFbad": f"{R['slv_af']['bad']}",
     "nSIIslvAFplain": f"{R['slv_af']['plain']:.1f}", "nSIIslvAFfast": f"{R['slv_af']['fast']:.1f}",
-    "nSIIintK": f"{KK:g}", "nSIIintG": f"{GG:g}", "nSIIslvSlow": f"{R['slv_af_cycle']['t_general'] / R['slv_af_cycle']['t_closed']:.0f}",
+    "nSIIintK": f"{KK:g}", "nSIIintG": f"{GG:g}", "nSIIslvSlowExp": f"{R['slv_af_cycle']['ratio_log10_rounded']}",
     "nSIIslvCycN": f"{R['slv_af_cycle']['n']}", "nSIIslvCycSig": e10(R["slv_af_cycle"]["dsig"]), "nSIIslvCycW": e10(R["slv_af_cycle"]["dW"]),
     "nSIIslvDPn": f"{R['slv_dp']['n']}", "nSIIslvDPworst": e10(R["slv_dp"]["worst"]), "nSIIslvDPpasses": f"{R['slv_dp']['passes']:.1f}",
     "nSIIrhoA": f"{R['rho'][0]['rho']:.4f}", "nSIIrhoAmeas": f"{R['rho'][0]['measured']:.4f}",
