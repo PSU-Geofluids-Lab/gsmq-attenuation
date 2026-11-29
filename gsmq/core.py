@@ -1,10 +1,10 @@
 """
-gsmq.core — Generalized Standard Material base class.
+gsmq.core: Generalized Standard Material base class.
 
 Implements the verified two-potential GSM theory (Paper I, Section 2; derivations in its Supporting Information):
 
     Free energy        Psi(eps, a) = 1/2 C_u eps^2 + B^T a eps + 1/2 a^T K a      [eq:Psi]
-    Dissipation pot.   phi(adot)   = 1/2 adot^T H adot                            [eq:phi]
+    Dissipation pot.   Phi(adot)   = 1/2 adot^T H adot                            [eq:phi]
     Stress             sigma = dPsi/deps = C_u eps + B^T a                        [eq:stress]
     Evolution          H adot + K a = -B eps                                      [eq:biot_ode]
     Complex modulus    M(w) = C_u - B^T (i w H + K)^{-1} B                        [eq:M]
@@ -127,7 +127,7 @@ class GSMModel:
         """
         _diagonal_spectrum : optional (tau_n, Delta_n) for the canonical diagonal construction
             (K=I, H=diag(tau), B=sqrt(Delta)). When given, the trivial GEP is short-circuited
-            (no dense eigh) — used by `from_spectrum` for large Andrade/mush spectra.
+            (no dense eigh); used by `from_spectrum` for large Andrade/mush spectra.
         """
         K = np.atleast_2d(np.asarray(K, float))
         H = np.atleast_2d(np.asarray(H, float))
@@ -205,7 +205,7 @@ class GSMModel:
         as a generalized Burgers chain: unrelaxed spring G_U = 1/J_U in series with one Kelvin
         element per retardation mode (k_n = 1/dJ_n, eta_n = tau_n/dJ_n) and, if eta_ss is finite,
         a Maxwell dashpot. Internal variables are the element strains beta:
-            Psi = 1/2 G_U (eps - sum beta)^2 + 1/2 sum k_n beta_n^2,   phi = 1/2 sum eta_n bdot_n^2
+            Psi = 1/2 G_U (eps - sum beta)^2 + 1/2 sum k_n beta_n^2,   Phi = 1/2 sum eta_n bdot_n^2
         =>  K = G_U 11^T + diag(k_n, [0]),  H = diag(eta_n, [eta_ss]),  B = -G_U 1,  C_u = G_U.
         K is SPD (x^T K x = G_U (sum x)^2 + sum k_n x_n^2 > 0). The GEP then returns the
         *relaxation* spectrum; retardation and relaxation times differ (tau_relax < tau_ret).
@@ -379,7 +379,7 @@ class GSMModel:
         Ms = lambda s: Cu - np.sum(Dl / (1.0 + s * tau))          # noqa: E731
         dMs = lambda s: np.sum(Dl * tau / (1.0 + s * tau) ** 2)   # noqa: E731
         # zeros of M(s) on s<0 lie between consecutive poles s=-1/tau_n (interlacing); M is
-        # increasing in s between poles. Solve in x=ln(-s) for robustness.
+        # increasing in s between poles. Solve in x=ln(-s), which keeps the bracketing stable.
         r = np.sort(1.0 / tau)                                      # pole rates, ascending
         f = lambda x: Ms(-np.exp(x))                               # noqa: E731
         lnr = np.log(r); tiny = 1e-12

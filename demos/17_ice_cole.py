@@ -1,5 +1,5 @@
 """
-Demo 17 -- The Cole & Durell (1995) ice model (Tobie et al. 2025, eq. 14) as a GSM: the closest-admissible case.
+Demo 17. The Cole & Durell (1995) ice model (Tobie et al. 2025, eq. 14) as a GSM: the closest-admissible case.
 
 Run (from the repository root):  python demos/17_ice_cole.py
 Shows: T25 eq. 14 pairs J1 = the narrow-kernel integral of a sech retardation density X with J2 = the exact
@@ -69,6 +69,6 @@ t = np.logspace(0, 8, 160); f = np.logspace(-9, 0, 160)
 fig, ax = readout_figure([dict(label="Cole, exact-X GSM", model=ms["exact"],
                                pub_Jw=lambda ww: rl.cole_published_Jstar(ww, ex.G, ex.eta)),
                           dict(label="Cole, FK GSM", model=ms["fk"])],
-                         t, f, "Cole ice model: four read-outs of the admissible GSMs (markers: printed eq. 14)",
+                         t, f, "Cole ice model: four response functions of the admissible GSMs (markers: printed eq. 14)",
                          every=10)
 save(fig, "17_cole_readouts", "cole_readouts")

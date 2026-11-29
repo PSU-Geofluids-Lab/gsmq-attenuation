@@ -1,5 +1,5 @@
 """
-Demo 42 -- what Q^-1(f) alone identifies, and what a modulus adds (gsmq.fit; Paper 1, Sections 2.6-2.7).
+Demo 42. What Q^-1(f) alone identifies, and what a modulus adds (gsmq.fit; Paper 1, Sections 2.6-2.7).
 
 Laboratory-style Q^-1 at 13 periods (1-1000 s) of fine-grained olivine (gsmq.examples, known truth) is fitted three
 ways: (A) Q^-1 alone, (B) Q^-1 with the storage modulus G', and, for comparison, (C) the creep record of demo 41 at the

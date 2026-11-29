@@ -1,5 +1,5 @@
 """
-gsmq.scaling — temperature and grain-size scaling of relaxation times (Paper I, olivine section; docs/models/olivine_jf10.md).
+gsmq.scaling: temperature and grain-size scaling of relaxation times (Paper I, olivine section; docs/models/olivine_jf10.md).
 
 Time-temperature superposition: shifting every tau_n by a single factor a_T is exact for a
 linear GSM (modal decoupling). With tau_n(T) = a_T tau_n(T_ref), M depends on w only through
@@ -33,7 +33,7 @@ def grainsize_shift(d: float, d_ref: float = 3.1e-3, m: float = 1.19,
 
 
 def water_shift(C_OH: float, C_OH_ref: float = 50.0, r: float = 1.0) -> float:
-    """Relaxation-time shift from water (hydration), the VBRc-consistent water channel.
+    """Relaxation-time shift from water (hydration), the VBRc-consistent water effect.
 
     Water enters anelasticity through the diffusion-creep viscosity, which depends on water content
     (water fugacity) as eta ~ C_OH^{-r} (Hirth & Kohlstedt 2003; r the water exponent, ~0.7-1.2,
@@ -43,6 +43,6 @@ def water_shift(C_OH: float, C_OH_ref: float = 50.0, r: float = 1.0) -> float:
     absorption band moves to higher frequency, raising seismic-band Q^{-1}. C_OH in ppm H/Si; the
     `dry` reference (~50 ppm) follows VBRc's ch2o_o. Compose multiplicatively with arrhenius_shift and
     grainsize_shift. NOTE: the water sensitivity of olivine Q is genuinely debated (Cline et al. 2018
-    report near-insensitivity; the Yoshino group reports hydration enhancement); this channel
-    parameterises the flow-law route and is to be used with that caveat."""
+    report near-insensitivity; the Yoshino group reports hydration enhancement); this term
+    parameterises the flow-law approach and is to be used with that caveat."""
     return float((C_OH / C_OH_ref) ** (-r))

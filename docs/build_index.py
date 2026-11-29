@@ -38,6 +38,7 @@ def href(link: str, src: str) -> str:
 TEX = {r"\tau": "τ", r"\omega": "ω", r"\mu": "μ", r"\eta": "η", r"\partial": "∂", r"\gamma": "γ",
        r"\epsilon": "ε", r"\varepsilon": "ε", r"\Delta": "Δ", r"\pi": "π", r"\beta": "β", r"\zeta": "ζ",
        r"\alpha": "α", r"\sigma": "σ", r"\phi": "φ", r"\lambda": "λ", r"\psi": "ψ", r"\Psi": "Ψ",
+       r"\Phi": "Φ", r"\Upsilon": "Υ",
        r"\leftrightarrow": "↔", r"\ge": "≥", r"\le": "≤", r"\lvert": "|", r"\rvert": "|", r"\ln": "ln",
        r"\,": " ", r"\times": "×", r"\approx": "≈", r"\infty": "∞", r"\sim": "~"}
 
@@ -45,7 +46,7 @@ TEX = {r"\tau": "τ", r"\omega": "ω", r"\mu": "μ", r"\eta": "η", r"\partial":
 def tex(m: str) -> str:
     """The small set of inline LaTeX used in the indexes, as HTML (no MathJax, so the page works offline)."""
     m = re.sub(r"\\mathbf\s*\{?([A-Za-z])\}?", r"<b>\1</b>", m)
-    m = re.sub(r"\\mathcal\s*\{?D\}?", "𝒟", m)
+    m = re.sub(r"\\mathcal\s*\{?D\}?", "𝒟", m)                           # dissipation rate (potential: \Phi)
     m = re.sub(r"\\mathrm\{([^}]*)\}", r"\1", m)
     m = re.sub(r"\\dot\s*\{?W\}?", "Ẇ", m)
     m = re.sub(r"\\lvert\s*", "|", m)
@@ -232,7 +233,7 @@ gsmq-gui      # the browser GUI</code></pre>
 
 <h2 id="gui">Fit your own data in the GUI</h2>
 <p>Start it with <code>gsmq-gui</code> (after <code>pip install -e ".[gui]"</code>); it opens in the browser. Each fit
-returns an admissible pair of potentials, the relaxation spectrum, every read-out (Q⁻¹(f), modulus dispersion,
+returns an admissible pair of potentials, the relaxation spectrum, every response function (Q⁻¹(f), modulus dispersion,
 relaxation and creep), what the data identify, an ensemble that shows where the data stop constraining the
 spectrum, and JSON/CSV downloads. Each tab also has worked examples with a known answer and a button that downloads
 them in the upload format. Details: <a href="{BLOB}docs/fitting.md">fitting the potentials to data</a>.</p>
@@ -254,8 +255,8 @@ changed; the app proposes strain or stress control from the record.</p>
 
 <h2 id="slides">Concepts and method in slides</h2>
 <p>A {n_slides}-slide introduction to the framework: the two potentials, the relaxation equation and its normal modes,
-admissibility, the read-outs of one spectrum, published models as generalized Burgers chains, fitting the potentials
-to data, and the bulk channel. It covers the method only, with small illustrative models:
+admissibility, the response functions of one spectrum, published models as generalized Burgers chains, fitting the
+potentials to data, and attenuation in bulk (volumetric) deformation. It covers the method only, with small illustrative models:
 <a href="slides/gsmq_concepts.pdf">open the slides (PDF)</a>; source and rebuild in
 <a href="{BLOB}docs/slides/README.md">docs/slides</a>.</p>
 <div class="grid">

@@ -1,6 +1,6 @@
 """
-gsmq.composite -- composite olivine creep with grain-size and dislocation-density evolution, written as ONE
-nonlinear GSM, and its small-amplitude (seismic / tidal / postseismic) read-outs.
+gsmq.composite: composite olivine creep with grain-size and dislocation-density evolution, written as ONE
+nonlinear GSM, and its small-amplitude (seismic / tidal / postseismic) response functions.
 
 State (stress control): viscous strain eps_v, Taylor (back) stress sigma_rho, mean grain size d.
 
@@ -8,29 +8,30 @@ Free energy (single source: `_build_symbolic`)
     Psi = 1/2 E_U (eps - eps_v)^2  +  sigma_rho^2 / (2 M)  +  c_gb gamma / d
           lattice elastic             dislocation network      grain-boundary energy
           (Breithaupt et al. 2023)                             (per unit volume; c_gb geometric factor)
-    Thermodynamic forces: sigma = dPsi/deps;  X_rho = sigma_rho (conjugate to the back strain sigma_rho/M);
-    X_d = -dPsi/dd = c_gb gamma / d^2 > 0 (capillary force: the system lowers Psi by coarsening).
+    Affinities: sigma = dPsi/deps;  A_rho = sigma_rho (affinity of the back strain sigma_rho/M);
+    A_d = dPsi/dd = -c_gb gamma / d^2 < 0, so the capillary force -A_d = c_gb gamma / d^2 > 0 (the system lowers
+    Psi by coarsening).
 
 Dual dissipation potentials (series creep mechanisms under one stress: the dual potentials ADD, so the rates add)
-    Omega_diff  = A_diff(d,T,P) sigma^2 / 2                                  diffusion creep, d^-3 (HK03 dry)
-    Omega_glide = 2 A'(T,P) sigma_rho^2 sigma_ref sinh^2(s/(2 sigma_ref)),   s = sigma - sigma_rho - sigma_d(d)
-                                                                             glide with back stress (Breithaupt/Hein)
-    Omega_gbs   = A_gbs(d,T,P) |sigma|^(n+1) / (n+1)                         disGBS, d^-0.73 (Hansen et al. 2011)
-    Omega_rec   = R'_pipe sigma_rho^6/6 + R'_gb sigma_rho^4 sigma_d/4        static recovery
-    Omega_grow  = L(d) X_d^2 / 2,   L = K_g(T,P) d^(3-p) / (p c_gb gamma)    normal grain growth
-  so that
-    eps_v_dot   = dOmega_diff/dsigma + dOmega_glide/dsigma + dOmega_gbs/dsigma = f_diff + f_dis + f_gbs
-    d_dot_grow  = dOmega_grow/dX_d = (K_g/p) d^(1-p)                         (the p-law of normal grain growth)
+    Phi*_diff  = A_diff(d,T,P) sigma^2 / 2                                   diffusion creep, d^-3 (HK03 dry)
+    Phi*_glide = 2 A'(T,P) sigma_rho^2 sigma_ref sinh^2(sigma_eff/(2 sigma_ref)),
+                 sigma_eff = sigma - sigma_rho - sigma_d(d)                   glide with back stress (Breithaupt/Hein)
+    Phi*_gbs   = A_gbs(d,T,P) |sigma|^(n+1) / (n+1)                          disGBS, d^-0.73 (Hansen et al. 2011)
+    Phi*_rec   = R'_pipe sigma_rho^6/6 + R'_gb sigma_rho^4 sigma_d/4         static recovery
+    Phi*_grow  = L(d) A_d^2 / 2,   L = K_g(T,P) d^(3-p) / (p c_gb gamma)     normal grain growth
+  (keys `Omega_diff`, `Omega_glide`, `Omega_gbs`, `Omega_rec`, `Omega_grow` of the symbolic dict), so that
+    eps_v_dot   = dPhi*_diff/dsigma + dPhi*_glide/dsigma + dPhi*_gbs/dsigma = f_diff + f_dis + f_gbs
+    d_dot_grow  = dPhi*_grow/d(-A_d) = -L A_d = (K_g/p) d^(1-p)              (the p-law of normal grain growth)
     sigma_d     = beta mu b / d                                              (Breithaupt grain-size threshold; now
                                                                              coupled to the EVOLVING d)
 
 Non-associative couplings (not gradients of a potential; the second law is checked term by term)
     Storage + Armstrong-Frederick dynamic recovery (exactly as gsmq.dislocation):
-        sigma_rho_dot = M [ (sigma_rho+sigma_d)/sigma_rho f_dis - sigma_rho/sigma_rho_max |f_dis| - dOmega_rec/dsigma_rho ]
+        sigma_rho_dot = M [ (sigma_rho+sigma_d)/sigma_rho f_dis - sigma_rho/sigma_rho_max |f_dis| - dPhi*_rec/dsigma_rho ]
     Wattmeter grain-size reduction (Austin & Evans 2007): a fraction lambda_w of the power dissipated by the
     dislocation-mediated processes creates boundary area, d/dt(c_gb gamma/d) = lambda_w D_dyn, i.e.
         d_dot_red = - lambda_w d^2 D_dyn / (c_gb gamma),
-        D_dyn = s f_dis + sigma_rho dOmega_rec/dsigma_rho + sigma_rho^2/sigma_rho_max |f_dis| + sigma f_gbs
+        D_dyn = sigma_eff f_dis + sigma_rho dPhi*_rec/dsigma_rho + sigma_rho^2/sigma_rho_max |f_dis| + sigma f_gbs
               = dislocation-glide + recovery + dynamic-recovery dissipation, plus the disGBS work.
     (partition="dissipation", default). At steady state D_dyn = sigma (f_dis + f_gbs) exactly (the energy stored in the
     network is recovered at the rate it is stored), so the steady grain size is the Austin & Evans (2007) wattmeter
@@ -39,13 +40,14 @@ Non-associative couplings (not gradients of a potential; the second law is check
     transients part of that work is still stored in the network, and the second law can then fail (see
     `dissipation_terms`, tests/test_composite.py).
 
-Second law, term by term (partition="dissipation"). With Psi_int = sigma_rho^2/(2M) + c_gb gamma/d,
+Second law, term by term (partition="dissipation"). With Psi_int = sigma_rho^2/(2M) + c_gb gamma/d, the dissipation
+rate D is
     D = sigma eps_v_dot - dPsi_int/dt
-      = sigma f_diff                         >= 0   associative (quadratic Omega_diff)
-      + (1 - lambda_w) D_dyn                 >= 0   D_dyn >= 0 term by term (sinh glide law, convex Omega_rec, AF term,
+      = sigma f_diff                         >= 0   associative (quadratic Phi*_diff)
+      + (1 - lambda_w) D_dyn                 >= 0   D_dyn >= 0 term by term (sinh glide law, convex Phi*_rec, AF term,
                                                     |sigma|^(n+1) GBS potential); lambda_w in [0, 1]
-      + X_d d_dot_grow = L X_d^2             >= 0   associative (quadratic Omega_grow)
-Associative: diffusion, glide (w.r.t. the effective stress s), disGBS, static recovery, grain growth.
+      + (-A_d) d_dot_grow = L A_d^2          >= 0   associative (quadratic Phi*_grow)
+Associative: diffusion, glide (w.r.t. the effective stress sigma_eff), disGBS, static recovery, grain growth.
 Non-associative: dislocation storage (sigma_d enhancement), AF dynamic recovery, wattmeter reduction.
 
 Tangent: `tangent_full(bias)` = exact linearisation about the steady state (sigma_rho, d) by gsmq.linearise
@@ -200,10 +202,10 @@ class CompositeCreepGSM:
         sig = sp.Symbol("sigma", positive=True)
         sr = sp.Symbol("sigma_rho", real=True)
         dd = sp.Symbol("d", positive=True)
-        X = sp.Symbol("X_d", positive=True)
+        X = sp.Symbol("X_d", positive=True)                                  # stands for -A_d, the capillary force
         d = dd if self.evolve_d else sp.Float(self.d0, 30)
         sd = self.beta * self.mu * self.b / d
-        s = sig - sr - sd
+        s = sig - sr - sd                                                      # sigma_eff
         # free energy (internal part; the elastic part gives sigma = E_U (eps - eps_v))
         Psi_int = sr ** 2 / (2 * self.M) + self.cg / d
         # dual dissipation potentials [Pa/s]
@@ -215,7 +217,7 @@ class CompositeCreepGSM:
         O_rec = self.Rpipe * sr ** 6 / 6 + self.Rgb * sr ** 4 * sd / 4 + self.Rlat * sr ** 4 / 4
         L = self.Kg * d ** (3 - self.p_g) / (self.p_g * self.cg)
         O_grow = L * X ** 2 / 2
-        X_d = -sp.diff(Psi_int, dd) if self.evolve_d else sp.Integer(0)       # c gamma / d^2
+        X_d = -sp.diff(Psi_int, dd) if self.evolve_d else sp.Integer(0)       # -A_d = c gamma / d^2
         # rates = gradients of the potentials
         f_diff, f_dis, f_gbs = sp.diff(O_diff, sig), sp.diff(O_glide, sig), sp.diff(O_gbs, sig)
         f = f_diff + f_dis + f_gbs
@@ -268,13 +270,13 @@ class CompositeCreepGSM:
 
     def dissipation_terms(self, sigma, sig_rho, d=None):
         """Second-law bookkeeping at a state. Returns the terms of
-            D = sigma f_diff + (1 - lambda_w) D_dyn + L X_d^2                 (partition="dissipation")
-        and the direct evaluation D_direct = sigma eps_v_dot - dPsi_int/dt = sigma f - sigma_rho g_rho/M + X_d d_dot,
+            D = sigma f_diff + (1 - lambda_w) D_dyn + L A_d^2                 (partition="dissipation")
+        and the direct evaluation D_direct = sigma eps_v_dot - dPsi_int/dt = sigma f - sigma_rho g_rho/M - A_d d_dot,
         which must agree. For partition="work" the reduction term is -lambda_w sigma (f_dis + f_gbs) and D can be < 0."""
         d = self._d(self.d0 if d is None else d)
         r = self.rates(sigma, sig_rho, d)
         n = {k: float(self._num[k](sigma, sig_rho, d)) for k in ("D_glide", "D_rec", "D_af", "D_gbs", "D_dyn")}
-        X_d = self.cg / d ** 2 if self.evolve_d else 0.0
+        X_d = self.cg / d ** 2 if self.evolve_d else 0.0                # capillary force -A_d
         D_direct = sigma * r["f"] - sig_rho * r["g_rho"] / self.M + X_d * r["g_d"]
         D_diff = sigma * r["f_diff"]
         D_grow = X_d * r["d_grow"]
@@ -285,8 +287,9 @@ class CompositeCreepGSM:
 
     # ------------------------------------------------------------------ steady state
     def _sr_ss(self, sigma, d):
-        """Steady Taylor stress at fixed (sigma, d), solved for the effective stress s = sigma - sigma_rho - sigma_d
-        in log space (g_rho written in s directly): near the threshold and at low bias s/sigma_rho is far below
+        """Steady Taylor stress at fixed (sigma, d), solved for the effective stress
+        sigma_eff = sigma - sigma_rho - sigma_d in log space (g_rho written in sigma_eff directly): near the threshold
+        and at low bias sigma_eff/sigma_rho is far below
         double-precision resolution, so bracketing sigma_rho itself fails."""
         sd = self.sigma_d(d)
         hi = sigma - sd
@@ -465,7 +468,7 @@ class CompositeCreepGSM:
         steady state: eps = sigma/E_U + eps_v, harmonics fitted jointly with a quadratic creep drift. Returns
         dict(Qinv = tan delta_1, E_eff = sigA/eps_1, THD). The tangent is its sigA -> 0 limit; note the AF term
         |f_dis| has a kink where glide reverses, so linearity requires sigA below the steady effective stress
-        s = sigma - sigma_rho - sigma_d (tens of Pa at MPa bias); above it the response is piecewise linear and
+        sigma_eff = sigma - sigma_rho - sigma_d (tens of Pa at MPa bias); above it the response is piecewise linear and
         departs from the tangent by O(sigma_rho/sigma_rho_max) independently of amplitude."""
         w = 2 * np.pi * f; tmax = ncyc / f
         ss = self.steady_state(sig_dc)

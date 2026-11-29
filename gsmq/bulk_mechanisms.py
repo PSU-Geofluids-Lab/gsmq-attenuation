@@ -1,6 +1,6 @@
 """
-gsmq.bulk_mechanisms -- bulk (volumetric) relaxations missing from the Paper-2 prototypes
-(survey 2026-09-24, findings 3-4). Each is a single-internal-variable GSM in the bulk channel.
+gsmq.bulk_mechanisms: bulk (volumetric) relaxations missing from the Paper-2 prototypes
+(survey 2026-09-24, findings 3-4). Each is a single-internal-variable GSM for the bulk modulus.
 
 1. Melting-freezing (phase-change) relaxation near the solidus.
    Internal variable: departure of the melt fraction from equilibrium. A pressure step changes the
@@ -28,7 +28,7 @@ gsmq.bulk_mechanisms -- bulk (volumetric) relaxations missing from the Paper-2 p
        K_S - K_T = K^2 alpha_v^2 T / (rho c_p),   times a heterogeneity factor h in [0, 1]
    (a loose upper bound: for olivine alpha_v ~ 3e-5 /K it is ~5% of K, and the grain-contrast factor h
    is small for a monomineralic rock),
-   corner  f ~ D_th / (pi d^2)  (d grain size).  Single Debye (retardation) mode.
+   corner frequency  f ~ D_th / (pi d^2)  (d grain size).  Single Debye (retardation) mode.
 3. Complex melt moduli for inclusion models: Maxwell shear G_m*(w) = i w eta G_inf/(G_inf + i w eta)
    and structural bulk relaxation K_m*(w) = K_inf - (K_inf - K_0)/(1 + i w tau_K) (Dingwell & Webb 1989).
 """
@@ -54,7 +54,7 @@ def latent_expansion_factor(dv, T, alpha=3.0e-5, c_p=1200.0, dS=300.0):
 
 def phase_change_bulk(K_U, dv, dphi_dT, clapeyron, tau_pc, thermal="adiabatic", T=1600.0,
                       alpha=3.0e-5, rho=3300.0, c_p=1200.0, dS=300.0, latent_heat_factor=None, fraction=1.0):
-    """GSM (bulk channel) for melting-freezing relaxation. dv: fractional volume change per unit melt
+    """GSM (bulk modulus) for melting-freezing relaxation. dv: fractional volume change per unit melt
     fraction (~0.1 for peridotite); dphi_dT [1/K] near the solidus; clapeyron = dT_s/dP [K/Pa];
     tau_pc [s]. thermal: "adiabatic" (seismic waves; default) or "isothermal" (thermally equilibrated
     lab samples); adiabatic = adiabatic_factor x latent_expansion_factor. `latent_heat_factor` overrides the

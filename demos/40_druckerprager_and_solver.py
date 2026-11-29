@@ -1,5 +1,5 @@
 """
-Demo 40 -- The non-associated Drucker-Prager integrator and the general bipotential solver.
+Demo 40. The non-associated Drucker-Prager integrator and the general bipotential solver.
 
 Run (from the repository root):  python demos/40_druckerprager_and_solver.py
 Shows: (a) drained triaxial compression of a dilatant material: the deviator stress saturates at the analytic strength

@@ -1,5 +1,5 @@
 """
-gsmq.fielddata -- field-data analysis used by Paper 2 (published Q models and digitized Q(f) spectra).
+gsmq.fielddata: field-data analysis used by Paper 2 (published Q models and digitized Q(f) spectra).
 
 Two data sets, and the generic statistics applied to them. The physics (the exact Q_P partition and its ratio
 form r = Q_K^-1/Q_S^-1 = (Q_S/Q_P - L_S)/L_K) lives in gsmq.observation (`bulk_shear_ratio`,
@@ -21,8 +21,9 @@ The configuration (boxes, depth windows, fields, bands) stays in config/ and rep
      * `fit_lnQ`: weighted least squares in y = ln Q^-1 with per-point variance s0^2 + d2, the common scatter s0
        fitted by maximum likelihood (alternating: parameters by bounded least squares, then a 1-D likelihood
        maximisation in ln s0; six passes), optionally from the best point of a parameter grid, and with
-       right-censored points (Q below the frame line: y_true > yb) entering as -2 ln Phi((model - yb)/sqrt(s0^2
-       + dc2)) in a final joint L-BFGS-B refinement (accepted only if it lowers -2 ln L).
+       right-censored points (Q below the frame line: y_true > yb) entering as -2 ln F_N((model - yb)/sqrt(s0^2
+       + dc2)) (F_N the standard normal distribution function) in a final joint L-BFGS-B refinement (accepted only
+       if it lowers -2 ln L).
      * `acf_length`: residual autocorrelation length (first lag with ACF < 1/e), a check on the correlation
        length used for n_eff.
      * `information_criteria`: AIC and BIC with the likelihood scaled to n_eff effective independent points,

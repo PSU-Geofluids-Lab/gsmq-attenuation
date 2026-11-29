@@ -1,18 +1,18 @@
 """
-Demo 09 — Learned GSM, for real: (a) TRAIN an input-convex network across temperature so it
+Demo 09. Learned GSM, for real: (a) TRAIN an input-convex network across temperature so it
 generalises Q^-1(omega, T) to an unseen T; (b) FIT a GSM potential to sparse band-limited Q points.
 
 Run (from the repository root):  python demos/09_learned_trained.py
 Shows:
  (a) an ICNN trained on olivine Q^-1(omega) curves at T = 1200, 1300, 1400, 1500 K interpolates to a
-     held-out T = 1350 K — the learned rheology generalises across conditions, and every prediction is
+     held-out T = 1350 K: the learned rheology generalises across conditions, and every prediction is
      thermodynamically admissible (Delta_n>=0, C_relax>0) by construction during and after training.
- (b) a GSM relaxation spectrum learned from sparse band-limited points -- here ILLUSTRATIVE values inside
-     the PI-LAB box of Saikia et al. (2021) (Q_S^-1 ~ 0.008-0.015, 0.025-0.067 Hz), not their data --
+ (b) a GSM relaxation spectrum learned from sparse band-limited points (here ILLUSTRATIVE values inside
+     the PI-LAB box of Saikia et al. (2021), Q_S^-1 ~ 0.008-0.015 at 0.025-0.067 Hz, not their data),
      reproducing them while staying admissible. (Sparse band-limited data =>
      the recovered spectrum is regularised and non-unique outside the measured band; that is expected.)
 
-This is the data-driven route made concrete: (a) trains the network; (b) fits sparse points.
+This is the data-driven approach made concrete: (a) trains the network; (b) fits sparse points.
 """
 import numpy as np
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))

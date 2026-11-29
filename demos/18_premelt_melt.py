@@ -1,5 +1,5 @@
 """
-Demo 18 -- Yamauchi & Takei pre-melting (2016) + direct melt effect (2024) as a GSM family.
+Demo 18. Yamauchi & Takei pre-melting (2016) + direct melt effect (2024) as a GSM family.
 
 Run (from the repository root):  python demos/18_premelt_melt.py
 Shows: the YT24 retardation spectrum X(tau'; T', phi) = (A_B + beta_B phi) tau'^alpha + A_P(T', phi) G(ln tau')

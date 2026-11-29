@@ -1,5 +1,5 @@
 """
-gsmq.texture -- melt texture (grain-boundary contiguity, pocket shape) and how it enters the GSM.
+gsmq.texture: melt texture (grain-boundary contiguity, pocket shape) and how it enters the GSM.
 
 Texture enters the attenuation of partially molten rock in two places, and only there:
   1. STRENGTH.  Contiguity psi (the solid-solid fraction of grain-boundary area) sets the drained skeleton
@@ -175,7 +175,8 @@ def drainage_rates(L, eta_m, E_prime, K_m, storage="assigned"):
 
 
 def _channel_retardation(U, R, weights, wD, j, wj):
-    """Retardation spectrum (J_U, dJ, tau) of one melt-squirt channel between the unrelaxed U and relaxed R moduli:
+    """Retardation spectrum (J_U, dJ, tau) of the melt squirt in one modulus (bulk or shear) between the unrelaxed U
+    and relaxed R moduli:
     the relaxing compliance 1/R - 1/U shared among the pocket bins in proportion to max(weights, 0), each bin
     draining with the disk kernel (Bessel modes j, weights wj) at its rate wD. None if there is no relaxation."""
     wts = np.maximum(np.asarray(weights, float), 0.0)
@@ -190,9 +191,9 @@ def _channel_retardation(U, R, weights, wD, j, wj):
 def melt_squirt_gsm(phi, K_s, G_s, K_m, eta_m, aspect_median, sigma_ln_aspect=1.0, E_prime=None,
                     film_fraction=0.0, aspect_film=1e-3, n_pop=41, n_modes=40, storage="assigned", **kw):
     """Melt squirt between the textural limits (`melt_limits`) as two exact GSMs (bulk and shear, compliance form).
-    The relaxing compliance 1/C_R - 1/C_U of each channel is distributed over the pocket bins with positive weights
+    The relaxing compliance 1/C_R - 1/C_U of each modulus is distributed over the pocket bins with positive weights
     (bulk: the bins that expel melt, max(d_k, 0); shear: e_k), and each bin drains with the disk kernel at
-    w_D(alpha_k) (`squirt.omega_diffusion`, rate-limited by the draining pocket). A channel with no relaxation
+    w_D(alpha_k) (`squirt.omega_diffusion`, rate-limited by the draining pocket). A modulus with no relaxation
     (e.g. bulk for identical pockets) is returned as an elastic GSM. Returns (gsm_K, gsm_G, limits).
     For Q^-1 only, `melt_squirt_Qinv` evaluates the same spectra directly (much faster)."""
     from .core import GSMModel
@@ -217,7 +218,7 @@ def melt_squirt_Qinv(f, phi, K_s, G_s, K_m, eta_m, aspect_median, sigma_ln_aspec
     (compliance) spectrum, J(w) = J_U + sum_k dJ_k/(1 + i w tau_k), Q^-1 = -Im J/Re J, instead of converting it to a
     relaxation spectrum (~10^3 times faster; same physics; agrees with melt_squirt_gsm to ~1e-10 relative, the
     difference being the gsm's pruning of modes below 1e-14 of the strength and its eigen-solution). f in Hz.
-    A channel with no relaxation returns zeros. Used for the Paper-2 Hawaii fits (repro/paper2/hawaii_fit.py)."""
+    A modulus with no relaxation returns zeros. Used for the Paper-2 Hawaii fits (repro/paper2/hawaii_fit.py)."""
     L = melt_limits(phi, K_s, G_s, K_m, aspect_median, sigma_ln_aspect, film_fraction, aspect_film, E_prime, n_pop, **kw)
     Ep = E_prime if E_prime is not None else _plane_strain_modulus(K_s, G_s)
     wD = drainage_rates(L, eta_m, Ep, K_m, storage)

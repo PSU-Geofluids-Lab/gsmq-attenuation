@@ -1,16 +1,16 @@
 """
-Demo 26 -- One pair of potentials, every read-out (a light version of Paper 1, Fig. 2).
+Demo 26. One pair of potentials, every response function (a light version of Paper 1, Fig. 2).
 
 Run (from the repository root):  python demos/26_readouts_one_potential.py
 Physics: a linear GSM is fixed by its free energy Psi = 1/2 C_u eps^2 + eps B^T a + 1/2 a^T K a and dissipation
-potential D = 1/2 adot^T H adot. The normal modes of K v = lambda H v give a relaxation spectrum (tau_n, Delta_n);
+potential Phi = 1/2 adot^T H adot. The normal modes of K v = lambda H v give a relaxation spectrum (tau_n, Delta_n);
 the Gibbs dual gives the creep (retardation) spectrum. Every laboratory or geophysical observable is then a
-read-out of that ONE object, never a re-fit: relaxation G(t), creep J(t), dispersion M'(f), Q^-1 = M''/M',
+response function of that ONE object, never a re-fit: relaxation G(t), creep J(t), dispersion M'(f), Q^-1 = M''/M',
 complex viscosity |eta*| = |M|/omega, the hysteresis-loop energy (dW / 2 pi W = Q^-1 exactly with W = 1/2 M' eps0^2),
 and the tidal Love number k2 of a homogeneous incompressible sphere (correspondence principle).
 Material: broadband olivine OlivineJF10 (Jackson & Faul 2010 bg_only + Maxwell) at the Paper-1 reference state
 (1600 K, 4.7 GPa, 5 mm). Related: Paper 1 Section 2 and Fig. 2 (repro/paper1/fig02_readouts.py);
-docs/models/olivine_jf10.md; API gsmq.readouts.
+docs/models/olivine_jf10.md; API gsmq.readouts (response functions).
 Figure: demos/figs/26_readouts_one_potential.png
 """
 import pathlib, sys
@@ -29,12 +29,12 @@ tau_M = eta / G_U
 print(f"OlivineJF10 (1600 K, 4.7 GPa, 5 mm): {m.n_dof} internal variables, G_U = {G_U/1e9:.1f} GPa, "
       f"eta_ss = {eta:.2e} Pa s, tau_M = {tau_M:.2e} s")
 
-# --- consistency checks: sum rule (from the loss modulus alone) and matrix route vs spectral route
+# --- consistency checks: sum rule (from the loss modulus alone) and matrix method vs spectral method
 I, S, rel = R.loss_integral_sum_rule(m)
 fq = np.logspace(-12, 2, 43)
 dev = np.max(np.abs(R.modulus_matrix_route(m, 2 * np.pi * fq) / m.complex_modulus(2 * np.pi * fq) - 1))
 print(f"sum rule (2/pi) int M'' dln w = {I/1e9:.3f} GPa vs sum Delta_n = {S/1e9:.3f} GPa (rel. diff {rel:.1e})")
-print(f"M*(w): matrix route vs spectral route, max rel. diff {dev:.1e}")
+print(f"M*(w): matrix method vs spectral method, max rel. diff {dev:.1e}")
 
 # --- (b, c) step responses: spectral Prony sums vs time-stepped ODE of the evolution law
 t_ode = np.concatenate([[0.0], np.logspace(-4, 15, 19 * 60 + 1)])
@@ -46,7 +46,7 @@ J_t = R.creep_compliance(m, t) * G_U
 print(f"relaxation: ODE vs Prony max |diff|/G_U = {np.max(np.abs(sig_ode - R.relaxation_modulus(m, t_ode)))/G_U:.1e}; "
       f"creep: max rel diff = {np.max(np.abs(eps_ode / (R.creep_compliance(m, t_ode) * G_U) - 1)):.1e}")
 
-# --- (d, e, f, h) frequency-domain read-outs
+# --- (d, e, f, h) frequency-domain response functions
 f = np.logspace(-16, 2, 450); w = 2 * np.pi * f
 Mp, q = m.M_prime(w) / G_U, m.Qinv(w)
 eta_star = np.abs(R.complex_viscosity(m, w))
@@ -130,6 +130,6 @@ b.semilogx(f, np.degrees(k2["lag_rad"]), color=PAL[6], ls="--", label=r"lag $-\a
 b.set_ylabel("tidal lag (degrees)", color=PAL[6]); b.spines["right"].set_visible(True); b.grid(False)
 h1, l1 = a.get_legend_handles_labels(); h2, l2 = b.get_legend_handles_labels()
 a.legend(h1 + h2, l1 + l2, loc="center right", fontsize=7, bbox_to_anchor=(1.0, 0.66))
-fig.suptitle("One pair of potentials, every read-out: OlivineJF10 at 1600 K, 4.7 GPa, 5 mm", fontsize=10)
+fig.suptitle("One pair of potentials, every response function: OlivineJF10 at 1600 K, 4.7 GPa, 5 mm", fontsize=10)
 fig.tight_layout()
 save(fig, "26_readouts_one_potential")

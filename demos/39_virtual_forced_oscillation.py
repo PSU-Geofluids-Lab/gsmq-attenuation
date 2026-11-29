@@ -1,5 +1,5 @@
 """
-Demo 39 -- A virtual forced-oscillation experiment: measure Q in the time domain, compare with M''/M'.
+Demo 39. A virtual forced-oscillation experiment: measure Q in the time domain, compare with M''/M'.
 
 Run (from the repository root):  python demos/39_virtual_forced_oscillation.py
 Physics: a laboratory attenuation apparatus (e.g. Jackson & Faul 2010) applies a small sinusoidal torque/stress and
@@ -9,11 +9,11 @@ is time-stepped from rest under sigma(t) = sigma_0 sin(w t) (gsmq.readouts.forwa
 an experiment would load it, including the start-up transient (with zero mean stress the Maxwell dashpot leaves only
 a small strain offset, sigma_0/(w eta), plus slowly decaying long-period modes). After the transient,
 strain = offset + slow drift + sigma_0 (J' sin w t + Im J* cos w t); a least-squares fit gives J*(w) and
-tan(delta) = -Im J*/Re J*. This recovers the frequency-domain read-out Q^-1 = M''/M' of the same object to the
+tan(delta) = -Im J*/Re J*. This recovers the frequency-domain response function Q^-1 = M''/M' of the same object to the
 accuracy of the time stepping and of the drift model; nothing is assumed about the spectrum.
 Sample: OlivineJF10 at laboratory conditions (1473 K, 0.2 GPa, 13.4 um grains, the JF10 reference grain size),
 periods 1-1000 s as in JF10.
-Related: Paper 1 Section 2 (one potential, every read-out) and Fig. 2(i); demos 21, 26; API gsmq.readouts.
+Related: Paper 1 Section 2 (one potential, every response function) and Fig. 2(i); demos 21, 26; API gsmq.readouts.
 Figure: demos/figs/39_virtual_forced_oscillation.png
 """
 import pathlib, sys

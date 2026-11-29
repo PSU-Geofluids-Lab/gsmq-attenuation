@@ -1,5 +1,5 @@
 """
-gsmq.mixing — linear homogenization layer: composing single-RVE GSM objects into the
+gsmq.mixing: linear homogenization layer: composing single-RVE GSM objects into the
 heterogeneous, multiphase, textured rocks that the calibrated single-mineral models idealize away.
 
 Everything here is the *linear* (seismic-Q / anelastic) regime, where the elastic-viscoelastic
@@ -10,8 +10,8 @@ them yields another (broader) effective spectrum. Four axes, in increasing geome
 
   1. CO-ACTIVE MECHANISMS  (parallel_mechanisms, loss_decomposition)  -- GSM-native, EXACT.
      Several dissipative mechanisms acting on one RVE = a direct sum of internal-variable blocks
-     with ADDITIVE dissipation potential phi_tot = sum_k phi_k.  Block-diagonal (K,H) => the
-     combined relaxation operator's spectrum is the UNION of the channel spectra, and the loss
+     with ADDITIVE dissipation potential Phi_tot = sum_k Phi_k.  Block-diagonal (K,H) => the
+     combined relaxation operator's spectrum is the UNION of the mechanisms' spectra, and the loss
      moduli ADD:  M''_tot(omega) = sum_k M''_k(omega).  No approximation, no geometry. This is the
      deformation-mechanism-map physics, and it is just GSM.from_spectrum on concatenated spectra.
 
@@ -67,7 +67,7 @@ class CoactiveGSM:
 
     Theory: parallel dissipative mechanisms <=> a direct sum of internal-variable spaces with a
     block-diagonal viscosity/stiffness (H = diag(H_1,...,H_m), K = diag(K_1,...,K_m)) and an
-    ADDITIVE dissipation potential phi_tot(adot) = sum_k phi_k(adot_k). Sharing one elastic backbone
+    ADDITIVE dissipation potential Phi_tot(adot) = sum_k Phi_k(adot_k). Sharing one elastic backbone
     of unrelaxed modulus C_u (the generalized-Maxwell / Wiechert construction), each mechanism k
     removes stiffness equal to its own relaxation deficit  D_k(omega) = C_u^{(k)} - M_k(omega):
 
@@ -78,8 +78,8 @@ class CoactiveGSM:
         M''_tot(omega) = sum_k M''_k(omega)        (the additive-loss property),
 
     so co-active mechanisms superpose anelastically with NO approximation. This holds for any
-    channel, including ones with a steady-flow (viscous) tail beyond a finite Prony spectrum.
-    The combined relaxation spectrum is the UNION of the channel spectra.
+    mechanism (argument `channels`), including ones with a steady-flow (viscous) tail beyond a finite Prony
+    spectrum. The combined relaxation spectrum is the UNION of the mechanisms' spectra.
     """
 
     def __init__(self, channels, C_u=None, name="co-active"):
@@ -90,16 +90,16 @@ class CoactiveGSM:
         self.C_u = float(C_u) if C_u is not None else max(float(m.C_u) for m in self.channels)
         self.name = name
         # Admissibility: the combined relaxed modulus C_u - sum_k (C_u_k - C_relax_k) must stay >= 0.
-        # Stacking channels whose total relaxation strength exceeds the shared backbone is unphysical
-        # (it would make M'(0) < 0). Check when each channel exposes C_u and C_relax (GSMModel does).
+        # Stacking mechanisms whose total relaxation strength exceeds the shared backbone is unphysical
+        # (it would make M'(0) < 0). Check when each mechanism exposes C_u and C_relax (GSMModel does).
         try:
             dC = sum(float(m.C_u) - float(m.C_relax) for m in self.channels)
             self.C_relax = self.C_u - dC
             if self.C_relax < -1e-9 * self.C_u:
                 warnings.warn(
                     f"[{name}] combined relaxed modulus C_relax={self.C_relax:.3e} Pa < 0: the "
-                    f"channels' total relaxation strength ({dC:.3e}) exceeds the shared backbone "
-                    f"C_u={self.C_u:.3e}. Increase C_u or use anelastic (non-fully-relaxing) channels.",
+                    f"mechanisms' total relaxation strength ({dC:.3e}) exceeds the shared backbone "
+                    f"C_u={self.C_u:.3e}. Increase C_u or use anelastic (non-fully-relaxing) mechanisms.",
                     RuntimeWarning)
         except (AttributeError, TypeError):
             self.C_relax = None
@@ -126,7 +126,7 @@ class CoactiveGSM:
 
     @property
     def spectrum(self):
-        """Concatenated finite Prony spectrum (tau_n, Delta_n) -- the union of the channels'."""
+        """Concatenated finite Prony spectrum (tau_n, Delta_n): the union of the mechanisms' spectra."""
         taus = np.concatenate([np.atleast_1d(m.tau_n) for m in self.channels])
         Deltas = np.concatenate([np.atleast_1d(m.Delta_n) for m in self.channels])
         return taus, Deltas
@@ -264,7 +264,7 @@ def crack_density_modulus(G0, nu0, eps):
         G_eff/G0 = 1 - (32/45) * (1-nu0)(5-nu0)/(2-nu0) * eps,
 
     with crack density eps = N <a^3>/V and uncracked Poisson ratio nu0. eps->0 recovers the intact
-    solid. Fluid-saturated cracks add a squirt relaxation channel (combine via parallel_mechanisms
+    solid. Fluid-saturated cracks add a squirt relaxation mechanism (combine via parallel_mechanisms
     with a SquirtFlowModel); this returns the dry/relaxed reduction.
     """
     eps = np.asarray(eps, float)

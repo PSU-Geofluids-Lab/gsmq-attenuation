@@ -2,10 +2,10 @@
 > introduction and mechanism table. Every number here must be re-derived from `gsmq` before use (see
 > the `theory_bulk.md` errata).
 
-# Complete mechanism catalog — poroviscoelastic attenuation in melt / mush / geothermal rock
+# Complete mechanism catalog: poroviscoelastic attenuation in melt / mush / geothermal rock
 
 *Master reference. Every dissipation mechanism raised across the project, organized
-by channel and length scale, with characteristic frequency, texture and
+by mode of deformation (bulk or shear) and length scale, with characteristic frequency, texture and
 melt-fraction levers, build status, and references. Convention `exp(+iωt)`,
 `Q⁻¹ = Im M/Re M = tanδ = ΔE_cyc/2πE_st`.*
 
@@ -25,7 +25,7 @@ dissipation bracket over the reversible energy):
 
 with `ŵ = φ(v̂_f − v̂_s)` the Darcy flux. This is the numerical-upscaling program
 (Masson & Pride 2007; Quintal et al. 2011; Rubino et al. 2009): mesh the textured
-RVE, solve quasi-static Biot, integrate the dissipation — no closed form assumed.
+RVE, solve quasi-static Biot, integrate the dissipation; no closed form assumed.
 
 **Every flow mechanism obeys one master scaling**, a fluid-pressure-diffusion
 relaxation:
@@ -40,17 +40,19 @@ porous-media community works the whole range numerically and calls the result
 
 ---
 
-## 1. The friction-matrix channel decomposition (the complete inventory skeleton)
+## 1. The friction-matrix decomposition by mechanism (the complete inventory skeleton)
 
-Write the convex dissipation potential (⇒ GSM-admissible by construction) as a
+Write the convex dissipation potential Φ (⇒ GSM-admissible by construction) as a
 block sum over fluxes:
 
-    Φ* = ½ η w·κ⁻¹·w            (a) Darcy / WIFF
+    Φ  = ½ η w·κ⁻¹·w            (a) Darcy / WIFF
        + (1/2η)|σ_dev,melt|²    (b) melt Maxwell
        + Σ_k ½ (H_k/τ_k) ξ_k²   (c) squirt / anelastic SLS spectrum
        + ½ q·Λ⁻¹·q              (d) thermal
        + ½ Ḟ_fab:B:Ḟ_fab        (e) fabric evolution
 
+Block (b) is written in its dual (force) form through the melt deviatoric stress; its rate form is
+`½ η |ε̇_dev,melt|²`, the Legendre transform of `(1/2η)|σ_dev,melt|²`.
 Off-diagonal Onsager-symmetric blocks couple (a)↔(d) [thermo-hydraulic, §6 below]
 and (a)↔(e) [flow-driven segregation, §7 below]. The standard partial-melt
 seismology literature carries only a degenerate version of (c). The total is an
@@ -58,18 +60,18 @@ seismology literature carries only a degenerate version of (c). The total is an
 
     Q⁻¹_tot(ω) = Σ_α (E_α(ω)/E_tot(ω)) Q⁻¹_α(ω)
 
-— channels that store little reciprocal energy contribute little even if locally
+Mechanisms that store little reciprocal energy contribute little even if locally
 very lossy.
 
 ---
 
 ## 2. Master catalog table
 
-Legend — **B** bulk `Q_K⁻¹`, **S** shear `Q_μ⁻¹`. Build: ✅ coded & verified,
+Legend: **B** bulk `Q_K⁻¹`, **S** shear `Q_μ⁻¹`. Build: ✅ coded & verified,
 ◑ structure coded (partial), ○ not yet coded. In-band relevance for the **minimal
 model** flagged.
 
-| # | Mechanism | Channel | `f_c` scaling | Texture lever | Melt/fluid lever | Build | In-band weight |
+| # | Mechanism | Deformation | `f_c` scaling | Texture lever | Melt/fluid lever | Build | In-band weight |
 |---|---|---|---|---|---|---|---|
 | M1 | Grain-scale squirt ("melt squirt") | B(+S) | `α³K/η` | aspect ratio `α` (cubic) | `ΔK(φ)`, connectivity | ✅ D1 | **dominant (dry melt)** |
 | M2 | Mesoscopic WIFF (White/Pride) | B | `κK/ηL²` | band/patch spacing `L`, `Δφ` | `κ(φ)`, storativity, `K_f` | ✅ D3 | weak for melt, **strong w/ volatiles/water** |
@@ -98,7 +100,7 @@ model** flagged.
 
 ### Bulk WIFF family (M1–M8)
 
-**M1 — Grain-scale squirt** (Mavko 1980; O'Connell–Budiansky 1977; Mavko–Nur
+**M1: Grain-scale squirt** (Mavko 1980; O'Connell–Budiansky 1977; Mavko–Nur
 1975; Hammond & Humphreys 2000). Melt = population of oblate spheroids, aspect
 ratio `α`; induced pore pressure depends on `α` and orientation; thin films
 (`α~10⁻³`) develop large pressures, equant pockets (`α~10⁻¹`) small ones;
@@ -107,33 +109,33 @@ just `φ`, controls in-band loss: basalt films at `α~10⁻³` give `f_c~0.08–
 (in band); equant pockets give ~kHz. Hammond's advance over Mavko: a textural
 **distribution** `c(α)` (von Bargen–Waff equilibrium geometry) broadening the
 band. *Built (D1): proven equivalent to penny-crack (Gurevich-type) and single
-Zener — one Debye class, differing only in width.* What Hammond approximated, and
+Zener: one Debye class, differing only in width.* What Hammond approximated, and
 where modern work corrects: (1) dilute/non-interacting inclusions; (2) idealized
 spheroids with assumed `c(α)`; (3) the `α³`-vs-`α²` prefactor was geometry-model-
-dependent — **adjudicated by 2020–2022 digital-rock DNS** (Alkhimenkov, Caspari,
+dependent, **adjudicated by 2020–2022 digital-rock DNS** (Alkhimenkov, Caspari,
 Quintal, Gurevich); (4) Newtonian incompressible melt (→ M8, M13).
 
-**M2 — Mesoscopic WIFF** (White 1975; Pride–Berryman–Harris 2004). Pressure
+**M2: Mesoscopic WIFF** (White 1975; Pride–Berryman–Harris 2004). Pressure
 diffusion across melt-band spacing `L`. *Built (D3): energy-upscaled, verified;
-key finding — weak for melt/melt (`Q⁻¹~10⁻⁵`, melt too incompressible), strong
+key finding: weak for melt/melt (`Q⁻¹~10⁻⁵`, melt too incompressible), strong
 with a compressible phase (volatiles/water/steam, `Q⁻¹~10⁻³–10⁻¹`).* Anisotropic:
 band orientation sets `Q_P(θ)`.
 
-**M3 — Fracture-scale squirt** (Chapman 2003; Chapman–Zatsepin–Crampin 2002).
+**M3: Fracture-scale squirt** (Chapman 2003; Chapman–Zatsepin–Crampin 2002).
 Cracks + equant pores + meso-fractures with squirt among all; fracture-scale
 relaxation scales **inversely with fracture size** `f_frac ~ f_grain·(r_g/r_f)`,
 so meter-scale melt fractures drag a second peak below the band → broadened
 plateau. *Not built.*
 
-**M4/M5 — Fracture-network WIFF** (Rubino–Caspari–Barbosa–Holliger). Two regimes:
+**M4/M5: Fracture-network WIFF** (Rubino–Caspari–Barbosa–Holliger). Two regimes:
 **FB** (fracture→matrix, set by fracture compliance × matrix `κ`) and **FTF**
 (connected fractures of different orientation/aperture exchange fluid).
 **Connectivity controls both magnitude and `f_c`.** This is the modern quantitative
 "geometry matters," directly the melt-band-network / geothermal-fracture problem,
-and the source of `Q_P(θ)` anisotropy. *Not built — the natural geothermal
+and the source of `Q_P(θ)` anisotropy. *Not built; the natural geothermal
 extension.*
 
-**M6 — Double-/continuous-porosity** (Pride & Berryman 2003, PRE; Auriault–Boutin;
+**M6: Double-/continuous-porosity** (Pride & Berryman 2003, PRE; Auriault–Boutin;
 Ba–Carcione–Nie 2011). Two (or a continuum of) pore pressures with a mesoscopic
 inter-porosity transfer term: `K*(ω)=K_R+∫ g(τ)(K_U−K_R) iωτ/(1+iωτ) dτ`, `g(τ)`
 = image of the fracture-size/aspect-ratio distribution. Two scales → two peaks;
@@ -141,46 +143,46 @@ fractal → continuum → fractional element (M16). This **is** the GSM internal
 variable form; the transfer coefficient is the off-diagonal mobility block.
 *Structure present in D1 (distributed-α superposition).*
 
-**M7 — Biot global flow.** `f_c~φη/ρ_f κ` ~ **GHz for melt** (high `η`), ~10
+**M7: Biot global flow.** `f_c~φη/ρ_f κ` ~ **GHz for melt** (high `η`), ~10
 decades above the band → drop. *Shown off-scale in the mode map.*
 
-**M8 — Melt compressibility in storativity.** Melt `K_f≈10–20 GPa` (basaltic)
+**M8: Melt compressibility in storativity.** Melt `K_f≈10–20 GPa` (basaltic)
 enters `1/M=(α_B−φ)/K_s+φ/K_f`, setting the relaxed–unrelaxed contrast (relaxation
 strength). The water community can ignore it; melt cannot. *In D3's `M`.*
 
 ### Shear family (M9–M13)
 
-**M9/M10 — Grain-boundary sliding** (Jackson & Faul 2010; Faul & Jackson 2015;
+**M9/M10: Grain-boundary sliding** (Jackson & Faul 2010; Faul & Jackson 2015;
 Takei 1998/2002; Takei & Holtzman 2009). Diffusionally-accommodated GBS = the
 broad anelastic absorption band (`Q⁻¹∝ω^{-α}`, `α~0.25–0.35`); elastically-
 accommodated / melt-film sliding = a sharper peak when melt is present. *Built
 (shear_operator): band + melt-film peak + viscous Maxwell tail, spanning
 geodetic→MHz.*
 
-**M11 — Premelting / near-solidus peak** (Yamauchi & Takei 2016; Takei 2017). A
+**M11: Premelting / near-solidus peak** (Yamauchi & Takei 2016; Takei 2017). A
 substantial dissipation peak controlled by homologous temperature that exists
-**before melt is present** — for shear it often dominates the direct melt effect.
+**before melt is present**; for shear it often dominates the direct melt effect.
 *Critical caveat: high observed `Q` is not automatically a melt reading.*
 *Partially in the shear absorption band; deserves an explicit homologous-`T`
 term.*
 
-**M13 — Melt Maxwell** (Dingwell & Webb 1989). Melt is a Maxwell body,
+**M13: Melt Maxwell** (Dingwell & Webb 1989). Melt is a Maxwell body,
 `τ_M=η/G_∞`, `G_∞≈10 GPa`. `ω_squirt/ω_M = α³K_s/G_∞ ≪ 1` ⇒ Newtonian squirt
 valid at the peak; in-band only for `η≳10⁹–10¹⁰` (silicic mush) where the
 poroelastic class breaks. *Built (D2 + shear_operator).*
 
-### Higher-order flow physics (M14–M18) — and the honest melt verdict
+### Higher-order flow physics (M14–M18) and the honest melt verdict
 
-**M14 — Dynamic permeability (JKD)** (Johnson–Koplik–Dashen 1987).
+**M14: Dynamic permeability (JKD)** (Johnson–Koplik–Dashen 1987).
 `κ(ω)=κ₀[√(1−i(4/M)ω/ω_c)−iω/ω_c]⁻¹`, rollover `ω_c=ηφ/α_∞κ₀ρ_f ~ 10⁹ rad/s`
-(GHz) for melt. **Provably negligible — refuse to carry it.**
+(GHz) for melt. **Provably negligible: refuse to carry it.**
 
-**M15 — Biot–Rayleigh local-flow inertia** (Ba–Carcione–Nie 2011). The local
+**M15: Biot–Rayleigh local-flow inertia** (Ba–Carcione–Nie 2011). The local
 fluid oscillator is massively overdamped for melt (~10 decades) → collapses to
 quasi-static Pride–Berryman double-porosity. **Keep the extra flow DOF, drop the
 mass** (relaxation, not resonance).
 
-**M16 — Fractional Darcy / memory kernel.** Continuous-spectrum limit is a
+**M16: Fractional Darcy / memory kernel.** Continuous-spectrum limit is a
 fractional Darcy law `w = −(κ/η) ₀D_t^{1−a} ∇p` (Caputo), which is exactly a
 continuous internal-variable (Mori–Zwanzig / SHD) system → **KK-consistency and
 positive dissipation automatic**. Fractional Zener
@@ -188,15 +190,15 @@ positive dissipation automatic**. Fractional Zener
 slope (`a→1` Debye, smaller `a` = broader, flatter constant-`Q` band).
 *Structure present in D1.*
 
-**M17 — Continuous-random-media** (Müller & Gurevich 2005). Porosity/moduli as
+**M17: Continuous-random-media** (Müller & Gurevich 2005). Porosity/moduli as
 random fields with two-point correlation `B(r)`, spectrum `B̃(k)`; first-order
 smoothing gives `Q⁻¹ ∝ σ² F[B̃; ω/ω_a]`, `ω_a~D/a²`. **Von Kármán/fractal media
-(Hurst `H`) yield a power law `Q⁻¹∝ω^{-γ(H)}` — the rigorous derivation of the
+(Hurst `H`) yield a power law `Q⁻¹∝ω^{-γ(H)}`, the rigorous derivation of the
 fractional/constant-`Q` behavior.** The fractional exponent `a` is the image of
 `H`. *Direct hook to the TDA "rock-genome" pipeline: measured fabric correlation
 spectrum → predicted `Q(ω)` slope. Not built.*
 
-**M18 — Micromorphic / second-gradient poroelasticity** (Boutin; Auriault).
+**M18: Micromorphic / second-gradient poroelasticity** (Boutin; Auriault).
 Non-local effective stress `∝∇∇ε`, intrinsic length `ℓ~√(D/ω)`;
 `M_eff(ω,k)=M₀(ω)[1+ℓ²(ω)k²+…]`, so `Q` becomes weakly **wavenumber-dependent**.
 `ℓ~L` at the mesoscopic peak ⇒ the gradient term is O(1) there, not a small
@@ -204,27 +206,27 @@ correction. *Not built.*
 
 ### THMC coupling (M19)
 
-**M19 — Thermo-poro-viscoelastic coupling.** Wave compression heats the fluid;
+**M19: Thermo-poro-viscoelastic coupling.** Wave compression heats the fluid;
 thermal (`q`, `Λ`) and hydraulic (`w`, `κ/η`) diffusions couple through thermal
 pressurization `Λ_tp=∂p/∂T|_ζ` (large in low-`κ` melt-bearing rock). Two coupled
-relaxations — thermoelastic `ω_th~D_th/d²` and hydraulic `ω_hyd~D_hyd/L²` —
+relaxations (thermoelastic `ω_th~D_th/d²` and hydraulic `ω_hyd~D_hyd/L²`)
 hybridize/avoid-cross into a broadened composite peak. The natural place the THMC
 GENERIC framework adds value. *Magnitude poorly constrained; structurally required.
 Not built.* (Zener 1948.)
 
 ### Slow–fast evolving fabric (M20)
 
-**M20 — Attenuation about an evolving fabric** (Stevenson 1989; Holtzman et al.
+**M20: Attenuation about an evolving fabric** (Stevenson 1989; Holtzman et al.
 2003; Katz–Spiegelman–Holtzman 2006). The melt-rich shear fabric is **produced by
 the flow** (compaction–segregation instability). Slow internal variable `F_fab`
 (SPO, band amplitude/spacing, contiguity tensor `ψ_ij`) evolves under its own
-dissipation potential (channel (e)); seismic attenuation is the **fast linear
+dissipation potential (block (e)); seismic attenuation is the **fast linear
 response about the current `F_fab(t)`**: `C*(ω;t)=C*[ω;F_fab(t)]`,
 `κ=κ(F_fab)`, `ψ_ij=ψ_ij(F_fab)`. Consequences: (i) **attenuation is a state
-diagnostic of the deformation–melt state** — strain rotates/sharpens the
+diagnostic of the deformation–melt state**: strain rotates/sharpens the
 anisotropy of `Q_P(θ)`; (ii) closing coefficients are themselves dynamical; (iii)
 at large strain → finite-strain poroviscoelasticity. *Architecturally identical to
-the CDD/GND crystal-plasticity GSM work. The novel claim — no published joint
+the CDD/GND crystal-plasticity GSM work. The novel claim: no published joint
 fast-WIFF / slow-segregation treatment. Not built; the riskiest, highest-reward
 item.*
 
@@ -265,7 +267,7 @@ GENERIC-admissible via the SHD realization; KK inherited).
 
 ---
 
-## 5. Texture descriptors (how geometry enters — the equivariant inputs)
+## 5. Texture descriptors (how geometry enters: the equivariant inputs)
 
 1. **Crack/fracture ODF** `Ω(n)` → second/fourth-rank crack-density tensors
    `α_ij, β_ijkl` (Sayers & Kachanov 1995); Schoenberg–Sayers linear-slip /
@@ -274,14 +276,14 @@ GENERIC-admissible via the SHD realization; KK inherited).
 2. **Contiguity** `ψ` (Takei 1998/2002) = solid–solid contact area / total
    grain-boundary area; `ψ(φ,θ)` via von Bargen–Waff equilibrium geometry;
    `ψ≈1−c√φ` near small `φ`. Under shear-induced melt-preferred orientation it
-   becomes a **tensor** `ψ_ij` (lower normal to bands) — the cleanest single
+   becomes a **tensor** `ψ_ij` (lower normal to bands), the cleanest single
    texture+melt scalar/tensor for the poroelastic moduli.
 3. **Aspect-ratio spectrum** `c(α)`; power-law `c(α)∝α^{-p}` → fractional element.
    Shear migrates weight high-`α`→low-`α` (tubes→films), shifting and broadening.
 4. **Dihedral angle** `θ` and connectivity (`θ<60°` → interconnected tubes); sets
    drained (Gassmann) vs undrained low-frequency limit, hence relaxation strength.
 5. **Two-point correlation / power spectrum** `B̃(k)`, **Hurst exponent** `H`,
-   fractal dimension, lacunarity — from the TDA "rock-genome" pipeline; feeds the
+   fractal dimension, lacunarity, from the TDA "rock-genome" pipeline; feeds the
    continuous-random-media `Q(ω)` (M17) and the fractional exponent.
 
 ---
@@ -295,10 +297,10 @@ GENERIC-admissible via the SHD realization; KK inherited).
   ⇒ strong WIFF).
 - **Permeability:** `κ(φ)=φⁿ d²/C`, `n≈2–3`, `C≈100–3000` (von Bargen & Waff 1986;
   Miller, Zhu, Montési & Gaetani 2014). Anisotropic `κ_ij(φ,SPO)` for bands.
-- **Melt viscosity:** `η(T,H₂O,X)` — a melt-phase property, weakly `φ`-dependent,
+- **Melt viscosity:** `η(T,H₂O,X)`, a melt-phase property, weakly `φ`-dependent,
   strongly `T`/water/composition-dependent. Giordano–Russell–Dingwell (2008);
   `~10 Pa·s` (hot basalt) to `≫10⁶` (cool/dry silicic). The lever that moves all
-  squirt/WIFF/Maxwell corners by orders of magnitude.
+  squirt/WIFF/Maxwell corner frequencies by orders of magnitude.
 
 ---
 
@@ -315,29 +317,29 @@ years without naming it.
 
 ---
 
-## 8. Build status — what is coded vs. open
+## 8. Build status: what is coded vs. open
 
 **Coded & verified (✅):**
-- M1 grain-scale squirt — `squirt_equivalence.py` (equivalence of three forms, 14/14).
-- M13 melt Maxwell — `melt_maxwell_squirt.py` (regime boundary, 5/5).
-- M2 mesoscopic WIFF — `mesoscopic_wiff_upscaling.py` (energy-upscaled, 12/12).
-- M9/M10/M13 shear — `shear_operator.py` (EBM band + melt-film + viscous tail,
+- M1 grain-scale squirt: `squirt_equivalence.py` (equivalence of three forms, 14/14).
+- M13 melt Maxwell: `melt_maxwell_squirt.py` (regime boundary, 5/5).
+- M2 mesoscopic WIFF: `mesoscopic_wiff_upscaling.py` (energy-upscaled, 12/12).
+- M9/M10/M13 shear: `shear_operator.py` (EBM band + melt-film + viscous tail,
   geodetic→MHz, 12/12).
-- M7, M14 — shown negligible (mode map / analysis).
-- Synthesis — `attenuation_mode_map.py`.
+- M7, M14: shown negligible (mode map / analysis).
+- Synthesis: `attenuation_mode_map.py`.
 
 **Partial structure (◑):** M6 / M16 (distributed-`α` superposition in D1), M8,
 M11 (shear background).
 
 **Open (○), in priority order for the framework roadmap:**
-1. **Observation operator** `(Q_K,Q_μ)→(Q_P,Q_S,V_P,V_S,V_P/V_S)` — Tier 1.2.
-2. **Assembled forward operator** (the HN form, §4) — Tier 1.3.
-3. **Geothermal fracture WIFF (M4/M5)** with water/steam `K_f` — fastest payoff.
+1. **Observation operator** `(Q_K,Q_μ)→(Q_P,Q_S,V_P,V_S,V_P/V_S)` (Tier 1.2).
+2. **Assembled forward operator** (the HN form, §4) (Tier 1.3).
+3. **Geothermal fracture WIFF (M4/M5)** with water/steam `K_f`: fastest payoff.
 4. **Continuous-random-media (M17)** linking TDA `B̃(k)` → `Q(ω)` slope.
-5. **Premelting homologous-`T` term (M11)** — to avoid mis-reading `Q` as melt.
+5. **Premelting homologous-`T` term (M11)**, to avoid mis-reading `Q` as melt.
 6. **THMC coupling (M19)**, **micromorphic gradient (M18)**, **anisotropic
-   `C*_ijkl` / fracture ODF**, **slow–fast evolving fabric (M20)** — higher-order.
-7. **Fracture-scale / double-porosity second peak (M3/M6)** — when data show it.
+   `C*_ijkl` / fracture ODF**, **slow–fast evolving fabric (M20)**: higher-order.
+7. **Fracture-scale / double-porosity second peak (M3/M6)**, when data show it.
 
 Complexity-vs-utility ordering: M1, M2(+volatiles), M9–M11, M13 are the
 **load-bearing in-band** set and are essentially done; everything below #3 is
@@ -346,35 +348,35 @@ demands it.
 
 ---
 
-## 9. Caveats (gate what can be claimed)
+## 9. Caveats (limits on what can be claimed)
 
-1. **Bulk `Q` for melt is essentially uncalibrated by direct experiment** — all
+1. **Bulk `Q` for melt is essentially uncalibrated by direct experiment**: all
    good lab data (Jackson–Faul; Yamauchi–Takei) is torsion → **shear**. The
-   volumetric channel is model-extrapolated; state bulk relaxation strengths as
+   volumetric (bulk) response is model-extrapolated; state bulk relaxation strengths as
    poorly constrained.
-2. **Inertial corrections are correctly dropped** for melt (`ω_c~GHz`) — a
+2. **Inertial corrections are correctly dropped** for melt (`ω_c~GHz`): a
    defensible strength, not a gap.
 3. **Squirt lubrication theory was built for water-like fluids.** Pushing to
    `η≳10⁴` Pa·s is extrapolation; the melt-Maxwell crossover (`η≳10¹⁰`) is where
    it formally breaks → silicic mush is a different constitutive class.
-4. **Don't over-attribute to melt** — the premelting/near-solidus peak (M11)
+4. **Don't over-attribute to melt**: the premelting/near-solidus peak (M11)
    exists before melt; high `Q⁻¹` is not automatically a melt-fraction reading.
 5. **Continuous-random-media gives the rigorous fractional law, but the inversion
-   `B̃(k)↔Q(ω)` is non-unique** without independent fabric constraints — feed real
+   `B̃(k)↔Q(ω)` is non-unique** without independent fabric constraints; feed real
    TDA correlation spectra, don't fit `a` blindly.
-6. **The slow–fast coupling (M20) is the novel and riskiest claim** — needs a
+6. **The slow–fast coupling (M20) is the novel and riskiest claim**: it needs a
    clean separation-of-scales argument (compaction time ≫ seismic period, which
    holds) and a synthetic demonstration before it's defensible.
-7. **Severe parameter degeneracy** — `{α-distribution, crack density, φ, η, L}`
+7. **Severe parameter degeneracy**: `{α-distribution, crack density, φ, η, L}`
    trade off in any single dispersion curve; ill-posed without independent
    constraints (petrology for `φ,θ`; anisotropy for fabric; MT for connectivity).
-8. **Carry `C*_ijkl(ω)`, never scalar `Q_K`** — in an anisotropic fabric "bulk
+8. **Carry `C*_ijkl(ω)`, never scalar `Q_K`**: in an anisotropic fabric "bulk
    attenuation" is an abuse of language; the volumetric loss is direction-dependent
    and that anisotropy **is** the fabric signal.
 
 ---
 
-## 10. References (memory-tagged — network was unavailable; verify before manuscript use)
+## 10. References (memory-tagged, since the network was unavailable; verify before manuscript use)
 
 *Squirt / melt squirt:* Mavko & Nur (1975) JGR 80, 1444; O'Connell & Budiansky
 (1977) JGR 82, 5719; Mavko (1980) JGR 85, ~5173; Mavko & Jizba (1991) Geophysics
@@ -382,16 +384,16 @@ demands it.
 & Pervukhina (2010) Geophysics 75, N109; Hammond & Humphreys (2000a,b) JGR 105,
 ~10975 & ~10987; Schmeling (1985) PEPI 41, ~34.
 *Numerical / digital-rock squirt:* Alkhimenkov, Caspari, Quintal, Gurevich
-(~2020–2022) — author cluster from memory, verify titles/years.
+(~2020–2022): author cluster from memory, verify titles/years.
 *Multiscale fractures / double porosity:* Chapman, Zatsepin & Crampin (2002) GJI
 151, 427; Chapman (2003) Geophys. Prospecting 51, 369; Pride & Berryman (2003)
 Phys. Rev. E 68, 036603 & 036604; Auriault & Boutin (1992–1994) Transp. Porous
 Media; Ba, Carcione & Nie (2011) JGR 116, B06202.
 *Fracture-network WIFF:* Rubino, Ravazzoli & Santos (2009) Geophysics 74, N1;
-Rubino et al. (2014); Barbosa, Rubino, Caspari & Holliger (~2016–2019) — verify.
+Rubino et al. (2014); Barbosa, Rubino, Caspari & Holliger (~2016–2019); verify.
 *Energy-upscaling / dissipation-first:* Masson & Pride (2007) JGR 112, B03204;
 Quintal, Steeb, Frehner & Schmalholz (2011) JGR 116, B01201; Quintal, Rubino,
-Caspari & Holliger (~2016) Geophysics — verify locus.
+Caspari & Holliger (~2016) Geophysics; verify locus.
 *Mesoscopic WIFF:* White (1975) Geophysics 40, 224; Pride, Berryman & Harris
 (2004) JGR 109, B01201; Müller, Gurevich & Lebedev (2010) Geophysics 75, 75A147;
 Müller & Gurevich (2005) JASA 117, ~1796.
@@ -406,9 +408,9 @@ Spiegelman & Holtzman (2006) Nature 442, 676; Stevenson (1989) GRL 16, 1067.
 & Jackson (2015) AREPS 43, 541; Yamauchi & Takei (2016) JGR 121, 7790.
 *Melt rheology / properties:* Dingwell & Webb (1989) Phys. Chem. Min. 16, 508;
 Giordano, Russell & Dingwell (2008) EPSL 271, 123; Miller, Zhu, Montési & Gaetani
-(2014) — permeability.
+(2014), permeability.
 *Thermo-poro / thermoelastic:* Zener (1948) *Elasticity and Anelasticity*;
-thermo-poroelastic wave propagation, Carcione et al. — verify exact locus.
+thermo-poroelastic wave propagation, Carcione et al.; verify exact locus.
 
 The physics (the master scaling, the friction-matrix decomposition, the
 penny-crack derivation, the energy-balance identity, the equivalence) is

@@ -1,5 +1,5 @@
 """
-gsmq.models — standard rheological models as Generalized Standard Materials.
+gsmq.models: standard rheological models as Generalized Standard Materials.
 
 Each model maps to the verified GSM forms (Paper I and docs/models/). Where a model has a known
 diagonal Debye spectrum (Andrade, squirt, extended Burgers), it is built via
@@ -15,7 +15,7 @@ __all__ = ["MaxwellModel", "StandardLinearSolid", "BurgersModel",
            "LinearReadoutsMixin", "creep_function", "relaxation_function"]
 
 
-# ---------------------------------------------------------------- time-domain read-outs (any GSM)
+# ---------------------------------------------------------------- time-domain response functions (any GSM)
 def _gibbs_spectrum(m):
     """(J_U, dJ_n, tau_ret_n, eta_ss) of a GSM: the stored input spectrum for chains built with
     GSMModel.from_retardation (exact), otherwise the Gibbs dual from GSMModel.retardation_spectrum."""
@@ -45,7 +45,7 @@ def relaxation_function(model, t):
 
 
 class LinearReadoutsMixin:
-    """Read-outs shared by every linear model of the library: creep J(t), relaxation G(t), complex
+    """Response functions shared by every linear model of the library: creep J(t), relaxation G(t), complex
     compliance J*(w) (= 1/M*, convention e^{+i w t}, J* = J1 - i J2 with J2 > 0)."""
 
     def creep_function(self, t):
@@ -63,7 +63,7 @@ class LinearReadoutsMixin:
 
 class MaxwellModel(LinearReadoutsMixin, GSMModel):
     """Maxwell body (spring k in series with dashpot eta).
-    Potentials: Psi = 1/2 k (eps - a)^2,  D = 1/2 eta adot^2  (a = dashpot strain), so
+    Potentials: Psi = 1/2 k (eps - a)^2,  Phi = 1/2 eta adot^2  (a = dashpot strain), so
     K=[k], H=[eta], B=[-k], C_u=k  =>  tau=eta/k, C_relax=0, Q^-1=1/(w tau).
     Published forms (Tobie et al. 2025, Space Sci. Rev. 221:6, Fig. 2 p. 9 and eq. 18 p. 16, with mu=k):
         J*(w) = 1/k - i/(w eta),   J(t) = 1/k + t/eta,   G(t) = k exp(-t k/eta),
@@ -74,7 +74,7 @@ class MaxwellModel(LinearReadoutsMixin, GSMModel):
         self.k, self.eta = float(k), float(eta)
 
     def Qinv_analytical(self, omega):
-        """Closed-form Maxwell Q^-1 = 1/(w tau) (reference for the GEP route)."""
+        """Closed-form Maxwell Q^-1 = 1/(w tau) (reference for the GEP solution)."""
         return 1.0 / (np.asarray(omega, float) * (self.eta / self.k))
 
     def compliance_analytical(self, omega):
@@ -140,7 +140,7 @@ class BurgersModel(LinearReadoutsMixin, GSMModel):
     element (spring k_K parallel to dashpot eta_K). Internal variables are the physical
     dashpot strains a = (e_M, e_K):
         Psi = 1/2 k_M (eps - e_M - e_K)^2 + 1/2 k_K e_K^2,
-        phi = 1/2 eta_M edot_M^2 + 1/2 eta_K edot_K^2,
+        Phi = 1/2 eta_M edot_M^2 + 1/2 eta_K edot_K^2,
     so  K = [[k_M, k_M], [k_M, k_M + k_K]],  H = diag(eta_M, eta_K),  B = (-k_M, -k_M),
         C_u = k_M,  C_relax = 0 (the Maxwell dashpot flows).
     Closed-form creep compliance (independent check, `compliance_analytical`):
@@ -162,7 +162,7 @@ class BurgersModel(LinearReadoutsMixin, GSMModel):
         return 1.0 / self.k_M + 1.0 / (1j * w * self.eta_M) + 1.0 / (self.k_K + 1j * w * self.eta_K)
 
     def modulus_analytical(self, omega):
-        """Closed-form Burgers modulus 1/J* (reference for the GEP route)."""
+        """Closed-form Burgers modulus 1/J* (reference for the GEP solution)."""
         return 1.0 / self.compliance_analytical(omega)
 
     def creep_analytical(self, t):
@@ -259,7 +259,7 @@ class MesoscopicFlowModel(GSMModel):
     is assigned to the last mode so the sum rule is exact; default 200 modes: Q^-1 within 1% of the
     closed form up to 1e4 x the peak frequency, 40 modes gives +17% there). Biot modulus with grain compressibility:
         1/M = (alpha_B - phi)/K_s + phi/K_f,     alpha_B = 1 - K_dry/K_s  (Biot-Willis).
-    C_u = K_dry + alpha_B^2 M (Gassmann), C_relax = K_dry. Bulk channel only.
+    C_u = K_dry + alpha_B^2 M (Gassmann), C_relax = K_dry. Bulk modulus only.
 
     Scope: Delta = alpha_B^2 M is reached only with ideal drains at distance L (drained sample; gas
     pockets / open fractures of negligible volume). For interbedded layers the strength is the smaller
@@ -299,15 +299,15 @@ class SquirtFlowModel(GSMModel):
     is ~2.5-3x too long relative to the exact slab (bulk theory audit 2026-09-24). Use
     MesoscopicFlowModel.
 
-    Biot-Coussy flow relaxation, single-mode Debye (bulk channel). Internal variable: fluid-content
+    Biot-Coussy flow relaxation, single-mode Debye (bulk modulus). Internal variable: fluid-content
     increment zeta; Biot modulus M from the storage coefficient including grain compressibility,
         1/M   = (alpha_B - phi_c)/K_s + phi_c/K_f
         C_u   = K_dry + alpha_B^2 M                 (undrained = Gassmann, omega->inf)
         Delta = alpha_B^2 M                         (C_relax = K_dry, drained limit)
         tau   = H/K = eta_f L_d^2 / (kappa M)       [s]
     L_d is the pressure-diffusion length. With L_d of order the fracture/band spacing and a bulk
-    permeability this is MESOSCOPIC wave-induced flow, not grain-scale squirt (whose corner scales
-    with crack aspect ratio cubed; see the companion bulk-attenuation work).
+    permeability this is MESOSCOPIC wave-induced flow, not grain-scale squirt (whose corner frequency
+    scales with crack aspect ratio cubed; see the companion bulk-attenuation work).
 
     K_s: grain bulk modulus. Default None -> Biot-Willis consistency K_s = K_dry/(1 - alpha_B).
     K_s = np.inf recovers the v1 incompressible-grain limit M = K_f/phi_c (which overstated Delta

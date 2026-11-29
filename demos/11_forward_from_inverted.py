@@ -1,11 +1,11 @@
 """
-forward_from_inverted.py — what you CAN and CANNOT forward-model from a form-inverted spectrum.
+forward_from_inverted.py: what you CAN and CANNOT forward-model from a form-inverted spectrum.
 
 The form inversion returns {tau_n, Delta_n, C_u} = a complete LINEAR GSM at ONE (unknown) state.
 This script shows, concretely:
   (1) it is a full GSM potential (SPD K, H, B, C_u) -> any LINEAR forward calc at that state:
       complex modulus, Q^-1, creep, stress relaxation, and ARBITRARY STRAIN HISTORIES (time domain).
-  (2) STRAIN forcing: yes -- drive it with a step (relaxation) and a cycle (hysteresis).
+  (2) STRAIN forcing: yes; drive it with a step (relaxation) and a cycle (hysteresis).
   (3) TEMPERATURE forcing: NOT contained in a single inversion. The spectrum is at one T; to move
       in T you must SUPPLY an Arrhenius E_a (assumption) or form-invert at several T and fit the
       shift. We show the assumed-E_a slide and label it as an assumption.
@@ -37,7 +37,7 @@ eps0 = 1e-5
 # (a) stress relaxation: step strain held constant -> sigma decays C_u*eps0 -> C_relax*eps0
 tr = np.linspace(0.0, 5e3, 400)
 sig_relax, _ = m.time_domain_response(tr, lambda t: eps0)     # full GSM time-domain ODE -> (sigma, alpha)
-print("\n(2a) STRAIN forcing — stress relaxation (step strain):")
+print("\n(2a) STRAIN forcing, stress relaxation (step strain):")
 print(f"     sigma(0+)/eps0 = {sig_relax[1]/eps0/1e9:5.1f} GPa (->C_u {m.C_u/1e9:.0f});  "
       f"sigma(inf)/eps0 = {sig_relax[-1]/eps0/1e9:5.1f} GPa (->C_relax {m.C_relax/1e9:.0f})  ==> YES, full creep/relax response")
 # (b) steady cyclic strain -> hysteresis loop; loop area per cycle = pi M'' eps0^2 = dissipation
@@ -45,7 +45,7 @@ w0 = 2 * np.pi * 0.1
 Mp = float(m.M_prime(np.array([w0]))[0]); Mpp = float(m.M_double_prime(np.array([w0]))[0])
 th = np.linspace(0, 2 * np.pi, 200); eps = eps0 * np.sin(th); sig = eps0 * (Mp * np.sin(th) + Mpp * np.cos(th))
 loop_area = np.pi * Mpp * eps0 ** 2
-print(f"(2b) STRAIN forcing — cyclic hysteresis at 0.1 Hz: loop area = {loop_area:.3e} J/m^3 "
+print(f"(2b) STRAIN forcing, cyclic hysteresis at 0.1 Hz: loop area = {loop_area:.3e} J/m^3 "
       f"= pi M'' eps0^2; Q^-1 = M''/M' = {Mpp/Mp:.4f}  (amplitude-INDEPENDENT: linear)")
 
 # ---- (3) TEMPERATURE forcing: requires an assumed Arrhenius E_a (NOT in the inversion) ----
@@ -55,7 +55,7 @@ for T in (1373.0, 1473.0, 1573.0):
     s = arrhenius_shift(T, 1473.0, Ea_R)                      # slide the recovered band by Arrhenius
     q1 = float(m.Qinv(np.array([2 * np.pi * 1.0]), tau_scale=s)[0])
     print(f"     T={T:.0f} K (assumed E_a=303 kJ/mol): Q^-1(1 Hz) = {q1:.4f}")
-print("     -- to get E_a FROM data instead of assuming it, form-invert at several T and fit the shift.")
+print("     To get E_a FROM data instead of assuming it, form-invert at several T and fit the shift.")
 
 # ---- (4) state evolution / nonlinearity is the NONLINEAR branch ----
 # At FIXED bias the nonlinear dislocation model's Q^-1 barely depends on amplitude (the nonlinearity is in

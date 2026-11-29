@@ -1,12 +1,12 @@
 """
-Demo 23 -- VBRc anelastic methods and the Paper-1 olivine materials as GSMs (figures for docs/models).
+Demo 23. VBRc anelastic methods and the Paper-1 olivine materials as GSMs (figures for docs/models).
 
 Run (from the repository root):  python demos/23_vbrc_olivine.py
 Shows: (a) OlivineJF10 (Jackson & Faul 2010 extended Burgers, VBRc eburgers_psp) vs the VBRc transcription
 (markers) at three temperatures; (b) MushJF10 melt enhancement; (c) the McCarthy et al. (2011) master curve
 (VBRc xfit_mxw): printed narrow-kernel formula (markers) vs the exact-density and closest-admissible GSMs;
 (d) VBRc andrade_analytical (andrade_psp closed form) = AndradeCreepModel with beta = Beta/G_U; plus the four
-read-outs of OlivineJF10 (creep, relaxation, Q^-1, dispersion) from one pair of potentials.
+response functions of OlivineJF10 (creep, relaxation, Q^-1, dispersion) from one pair of potentials.
 The VBRc forms are the Python transcription in gsmq.vbr_reference, not VBRc itself.
 """
 import pathlib, sys, warnings
@@ -63,5 +63,5 @@ mm = gsmq.MushJF10(phi=0.02, T=1573.0, P=3e9, d=3e-3)
 fig, ax = readout_figure([dict(label="OlivineJF10 (1573 K, 3 GPa, 3 mm)", model=m),
                           dict(label=r"MushJF10, $\phi$ = 0.02", model=mm)],
                          np.logspace(-2, 14, 160), np.logspace(-14, 2, 160),
-                         "Broadband olivine: four read-outs of one pair of potentials (extended Burgers chain)")
+                         "Broadband olivine: four response functions of one pair of potentials (extended Burgers chain)")
 save(fig, "23_olivine_readouts", "olivine_readouts")

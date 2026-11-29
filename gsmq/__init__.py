@@ -1,11 +1,12 @@
 """
-gsmq — Generalized Standard Material forward solver for seismic attenuation.
+gsmq: Generalized Standard Material forward solver for seismic attenuation.
 
 A verified implementation of the two-potential GSM framework: a material is specified by a
-convex free energy Psi and a convex dissipation potential D (matrices K, H, B, C_u); the
+convex free energy Psi and a convex dissipation potential Phi (matrices K, H, B, C_u); the
 generalized eigenproblem K v = lambda H v gives a Prony relaxation spectrum, and the attenuation
 is the frame-independent loss tangent Q^-1 = M''/M' = J''/J'. The equations are those of
-Paper I (framework, shear) and Paper II (bulk) and their Supporting Information; docs/priors.md lists the checks.
+Paper I (framework and shear deformation) and Paper II (bulk attenuation in fluid- and melt-bearing rock) and
+their Supporting Information; docs/priors.md lists the checks.
 
 New to the package? Work through tutorials/ (six executed notebooks), then docs/index.md
 (theory, model catalogue, API) and demos/README.md.
@@ -19,7 +20,7 @@ Public API (single import ``import gsmq``):
     DislocationCreep, DISLOCATION_OLIVINE               (nonlinear dislocation creep/anelasticity)
     SCAMModel, SCAM_WESTERLY, SCAM_DARLEY_DALE          (sub-critical brittle damage)
     NonAssociativeGSM, ArmstrongFrederick,
-    run_scam_bipotential, run_dislocation_bipotential   (non-associative bipotential track, D>=0)
+    run_scam_bipotential, run_dislocation_bipotential   (non-associative bipotential track, dissipation rate D>=0)
     DruckerPrager                                       (non-associated Drucker-Prager integrator, bipotential form,
                                                          closed-form step + consistent tangent)
     bipotential_solver                                  (submodule: general frozen-force solver for one step of
@@ -38,11 +39,11 @@ Public API (single import ``import gsmq``):
     relaxation_function, kk_storage_from_loss           (rheology_library: published models as GSMs;
                                                          catalogue in docs/models/index.md)
 Submodules (``gsmq.<name>``): thermometry, inversion (Paper-1 spectrum and (T, d) grid inversion),
-    readouts (every read-out of one GSM), linearise (exact tangents of nonlinear potentials),
+    readouts (every response function of one GSM), linearise (exact tangents of nonlinear potentials),
     composite (composite olivine creep with grain-size evolution),
     fit (fit the potentials to stress-strain records or Q^-1(f) data: NNLS, discrepancy principle),
     examples (synthetic data sets with a known truth for gsmq.fit),
-    poro, cracks, squirt, fabric, observation, bulk_mechanisms, texture (Paper-2 bulk channel),
+    poro, cracks, squirt, fabric, observation, bulk_mechanisms, texture (Paper-2 bulk attenuation),
     fielddata (Paper-2 field data: NZ-wide Q models, Butler 2025 spectra, censored ML fits).
 """
 from .core import GSMModel, is_spd

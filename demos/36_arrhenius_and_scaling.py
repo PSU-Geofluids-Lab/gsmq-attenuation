@@ -1,5 +1,5 @@
 """
-Demo 36 -- One spectrum at many temperatures, grain sizes and water contents; recovering E_a from data.
+Demo 36. One spectrum at many temperatures, grain sizes and water contents; recovering E_a from data.
 
 Run (from the repository root):  python demos/36_arrhenius_and_scaling.py
 Physics: for a linear GSM, multiplying every relaxation time by one factor a is exact time-temperature
@@ -85,7 +85,7 @@ a.legend(loc="upper right", fontsize=7)
 a = ax[1, 0]
 for k, c in enumerate(waters):
     a.loglog(f, wq[c], color=PAL[k], label=f"$C_{{OH}}$ = {c:g} ppm H/Si (shift {gsmq.water_shift(c):.3g})")
-a.set(xlabel="frequency f (Hz)", ylabel=r"$Q^{-1}$", title=r"(c) water: $\tau\propto C_{OH}^{-1}$ (flow-law route)",
+a.set(xlabel="frequency f (Hz)", ylabel=r"$Q^{-1}$", title=r"(c) water: $\tau\propto C_{OH}^{-1}$ (flow-law scaling)",
       ylim=(1e-3, 30))
 a.legend(loc="upper right", fontsize=7)
 

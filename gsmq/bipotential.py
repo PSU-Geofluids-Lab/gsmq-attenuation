@@ -1,5 +1,5 @@
 """
-gsmq.bipotential — non-associative GSM via the bipotential (implicit standard material) of
+gsmq.bipotential: non-associative GSM via the bipotential (implicit standard material) of
 de Saxce & Feng (1991). Brings the two non-associative mechanisms of the framework into the package:
 
   * Armstrong-Frederick kinematic hardening (the full-polycrystal dislocation dynamic-recovery term),
@@ -7,11 +7,12 @@ de Saxce & Feng (1991). Brings the two non-associative mechanisms of the framewo
   * the SCAM brittle-damage law and the full-polycrystal `DislocationCreep` (large_grain=False),
     run with the second law D >= 0 checked (per step for AF/SCAM, per cycle for dislocation creep).
     NOTE (review round 2): these runners check D >= 0 on their own integrators; only the negative-D
-    unit test exercises `NonAssociativeGSM.step`. They do not route through the engine.
+    unit test exercises `NonAssociativeGSM.step`. They do not run through the engine.
 
-A bipotential b(alpha_dot, A) is separately convex with b >= <A, alpha_dot> (generalized
-Fenchel-Young); the constitutive law is its extremality b = <A, alpha_dot>, on which the dissipation
-D = <A, alpha_dot> = b >= 0. A *separable* b = phi(alpha_dot) + phi*(A) is exactly an associative GSM;
+A bipotential b(alpha_dot, X^d) is separately convex with b >= <X^d, alpha_dot> (generalized Fenchel-Young), where
+X^d = -A_alpha is the dissipative driving force (A_alpha = dPsi/dalpha the thermodynamic affinity); the constitutive
+law is its extremality b = <X^d, alpha_dot>, on which the dissipation rate D = <X^d, alpha_dot> = b >= 0. A
+*separable* b = Phi(alpha_dot) + Phi*(X^d) is exactly an associative GSM;
 non-separability is non-associativity. All forms here are verified in nonassociative_track/
 (verify_bipotential.py, verify_bipotential_advanced.py) and the SI (sec:nonassociative).
 
@@ -36,11 +37,12 @@ def coulomb_bipotential(ut_norm, R_n, mu):
 
 
 def af_bipotential(ep_dot, X, a, gamma, sigma_y):
-    """Armstrong-Frederick dissipation-type function b = sigma_y|ep_dot| + (gamma/a) X^2 |ep_dot|,
-    evaluated ON the AF flow graph chi_dot = ep_dot - (gamma/a) X |ep_dot|.
+    """Armstrong-Frederick dissipation-type function b = sigma_y|ep_dot| + (gamma/a) sigma_b^2 |ep_dot|, with the
+    back stress sigma_b = a chi (argument `X`), evaluated ON the AF flow graph
+    chi_dot = ep_dot - (gamma/a) sigma_b |ep_dot|.
     WARNING (audit 2026-09-24): with the graph constraint as its domain this b is NOT separately
     convex in the flux (the kinked graph is not a convex set), so de Saxce's extremality theorem does
-    not apply to it as written. It gives the correct dissipation D = b >= 0 on the flow rule, which is
+    not apply to it as written. It gives the correct dissipation rate D = b >= 0 on the flow rule, which is
     all the ArmstrongFrederick integrator uses. The published, separately convex AF bipotential is
     Bodoville & de Saxce (2001, Eur. J. Mech. A/Solids 20, 99-112) -- implement from that paper
     before claiming a bipotential structure for AF."""
@@ -49,14 +51,14 @@ def af_bipotential(ep_dot, X, a, gamma, sigma_y):
 
 def scam_bipotential(Ddot, Y, Xi, C, KIC, n):
     """SCAM 'bipotential' b = w(Ddot) + w*(Xi) + (Y-Xi) Ddot, with w = +inf for Ddot < 0 and the
-    gated w*(Xi) = C KIC/(n+1) (max(Xi,0)/KIC)^(n+1).
+    thresholded w*(Xi) = C KIC/(n+1) (max(Xi,0)/KIC)^(n+1).
     NOTE (audit 2026-09-24): Y cancels in b - Y Ddot, so this reduces to ordinary Fenchel-Young in
     (Ddot, Xi) and carries no non-associative content; damage bipotentials already exist (Bodoville
     1999; Hjiaj, Bodoville & de Saxce 2000). SCAM is better written as an associative, state-dependent
     GSM -- see `scam_dual_potential` (convex in Y because Ddot is monotone in Y at fixed state)."""
     if Ddot < 0:
         return np.inf                                   # irreversibility: w = +inf for Ddot < 0
-    Xp = max(Xi, 0.0)                                   # gated Charles law: no growth for K_I <= 0
+    Xp = max(Xi, 0.0)                                   # thresholded Charles law: no growth for K_I <= 0
     wstar = C * KIC / (n + 1) * (Xp / KIC) ** (n + 1)
     w = (n / (n + 1)) * KIC * C ** (-1.0 / n) * Ddot ** ((n + 1) / n)
     return w + wstar + (Y - Xi) * Ddot
@@ -87,9 +89,9 @@ def check_bipotential(b, flux_sampler, force_sampler, n=4000, seed=0, graph_samp
     """Numerical NECESSARY-condition screen for a bipotential b(flux, force) (+inf outside its domain):
       (i)  separate convexity: midpoint (Jensen) test in the flux at fixed force, and in the force
            at fixed flux, over random admissible pairs;
-      (ii) generalized Fenchel-Young: b(x, A) >= <A, x>;
-      (iii) optional, via graph_sampler(rng) -> (x, A) ON the intended flow rule: equality
-           b(x, A) = <A, x> there (i.e. b generates that flow law).
+      (ii) generalized Fenchel-Young: b(x, X^d) >= <X^d, x>, x the flux and X^d the dissipative force;
+      (iii) optional, via graph_sampler(rng) -> (x, X^d) ON the intended flow rule: equality
+           b(x, X^d) = <X^d, x> there (i.e. b generates that flow law).
     Caveat (review round 2): random independent (flux, force) pairs rarely come near the flow-rule
     graph, where FY is tight, so (ii) alone misses small FY violations and a wrong flow law; pass a
     graph_sampler, and prove convexity analytically where possible. Passing is not a proof.
@@ -130,7 +132,7 @@ def check_bipotential(b, flux_sampler, force_sampler, n=4000, seed=0, graph_samp
 
 def scam_dual_potential(Y, scam: SCAMModel, dsig_of_Y, pc, D, n=400):
     """Associative, state-dependent dual dissipation potential for SCAM:
-        phi*(Y; pc, D) = int_0^Y Ddot(y; pc, D) dy,   Ddot = d phi*/dY,
+        Phi*(Y; pc, D) = int_0^Y Ddot(y; pc, D) dy,   Ddot = d Phi*/dY   (D the damage),
     convex in Y because Ddot is non-decreasing in Y at fixed (pc, D) (audit 2026-09-24).
     `dsig_of_Y(Y)` maps the energy-release rate back to the differential stress for the state."""
     ys = np.linspace(0.0, float(Y), n)
@@ -140,11 +142,12 @@ def scam_dual_potential(Y, scam: SCAMModel, dsig_of_Y, pc, D, n=400):
 
 # ----------------------------------------------------------------- the engine
 class NonAssociativeGSM:
-    """Bipotential-driven integrator that enforces the second law D = <A, alpha_dot> >= 0 each step.
+    """Bipotential-driven integrator that enforces the second law D = <X^d, alpha_dot> >= 0 (D the dissipation
+    rate) each step.
 
-    Specified by a flow rule `flow(A, state) -> alpha_dot` (the extremal flux of a bipotential) and a
-    `dissipation(A, alpha_dot) -> D`. `step` advances the internal state and asserts D >= -tol; the
-    running minimum is exposed as `min_D` for inspection/regression.
+    Specified by a flow rule `flow(A, state) -> alpha_dot` (the extremal flux of a bipotential; the argument `A` is
+    the dissipative force X^d) and a `dissipation(A, alpha_dot) -> D`. `step` advances the internal state and
+    asserts D >= -tol; the running minimum is exposed as `min_D` for inspection/regression.
     """
 
     def __init__(self, flow, dissipation, name="NonAssociativeGSM", tol=1e-9):
@@ -166,8 +169,9 @@ class NonAssociativeGSM:
 
 class ArmstrongFrederick(NonAssociativeGSM):
     """1-D Armstrong-Frederick non-associative kinematic hardening as a bipotential GSM (SI eq:af_bipot).
-    Free energy Psi = 1/2 E (eps-ep)^2 + 1/2 a chi^2, back stress X = a chi; implicit return map per
-    strain step; dissipation D = sigma_y p_dot + (gamma/a) X^2 p_dot >= 0 enforced. Back stress
+    Free energy Psi = 1/2 E (eps-ep)^2 + 1/2 a chi^2, back stress sigma_b = a chi (the affinity A_chi of the
+    hardening variable chi); implicit return map per strain step; dissipation rate
+    D = sigma_y p_dot + (gamma/a) sigma_b^2 p_dot >= 0 enforced. Back stress
     saturates at a/gamma; the gamma->0 limit recovers associative linear kinematic hardening."""
 
     def __init__(self, E=70e3, a=20e3, gamma=80.0, sigma_y=200.0):
@@ -198,7 +202,7 @@ class ArmstrongFrederick(NonAssociativeGSM):
             (lo, hi) = (mid, hi) if f(mid) * n > 0 else (lo, mid)
         dp = 0.5 * (lo + hi)
         Xn = (X + a * dp * n) / (1 + g * dp)
-        return Xn + sy * n, dp, Xn                     # consistency: sigma = X_{n+1} + sy n
+        return Xn + sy * n, dp, Xn                     # consistency: sigma = sigma_b,n+1 + sy n (Xn: back stress)
 
     def step_strain(self, eps, method="closed"):
         """Strain-driven step with the AF return map; returns (stress, back stress); records the dissipation increment (>= 0).
@@ -242,13 +246,13 @@ class ArmstrongFrederick(NonAssociativeGSM):
 # ----------------------------------------------------------------- SCAM and dislocation through the engine
 def run_scam_bipotential(scam: SCAMModel | None = None, rate=1e-5, pc=150e6):
     """Run gsmq.SCAMModel constant-strain-rate THROUGH the bipotential engine, asserting the damage
-    dissipation D = Y*Ddot >= 0 (Y = |f'|G0 (e:e), Ddot the Charles-law flux) at every path point.
+    dissipation rate Y*Ddot >= 0 (Y = |f'|G0 (e:e), Ddot the Charles-law flux) at every path point.
     Returns (strain_%, diff_stress_MPa, damage, min_dissipation)."""
     m = scam or SCAMModel()
     e, dsig, D = m.constant_strain_rate(rate=rate, pc=pc)
     minD = np.inf
     for i in range(1, len(e)):
-        Dd = m.D_dot(dsig[i] * 1e6, pc, D[i])                     # >= 0 (gated K_I>0)
+        Dd = m.D_dot(dsig[i] * 1e6, pc, D[i])                     # >= 0 (thresholded at K_I > 0)
         ee = (dsig[i] * 1e6) ** 2 / (6.0 * (m.G0 * m.f(D[i])) ** 2)  # e:e = s:s/(4G^2), s:s=(2/3)dsig^2
         Y = abs(m.fp) * m.G0 * ee                                 # energy-release rate >= 0
         Ddiss = Y * Dd

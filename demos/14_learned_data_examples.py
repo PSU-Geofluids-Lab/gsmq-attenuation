@@ -3,13 +3,13 @@ Learned GSM potentials fit to ILLUSTRATIVE points inside three published oceanic
 
 Each is an independent published observation of shear attenuation over a frequency band; we learn an
 admissible GSM relaxation spectrum (Delta_n>=0, C_relax>0 => Q^-1>=0 by construction) that reproduces
-each. The three span the expected physical range — hot ridge (high Q^-1) to old, cold Pacific (low):
+each. The three span the expected physical range, from hot ridge (high Q^-1) to old, cold Pacific (low):
 
-  1. PI-LAB equatorial Mid-Atlantic Ridge surface waves  -- Saikia et al. (2021), G3
+  1. PI-LAB equatorial Mid-Atlantic Ridge surface waves (Saikia et al. 2021, G3)
         Q_S^-1 ~ 0.008-0.015 over f = 0.025-0.067 Hz
-  2. Mid-ocean-ridge axis teleseismic body waves          -- Eilon & Abers (2017), Sci. Adv.
+  2. Mid-ocean-ridge axis teleseismic body waves (Eilon & Abers 2017, Sci. Adv.)
         Q_S = 22-37 (Q^-1 ~ 0.027-0.045) over f = 0.05-1 Hz
-  3. NoMelt old (~70 Ma) Pacific lithosphere, surface waves -- Lin et al. (2016) / Russell & Dalton (2022)
+  3. NoMelt old (~70 Ma) Pacific lithosphere, surface waves (Lin et al. 2016; Russell & Dalton 2022)
         Q_S ~ 80-120 (Q^-1 ~ 0.008-0.013) over f = 0.01-0.1 Hz
 
 HONEST CAVEAT: the studies report Q ranges/bands, not fully digitised Q^-1(f) curves; the points used
@@ -43,7 +43,7 @@ for name, (f_obs, q_obs, _) in DATASETS.items():
     print(f"  {name:38s}: median rel err {rel:4.1f}% | Delta_n>=0 {bool(np.all(m.Delta_n>=0))} | "
           f"C_relax {m.C_relax/1e9:.0f} GPa | sumDelta {m.Delta_n.sum()/1e9:.1f} GPa")
 print("\n  => one admissible GSM potential class fits hot-ridge, equatorial-MAR, and old-Pacific Q,")
-print("     spanning Q^-1 ~ 0.008 (cold) to 0.045 (hot) — the learned spectrum carries the contrast.")
+print("     spanning Q^-1 ~ 0.008 (cold) to 0.045 (hot); the learned spectrum carries the contrast.")
 
 try:
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; import os
@@ -51,7 +51,7 @@ try:
     fw = np.logspace(-2.2, 0.2, 200)
     plt.figure(figsize=(7.2, 4.6))
     for name, (f_obs, q_obs, c) in DATASETS.items():
-        plt.loglog(fw, fits[name].Qinv(2*np.pi*fw), '-', color=c, lw=2, label=name + " — learned")
+        plt.loglog(fw, fits[name].Qinv(2*np.pi*fw), '-', color=c, lw=2, label=name + ", learned")
         plt.loglog(f_obs, q_obs, 'o', color=c, ms=8, markeredgecolor='k', markeredgewidth=0.6)
     plt.xlabel("frequency (Hz)"); plt.ylabel(r"$Q_S^{-1}$")
     plt.title("Learned GSM spectra: illustrative points in published Q ranges")

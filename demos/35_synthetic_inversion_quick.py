@@ -1,13 +1,13 @@
 """
-Demo 35 -- Invert noisy Q(f) for an admissible spectrum: what the data window constrains, and what it does not.
+Demo 35. Invert noisy Q(f) for an admissible spectrum: what the data window constrains, and what it does not.
 
 Run (from the repository root):  python demos/35_synthetic_inversion_quick.py        (about 25 s: three nonlinear fits)
-Physics: forward model -> data -> inversion -> read-outs, with a KNOWN truth. Truth: broadband olivine
+Physics: forward model -> data -> inversion -> response functions, with a KNOWN truth. Truth: broadband olivine
 (OlivineJF10, 1600 K, 4.7 GPa, 5 mm). Data: Q^-1 at 13 frequencies in 1 mHz - 1 Hz (the laboratory / long-period
 seismic band) with multiplicative log-normal noise of 1%, 5% and 20% (the same random draws scaled, so only the
 amplitude differs). Inversion: gsmq.fit_admissible_spectrum, i.e. non-negative relaxation strengths Delta_n on a
 fixed log-tau grid (1e-4 - 1e10 s) with total strength < C_u (admissible by construction), least squares in
-ln Q^-1 plus a smoothness penalty proportional to the noise. Q^-1 fixes only Delta_n/C_u, so every read-out is
+ln Q^-1 plus a smoothness penalty proportional to the noise. Q^-1 fixes only Delta_n/C_u, so every response function is
 normalised by C_u. Inside the window every fit reproduces the truth to about the noise; outside it (tides, years)
 the fitted spectra are unconstrained and diverge, and so do the creep functions J(t) at long times: an admissible
 fit is physically consistent, not automatically predictive. (The fitted models are also solids by construction,

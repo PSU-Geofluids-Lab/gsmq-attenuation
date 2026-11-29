@@ -1,36 +1,37 @@
 """
-gsmq.bipotential_solver -- a general solver for one time step of a bipotential (implicit standard) material.
+gsmq.bipotential_solver: a general solver for one time step of a bipotential (implicit standard) material.
 
 The incremental problem
 -----------------------
-Over one step a rate-independent law has unknowns (z, A): the flux increment z (for example a plastic strain
-increment) and the force A at the end of the step. Free-energy elasticity ties them together linearly,
+Over one step a rate-independent law has unknowns (z, X^d): the flux increment z (for example a plastic strain
+increment) and the dissipative force X^d at the end of the step (the argument `A` in the code below). Free-energy
+elasticity ties them together linearly,
 
-        A = A_tr - M z                      (M symmetric positive definite, A_tr the "trial" force),
+        X^d = X^d_tr - M z                  (M symmetric positive definite, X^d_tr the "trial" force, `A_tr`),
 
 and the law is the extremality of a bipotential b (de Saxce & Feng 1991), whose consequence used here is the
-implicit normality  A in d_z b(z, A)  (docs: paper1/si2, Lemma 1). Substituting A = A_tr - M z gives
+implicit normality  X^d in d_z b(z, X^d)  (docs: paper1/si2, Lemma 1). Substituting X^d = X^d_tr - M z gives
 
-        0 in d_z b(z, A) + M z - A_tr .
+        0 in d_z b(z, X^d) + M z - X^d_tr .
 
 The frozen-force iteration
 --------------------------
-Freeze the force in the second slot of b at A_k. Because b(., A_k) is convex the problem
+Freeze the force in the second slot of b at X^d_k. Because b(., X^d_k) is convex the problem
 
-        z_{k+1} = argmin_z  [ b(z, A_k) + 1/2 z.M z - A_tr.z ]
+        z_{k+1} = argmin_z  [ b(z, X^d_k) + 1/2 z.M z - X^d_tr.z ]
 
 is a strictly convex minimisation with a unique solution (an ordinary associative problem). Set
-A_{k+1} = A_tr - M z_{k+1} and repeat. A fixed point satisfies A in d_z b(z, A) with A = A_tr - M z, that is the
-step. For separable b (associative law) A_k does not enter the minimisation and the iteration ends after one
-pass. In general the map A_k -> A_{k+1} need not be a contraction; the iteration is damped adaptively (the
-relaxation factor is halved whenever the residual stops decreasing). For the Drucker-Prager law the contraction
-factor is known in closed form (see DruckerPragerLaw.contraction_factor).
+X^d_{k+1} = X^d_tr - M z_{k+1} and repeat. A fixed point satisfies X^d in d_z b(z, X^d) with X^d = X^d_tr - M z,
+that is the step. For separable b (associative law) X^d_k does not enter the minimisation and the iteration ends
+after one pass. In general the map X^d_k -> X^d_{k+1} need not be a contraction; the iteration is damped
+adaptively (the relaxation factor is halved whenever the residual stops decreasing). For the Drucker-Prager law
+the contraction factor is known in closed form (see DruckerPragerLaw.contraction_factor).
 
 What the solver does and does not promise
 -----------------------------------------
-* It never returns an unverified answer. On exit it evaluates the Fenchel-Young gap b(z, A) - <A, z> (which is
-  zero on the law), checks that A is inside the elastic domain and that the dissipation <A, z> is non-negative,
-  and reports `converged`. With strict=True (default) a failure raises BipotentialSolverError.
+* It never returns an unverified answer. On exit it evaluates the Fenchel-Young gap b(z, X^d) - <X^d, z> (which
+  is zero on the law), checks that X^d is inside the elastic domain and that the dissipation <X^d, z> is
+  non-negative, and reports `converged`. With strict=True (default) a failure raises BipotentialSolverError.
 * The inner convex problem is solved EXACTLY by active-set enumeration ("kkt": Newton on each candidate active
   set, keep the one with feasible inactive constraints and non-negative multipliers) when the law supplies its
   linear flux constraints, by Nelder-Mead otherwise, or by a user-supplied callable; SLSQP is kept as an
@@ -58,7 +59,8 @@ class BipotentialSolverError(RuntimeError):
 
 # ------------------------------------------------------------------------------------------------ laws
 class BipotentialLaw:
-    """Interface of a law for the solver. Flux z and force A are 1-D arrays; the power is A.z.
+    """Interface of a law for the solver. Flux z and force A (the dissipative force X^d) are 1-D arrays; the power is
+    A.z.
 
     A law is a bipotential split as  b(z, A) = I_elastic(A) + flux_part(z, A),  where I_elastic is the indicator of
     the elastic (admissible-force) domain and flux_part is the rest. Subclasses implement:
@@ -105,7 +107,7 @@ class BipotentialLaw:
 
 
 class SeparableLaw(BipotentialLaw):
-    """Associative 1-D law with dissipation potential D(z) = sigma_y |z| on one branch (n z >= 0): perfect
+    """Associative 1-D law with dissipation potential Phi(z) = sigma_y |z| on one branch (n z >= 0): perfect
     plasticity. b = I_{|A|<=sigma_y}(A) + sigma_y n z + I_{n z >= 0}(z). Used as the associative reference."""
     name = "separable perfect plasticity (1-D)"
 
@@ -134,8 +136,10 @@ class SeparableLaw(BipotentialLaw):
 
 class ArmstrongFrederickLaw(BipotentialLaw):
     """One branch (sign n of the plastic rate) of the 1-D Armstrong-Frederick law as a bipotential
-    (paper1/si2, eq. e:afb). Flux z = (e, c) = (Delta eps_p, Delta chi); force A = (sigma, -X), X = a chi;
-        b = I_{|sigma - X| <= sigma_y} + sigma_y |e| + a/(2 gamma |e|) (e - c)^2 + gamma/(2 a) X^2 |e|,   n e >= 0.
+    (paper1/si2, eq. e:afb). Flux z = (e, c) = (Delta eps_p, Delta chi); force A = (sigma, -sigma_b), with the back
+    stress sigma_b = a chi (local variable X);
+        b = I_{|sigma - sigma_b| <= sigma_y} + sigma_y |e| + a/(2 gamma |e|) (e - c)^2 + gamma/(2 a) sigma_b^2 |e|,
+        n e >= 0.
     Separately convex on the branch n e >= 0 (perspective function d^2/|e|); NOT across e = 0."""
     name = "Armstrong-Frederick branch"
 
@@ -170,7 +174,7 @@ class ArmstrongFrederickLaw(BipotentialLaw):
         return np.array([de, dc])
 
     def force_ok(self, A, tol=0.0):
-        return abs(A[0] + A[1]) <= self.sy + tol                            # Y = sigma - X = A0 + A1
+        return abs(A[0] + A[1]) <= self.sy + tol                            # Y = sigma - sigma_b = A0 + A1
 
     def project_force(self, A):
         A = np.asarray(A, float).copy()
@@ -246,7 +250,7 @@ class DruckerPragerLaw(BipotentialLaw):
 # ------------------------------------------------------------------------------------------------ result
 @dataclass
 class StepResult:
-    """Outcome of solve_step. z: flux increment; A: force at the end of the step; converged: verified solution;
+    """Outcome of solve_step. z: flux increment; A: force X^d at the end of the step; converged: verified solution;
     mode: 'elastic' (z = 0) or 'plastic'; iterations: outer frozen-force passes; residual: last ||A_{k+1}-A_k||
     (scaled); gap: Fenchel-Young gap b(z, A) - A.z (zero on the law); dissipation: A.z; omega: final relaxation;
     certificate: smallest decrease of the inner objective over random feasible perturbations (>= -tol if optimal);

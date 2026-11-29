@@ -9,7 +9,7 @@ $$J(t)=\frac1G+\beta t^\alpha+\frac t\eta,\qquad J^*(\omega)=\frac1G+\beta\,\Gam
 From $\int_0^\infty\tau^{\alpha-1}/(1+i\omega\tau)\,d\tau=\pi(i\omega)^{-\alpha}/\sin\alpha\pi$, the Andrade element is a Stieltjes function with density per $d\ln\tau$
 $$L(\tau)=C\tau^\alpha,\qquad C=\beta\,\Gamma(1+\alpha)\sin(\alpha\pi)/\pi .$$
 So Andrade is T25's "infinite number of springs and pistons in series" (p. 10) made exact: a generalized Burgers chain
-$\Psi=\tfrac12G(\varepsilon-\sum b_n)^2+\tfrac12\sum k_nb_n^2$, $\mathcal D=\tfrac12\sum\eta_n\dot b_n^2+\tfrac12\eta\dot b_\eta^2$, with $k_n=1/\delta J_n$, $\eta_n=\tau_n/\delta J_n$, $\delta J_n=C\tau_n^\alpha h$ ($\mathbf K=G\mathbf{11}^T+\mathrm{diag}(k_n)$, $\mathbf H=\mathrm{diag}(\eta_n)$, $\mathbf B=-G\mathbf 1$).
+$\Psi=\tfrac12G(\varepsilon-\sum b_n)^2+\tfrac12\sum k_nb_n^2$, $\Phi=\tfrac12\sum\eta_n\dot b_n^2+\tfrac12\eta\dot b_\eta^2$, with $k_n=1/\delta J_n$, $\eta_n=\tau_n/\delta J_n$, $\delta J_n=C\tau_n^\alpha h$ ($\mathbf K=G\mathbf{11}^T+\mathrm{diag}(k_n)$, $\mathbf H=\mathrm{diag}(\eta_n)$, $\mathbf B=-G\mathbf 1$).
 The finite chain samples a uniform $\ln\tau$ grid with full weights $h$ and sums both semi-infinite remainders in closed form (geometric series). The modes below $\tau_{min}$ become one Kelvin mode with matched zeroth and first moments (error $O((\omega\tau_{min})^{2+\alpha})$). The modes above $\tau_{max}$ act as a parallel dashpot $1/\eta_{tail}=\sum\delta J_n/\tau_n$ (error $O((\omega\tau_{max})^{\alpha-2})$).
 
 ### Relaxation side
@@ -33,9 +33,9 @@ pm = gsmq.pseudo_andrade_maxwell(a, omega0=2*np.pi/(12.42*3600))          # eta_
 ```
 Results (demo 16): $J^*$ 4e-11 ($\alpha$ = 0.2) and 3e-10 ($\alpha$ = 0.3); $J(t)$ ≤ 9e-10; pure-Andrade $G(t)$ vs Mittag-Leffler 4e-8 over $t\le10^{13}$ s. Pseudo-Andrade matches Im $G$ at M2 exactly but gives 0.20× the Andrade Im $G$ at 10×M2.
 
-![Andrade read-outs](../figs/models/andrade.png)
+![Andrade response functions](../figs/models/andrade.png)
 
-Figure (demo 16), four read-outs of the same potentials, T25 silicate parameters ($G_U=G$ = 70 GPa, $\eta$ = $10^{20}$ Pa s, $\beta=1/(G\tau_M^\alpha)$). Colours (legend below the panels): blue, Maxwell–Andrade with $\alpha$ = 0.2; orange, Maxwell–Andrade with $\alpha$ = 0.3; green, pure Andrade with $\alpha$ = 0.3 and no steady flow ($\eta=\infty$). Solid lines: the GSM route (normal modes of $\mathbf K\mathbf v=\lambda\mathbf H\mathbf v$; creep through the Gibbs dual). Open circles of the same colour: the published closed forms ($J(t)$ and $J^*$ above; for pure Andrade in (b), the Mittag-Leffler relaxation modulus), every tenth point. (a) Creep compliance $J(t)G_U$ (dimensionless, log) after a unit stress step, against time $t$ (s, log). (b) Relaxation modulus $G(t)/G_U$ (linear) after a unit strain step. (c) Attenuation $Q^{-1}=M''/M'$ against frequency $f$ (Hz). (d) Storage modulus $M'(f)/G_U$ (linear). The $\alpha$ = 0.2 curve is hidden under the $\alpha$ = 0.3 curve at long times in (a) and low frequencies in (c).
+Figure (demo 16), four response functions of the same potentials, T25 silicate parameters ($G_U=G$ = 70 GPa, $\eta$ = $10^{20}$ Pa s, $\beta=1/(G\tau_M^\alpha)$). Colours (legend below the panels): blue, Maxwell–Andrade with $\alpha$ = 0.2; orange, Maxwell–Andrade with $\alpha$ = 0.3; green, pure Andrade with $\alpha$ = 0.3 and no steady flow ($\eta=\infty$). Solid lines: the GSM solution (normal modes of $\mathbf K\mathbf v=\lambda\mathbf H\mathbf v$; creep through the Gibbs dual). Open circles of the same colour: the published closed forms ($J(t)$ and $J^*$ above; for pure Andrade in (b), the Mittag-Leffler relaxation modulus), every tenth point. (a) Creep compliance $J(t)G_U$ (dimensionless, log) after a unit stress step, against time $t$ (s, log). (b) Relaxation modulus $G(t)/G_U$ (linear) after a unit strain step. (c) Attenuation $Q^{-1}=M''/M'$ against frequency $f$ (Hz). (d) Storage modulus $M'(f)/G_U$ (linear). The $\alpha$ = 0.2 curve is hidden under the $\alpha$ = 0.3 curve at long times in (a) and low frequencies in (c).
 
 ![Andrade spectra and truncation](../figs/models/andrade_spectra.png)
 

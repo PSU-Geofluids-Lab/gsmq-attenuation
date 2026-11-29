@@ -5,9 +5,9 @@
 Tobie et al. (2025, *Space Sci. Rev.* 221:6; "T25") review the rheologies used for tidal dissipation in planetary interiors. Their Fig. 2 (p. 9) draws five models as spring–dashpot networks with $D(t)$ and $\tilde D(\omega)$; the text adds the Cole & Durell ice model (eq. 14, p. 10), a bulk Maxwell rheology (eqs. 15–20, pp. 15–16) and the pseudo-Andrade effective viscosity used in finite-element codes (pp. 6, 37). Their Fig. 3 (p. 11) compares the storage and loss shear moduli of the models against period for ices and silicates. This page collects all of them as Generalized Standard Materials and redraws the silicate half of Fig. 3 from `gsmq` objects.
 
 ## Theory: one table of potentials
-Each model is a quadratic free energy $\Psi(\varepsilon,\boldsymbol\alpha)$ and dissipation potential $\mathcal D(\dot{\boldsymbol\alpha})$. The relaxation equation is $\mathbf H\dot{\boldsymbol\alpha}+\mathbf K\boldsymbol\alpha=-\mathbf B\varepsilon$, and $\sigma=C_u\varepsilon+\mathbf B^T\boldsymbol\alpha$. T25 write $\mu$ for the shear modulus; here it is $G$.
+Each model is a quadratic free energy $\Psi(\varepsilon,\boldsymbol\alpha)$ and dissipation potential $\Phi(\dot{\boldsymbol\alpha})$. The relaxation equation is $\mathbf H\dot{\boldsymbol\alpha}+\mathbf K\boldsymbol\alpha=-\mathbf B\varepsilon$, and $\sigma=C_u\varepsilon+\mathbf B^T\boldsymbol\alpha$. T25 write $\mu$ for the shear modulus; here it is $G$.
 
-| Model (T25 source) | $\Psi$ | $\mathcal D$ | $\mathbf K$, $\mathbf H$, $\mathbf B$, $C_u$ | GSM status | Page |
+| Model (T25 source) | $\Psi$ | $\Phi$ | $\mathbf K$, $\mathbf H$, $\mathbf B$, $C_u$ | GSM status | Page |
 |---|---|---|---|---|---|
 | Maxwell (Fig. 2; eq. 18) | $\tfrac12G(\varepsilon-\alpha)^2$ | $\tfrac12\eta\dot\alpha^2$ | $G$, $\eta$, $-G$, $G$ | finite (N = 1, fluid) | [maxwell.md](maxwell.md) |
 | Kelvin–Voigt (Fig. 2) | $\tfrac12G\varepsilon^2$ | $\tfrac12\eta\dot\varepsilon^2$ | none ($C_u=\infty$); built as the SLS limit $k_1\to\infty$ | finite, degenerate | [kelvin_voigt.md](kelvin_voigt.md) |
@@ -15,7 +15,7 @@ Each model is a quadratic free energy $\Psi(\varepsilon,\boldsymbol\alpha)$ and 
 | Andrade (Fig. 2; p. 10) | $\tfrac12G(\varepsilon-\sum b_n)^2+\tfrac12\sum k_nb_n^2$ | $\tfrac12\sum\eta_n\dot b_n^2+\tfrac12\eta\dot b_\eta^2$ | $G\mathbf{11}^T+\mathrm{diag}(k_n,0)$, $\mathrm{diag}(\eta_n,\eta)$, $-G\mathbf 1$, $G$ | exact infinite chain | [andrade.md](andrade.md) |
 | Sundberg–Cooper (Fig. 2; pp. 10, 14) | Andrade chain + one Kelvin element $(G_{SC},\eta_{SC})$ | as Andrade | as Andrade, one extra row | exact infinite chain | [sundberg_cooper.md](sundberg_cooper.md) |
 | Cole & Durell (eq. 14) | generalized Burgers chain, sech or Fuoss–Kirkwood density | as Andrade | as Andrade | closest-admissible (printed pair is not KK) | [cole.md](cole.md) |
-| Bulk Maxwell (eqs. 15–20) | $\tfrac12K(\theta-\alpha)^2$ | $\tfrac12\zeta\dot\alpha^2$ | $K$, $\zeta$, $-K$, $K$ (volumetric channel) | finite, but a bulk fluid | [bulk_isotropic.md](bulk_isotropic.md) |
+| Bulk Maxwell (eqs. 15–20) | $\tfrac12K(\theta-\alpha)^2$ | $\tfrac12\zeta\dot\alpha^2$ | $K$, $\zeta$, $-K$, $K$ (volumetric deformation) | finite, but a bulk fluid | [bulk_isotropic.md](bulk_isotropic.md) |
 | Pseudo-Andrade (pp. 6, 37) | Maxwell with $\eta_{eff}(\omega_0)$ | $\tfrac12\eta_{eff}\dot\alpha^2$ | as Maxwell | a different GSM for each $\omega_0$ | [andrade.md](andrade.md#pseudo-andrade-not-a-gsm-of-andrade) |
 
 In the Andrade chain $k_n=1/\delta J_n$, $\eta_n=\tau_n/\delta J_n$ and $\delta J_n=C\tau_n^\alpha h$ with $C=\beta\Gamma(1+\alpha)\sin(\alpha\pi)/\pi$ (the exact retardation density of $\beta\Gamma(1+\alpha)(i\omega)^{-\alpha}$). Elements in series add compliances, so the Sundberg–Cooper compliance is the Andrade compliance plus $1/(G_{SC}+i\omega\eta_{SC})$, which is one `GSMModel.from_retardation` call.

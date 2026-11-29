@@ -323,13 +323,13 @@ for e_ in eps:
     p_acc += abs(af.ep - ep_old); ep_old = af.ep; pcum.append(p_acc)
 S, X, Dc, pcum = map(np.array, (S, X, Dc, pcum))
 ax[6].plot(eps * 100, S, color=C[0], ls=LS[0], label=r"stress $\sigma$")
-ax[6].plot(eps * 100, X, color=C[1], ls=LS[1], label=r"back stress $X$")
+ax[6].plot(eps * 100, X, color=C[1], ls=LS[1], label=r"back stress $\sigma_{\mathrm{b}}$")
 for sgn in (1, -1):
     ax[6].axhline(sgn * afp["a"] / afp["gamma"], color=INK2, lw=0.6, ls=":")
 ax[6].set(xlabel="strain (%)", ylabel="stress (MPa)")
 ax[6].legend(loc="upper left", fontsize=5.8)
 panel(ax[6], "g", "Armstrong–Frederick cycle")
-ax[7].plot(pcum * 100, Dc, color=C[0], ls=LS[0], label=r"$\sum\Delta W_d$ (return map)")
+ax[7].plot(pcum * 100, Dc, color=C[0], ls=LS[0], label=r"$\sum\mathcal{D}\,\Delta t$ (return map)")
 Xs = afp["a"] / afp["gamma"]
 ax[7].plot(pcum * 100, (afp["sigma_y"] + afp["gamma"] / afp["a"] * Xs ** 2) * pcum, color=C[1], ls=LS[1],
            lw=0.9, label=r"$(\sigma_y+X_{s}^2\gamma/a)\,p$")

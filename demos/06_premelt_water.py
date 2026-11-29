@@ -1,12 +1,12 @@
 """
-Demo 06 — Pre-melting peak and the water channel: the last two VBRc-consistent spectral channels.
+Demo 06. Pre-melting peak and the effect of water: the last two VBRc-consistent spectral methods.
 
 Run:  python demos/06_premelt_water.py (from the repository root)
 Shows: (a) the Yamauchi-Takei (2016) near-solidus dissipation peak growing in amplitude toward the
-solidus (T_n = T/T_solidus -> 1) through the GSM Gibbs dual, and (b) the water (hydration) channel,
-which enters anelasticity through the diffusion-creep viscosity -- a shift of the Maxwell time tau_m
+solidus (T_n = T/T_solidus -> 1) through the GSM Gibbs dual, and (b) the effect of water (hydration),
+which enters anelasticity through the diffusion-creep viscosity as a shift of the Maxwell time tau_m
 that slides the whole spectrum in frequency without changing the peak height. The peak sits at the
-normalised period p = 1/(omega tau_m) = tau_pp, i.e. f_pp = 1/(2 pi tau_pp tau_m); we read Q^-1 there
+normalised period p = 1/(omega tau_m) = tau_pp, i.e. f_pp = 1/(2 pi tau_pp tau_m); we evaluate Q^-1 there
 so the anelastic peak is isolated from the low-frequency steady-flow (Maxwell) upturn.
 Together with demo 03 these close the VBRc anelastic-method coverage (xfit_premelt + water).
 """
@@ -37,8 +37,8 @@ for Tn in (0.93, 1.00):
     q_gsm = vb.premelt_gsm(Gu, tau_m, Tn).Qinv(wpk)[0]
     print(f"  T_n={Tn:.2f}: admissible GSM Q^-1(f_pp) = {q_gsm:.4f} vs published {q_pub:.4f}")
 
-# (b) Water channel: hydration lowers diffusion-creep viscosity -> shorter tau_m -> spectrum slides
-print("\nWATER channel (T_n=0.95): tau_m(C_OH)=tau_m,ref*water_shift; water slides the peak in frequency")
+# (b) Water: hydration lowers diffusion-creep viscosity -> shorter tau_m -> spectrum slides
+print("\nWATER (T_n=0.95): tau_m(C_OH)=tau_m,ref*water_shift; water slides the peak in frequency")
 for C_OH in (10.0, 50.0, 200.0, 1000.0):                 # ppm H/Si
     aW = water_shift(C_OH)                                 # (C_OH/C_OH_ref)^(-r), ref 50 ppm
     tm = tau_m * aW
@@ -48,9 +48,9 @@ for C_OH in (10.0, 50.0, 200.0, 1000.0):                 # ppm H/Si
 print("  (peak height ~constant, frequency shifts by the water factor: a factor-100 in C_OH -> "
       "factor-100 in f_pp, r=1)")
 
-# (c) Channels compose multiplicatively on the same Maxwell time (time-temperature-water superposition)
+# (c) Temperature and water shifts compose multiplicatively on the same Maxwell time (time-temperature-water superposition)
 aWT = water_shift(200.0) * arrhenius_shift(1473.0)
-print(f"\nComposed shift a_W(200 ppm)*a_T(1473 K) = {aWT:.3f}  (channels multiply tau_m; VBRc-consistent)")
+print(f"\nComposed shift a_W(200 ppm)*a_T(1473 K) = {aWT:.3f}  (the shifts multiply tau_m; VBRc-consistent)")
 
 try:
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; import os

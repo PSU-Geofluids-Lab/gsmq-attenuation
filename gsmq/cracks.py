@@ -1,6 +1,6 @@
 """
-gsmq.cracks -- effective elastic moduli of solids with randomly oriented penny-shaped DRY cracks
-(crack density eps = N <a^3>/V), used as the relaxed/drained frame of the bulk-channel models.
+gsmq.cracks: effective elastic moduli of solids with randomly oriented penny-shaped DRY cracks
+(crack density eps = N <a^3>/V), used as the relaxed/drained frame of the bulk-attenuation models.
 
     dilute_dry(K0, G0, eps)   first order in eps, written in COMPLIANCE form (never negative):
                               1/K = (1 + c_K eps)/K0, 1/G = (1 + c_G eps)/G0,

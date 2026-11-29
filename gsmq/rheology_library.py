@@ -1,20 +1,21 @@
 """
-gsmq.rheology_library — the published linear rheologies as Generalized Standard Materials.
+gsmq.rheology_library: the published linear rheologies as Generalized Standard Materials.
 
 Every model here is (or is the documented limit of) a GSM: free energy Psi(eps, a), dissipation potential
-D(adot) = 1/2 adot^T H adot, relaxation equation H adot + K a = -B eps, and an exact Prony (relaxation) or
+Phi(adot) = 1/2 adot^T H adot, relaxation equation H adot + K a = -B eps, and an exact Prony (relaxation) or
 retardation spectrum. Models whose published compliance is a Stieltjes function with a continuous retardation
 density (Andrade, Sundberg-Cooper, Cole, Yamauchi-Takei) are built as generalized Burgers chains with
-GSMModel.from_retardation: Psi = 1/2 G_U (eps - sum b_n)^2 + 1/2 sum k_n b_n^2, D = 1/2 sum eta_n bdot_n^2
+GSMModel.from_retardation: Psi = 1/2 G_U (eps - sum b_n)^2 + 1/2 sum k_n b_n^2, Phi = 1/2 sum eta_n bdot_n^2
 (+ 1/2 eta_ss bdot_ss^2), i.e. K = G_U 11^T + diag(k_n), H = diag(eta_n), B = -G_U 1.
 
-Also here: the bulk channel and the two-channel isotropic GSM (bulk_maxwell, bulk_sls, IsotropicGSM), and
-power-law / composite creep, whose non-quadratic D (powerlaw_dissipation_potential) enters linear read-outs through
+Also here: bulk (volumetric) relaxation and the isotropic GSM with separate shear and bulk responses (bulk_maxwell,
+bulk_sls, IsotropicGSM), and power-law / composite creep, whose non-quadratic Phi (powerlaw_dissipation_potential)
+enters the linear response functions through
 its tangent Maxwell GSM (powerlaw_tangent_maxwell, composite_tangent_maxwell). One documentation page per model,
 with worked examples, figures and tests: docs/models/index.md (the model catalogue).
 
 Sign convention: e^{+i w t}, J*(w) = J1 - i J2 (J2 > 0), M* = 1/J*, Q^-1 = J2/J1 = M''/M'. Tobie et al. (2025)
-write D~ = D1 + i D2 with D2 < 0 (their eqs. 12-13): the same convention.
+write the compliance D~ = D1 + i D2 with D2 < 0 (their eqs. 12-13): the same convention.
 
 Sources: T25 = Tobie et al. (2025), Space Sci. Rev. 221:6, doi:10.1007/s11214-025-01136-y (Fig. 2 p. 9,
 eqs. 14-20 pp. 10-16); YT24 = Yamauchi & Takei (2024), JGR 129, e2023JB027738; Sundberg & Cooper (2010),
@@ -51,11 +52,11 @@ class KelvinVoigtModel(StandardLinearSolid):
     Kelvin-Voigt solid (spring G || dashpot eta). Published form (T25 Fig. 2 p. 9, text pp. 9-10):
         J*(w) = 1/(G + i w eta) = (G - i w eta)/(G^2 + w^2 eta^2),   J(t) = (1/G)(1 - e^{-t/tau_KV}),
         M*(w) = G + i w eta,   Q^-1 = w tau_KV,   tau_KV = eta/G.
-    GSM status: finite but DEGENERATE. Its potentials Psi = 1/2 G eps^2, D = 1/2 eta epsdot^2 put the dissipation
+    GSM status: finite but DEGENERATE. Its potentials Psi = 1/2 G eps^2, Phi = 1/2 eta epsdot^2 put the dissipation
     on the observable rate itself (a == eps), so there is no instantaneous elasticity (C_u = infinity) and
     the relaxation modulus contains eta delta(t). No finite (K, H, B, C_u) represents it exactly. It is the
     k1 -> infinity limit of the standard linear solid
-        Psi = 1/2 k1 (eps - a)^2 + 1/2 G a^2,  D = 1/2 eta adot^2   (K = k1 + G, H = eta, B = -k1, C_u = k1),
+        Psi = 1/2 k1 (eps - a)^2 + 1/2 G a^2,  Phi = 1/2 eta adot^2   (K = k1 + G, H = eta, B = -k1, C_u = k1),
         J*(w) = 1/k1 + 1/(G + i w eta),
     which is what this class builds, with k1 = stiffness_ratio * G (default 1e12). The relative error of
     J*(w) is |J_U / J_KV| = sqrt(1 + (w tau_KV)^2)/stiffness_ratio, so the GSM compliance is the KV body to
@@ -200,7 +201,7 @@ def andrade_relaxation_function(t, G, beta, alpha):
         E_alpha(-c t^alpha) = int_0^inf e^{-r t} K(r) dr,
         K(r) = (c/pi) r^{alpha-1} sin(alpha pi) / (r^{2 alpha} + 2 c r^alpha cos(alpha pi) + c^2).
     K(r) is the exact continuous relaxation spectrum: NOT a power law (it is ~ r^{alpha-1} for r^alpha << c and
-    ~ r^{-alpha-1} for r^alpha >> c). Independent check of the GSM chain's relaxation route."""
+    ~ r^{-alpha-1} for r^alpha >> c). Independent check of the GSM chain's relaxation spectrum."""
     t = np.atleast_1d(np.asarray(t, float))
     c = beta * _gamma(1 + alpha) * G
     sa, ca = np.sin(alpha * np.pi), np.cos(alpha * np.pi)
@@ -380,7 +381,7 @@ class ColeModel(LinearReadoutsMixin, GSMModel):
 # ============================================================================ 5. bulk + shear: isotropic GSM
 def bulk_maxwell(K, zeta):
     """Bulk Maxwell (T25 eqs. 15, 19): K~(w) = (K w^2 zeta^2 + i K^2 w zeta)/(K^2 + w^2 zeta^2).
-    GSM: Psi = 1/2 K (theta - a)^2, D = 1/2 zeta adot^2 (theta = volumetric strain) -- an exact finite GSM, but a
+    GSM: Psi = 1/2 K (theta - a)^2, Phi = 1/2 zeta adot^2 (theta = volumetric strain): an exact finite GSM, but a
     bulk FLUID: K(w -> 0) = 0, i.e. it relaxes ALL volumetric stiffness and a sustained pressure compacts it
     without limit. Physically admissible for a solid only above the rheological critical melt fraction; use
     bulk_sls below it."""
@@ -403,9 +404,9 @@ def bulk_sls(K_U, K_R, tau):
 
 
 def channel_dissipation_rate(model, omega, amp):
-    """Time-averaged dissipation rate computed from the POTENTIALS of one channel driven by a harmonic strain
-    x(t) = Re(amp e^{i w t}): the internal variables obey (i w H + K) a~ = -B amp and
-        <W_d> = <adot^T H adot> = 1/2 w^2 a~^H H a~.
+    """Time-averaged dissipation rate computed from the POTENTIALS of one GSM (one mode of deformation, shear or
+    bulk) driven by a harmonic strain x(t) = Re(amp e^{i w t}): the internal variables obey (i w H + K) a~ = -B amp and
+        <D> = <adot^T H adot> = 1/2 w^2 a~^H H a~   (D the dissipation rate).
     By the second law in steady state this equals the work input (w/2) M''(w) |amp|^2."""
     a = np.linalg.solve(1j * omega * model.H + model.K, -model.B * amp)
     return 0.5 * omega ** 2 * float(np.real(np.conj(a) @ model.H @ a))
@@ -413,14 +414,15 @@ def channel_dissipation_rate(model, omega, amp):
 
 class IsotropicGSM:
     """
-    Isotropic linear GSM = a shear GSM (deviatoric channel, modulus G~) + a bulk GSM (volumetric channel, K~),
-    uncoupled for an isotropic material: Psi = Psi_G(e, a_G) + Psi_K(theta, a_K), D = D_G + D_K. Each channel is
-    its own Prony series. T25 eqs. 15-17: sigma~ = lambda~ tr(eps~) I + 2 G~ eps~, lambda~ = K~ - (2/3) G~.
+    Isotropic linear GSM = a shear GSM (deviatoric deformation, modulus G~) + a bulk GSM (volumetric deformation, K~),
+    uncoupled for an isotropic material: Psi = Psi_G(e, a_G) + Psi_K(theta, a_K), Phi = Phi_G + Phi_K. Each mode of
+    deformation is its own Prony series. T25 eqs. 15-17: sigma~ = lambda~ tr(eps~) I + 2 G~ eps~,
+    lambda~ = K~ - (2/3) G~.
     `dissipation_rate` is T25 eq. 20,
         h = w Im(G~) (eps~:eps~* - |tr eps~|^2/3) + (w/2) Im(K~) |tr eps~|^2,
-    and `dissipation_from_potentials` computes the same quantity as the time-averaged adot^T H adot of the two
-    channels (deviatoric channel amplitude sqrt(2 e:e*), volumetric amplitude |tr eps|): eq. 20 is exactly the
-    dissipation potential averaged over a cycle.
+    and `dissipation_from_potentials` computes the same quantity as the time-averaged adot^T H adot of the shear and
+    bulk GSMs (deviatoric amplitude sqrt(2 e:e*), volumetric amplitude |tr eps|): eq. 20 is exactly the dissipation
+    rate D = 2 Phi averaged over a cycle.
     """
 
     def __init__(self, shear: GSMModel, bulk: GSMModel):
@@ -461,7 +463,7 @@ class IsotropicGSM:
         return omega * Gw.imag * dev2 + 0.5 * omega * Kw.imag * abs(tr) ** 2
 
     def dissipation_from_potentials(self, omega, eps):
-        """Same quantity from the two channels' H, K, B (channel_dissipation_rate)."""
+        """Same quantity from the H, K, B of the shear and bulk GSMs (channel_dissipation_rate)."""
         eps = np.asarray(eps, complex)
         tr = np.trace(eps)
         dev2 = float(np.real(np.sum(eps * np.conj(eps)))) - abs(tr) ** 2 / 3.0
@@ -472,9 +474,9 @@ class IsotropicGSM:
 # ============================================================================ 6. power-law tangent
 def powerlaw_dissipation_potential(adot, A, n):
     """Dissipation potential of power-law creep edot = A sigma^n (Glen / dislocation creep):
-        D(adot) = n/(n+1) A^{-1/n} |adot|^{1+1/n},   sigma = dD/dadot = (adot/A)^{1/n}.
-    Returns (D, dD/dadot, d2D/dadot2). The Hessian at the bias rate adot_0 = A sigma_0^n is
-        H_tan = d2D/dadot2 = (1/n) A^{-1/n} adot_0^{1/n - 1} = sigma_0/(n adot_0) = eta_sec/n."""
+        Phi(adot) = n/(n+1) A^{-1/n} |adot|^{1+1/n},   sigma = dPhi/dadot = (adot/A)^{1/n}.
+    Returns (Phi, dPhi/dadot, d2Phi/dadot2). The Hessian at the bias rate adot_0 = A sigma_0^n is
+        H_tan = d2Phi/dadot2 = (1/n) A^{-1/n} adot_0^{1/n - 1} = sigma_0/(n adot_0) = eta_sec/n."""
     adot = np.asarray(adot, float)
     D = n / (n + 1.0) * A ** (-1.0 / n) * np.abs(adot) ** (1.0 + 1.0 / n)
     dD = np.sign(adot) * (np.abs(adot) / A) ** (1.0 / n)
@@ -488,7 +490,7 @@ def powerlaw_tangent_maxwell(G, A, n, sigma0):
     GSM with the tangent viscosity
         eta_tan = d sigma/d edot = sigma0/(n edot0) = eta_sec/n,   edot0 = A sigma0^n,  eta_sec = sigma0/edot0,
     so the tangent Maxwell time is n times shorter than the secant one. The nonlinear model itself is a GSM with
-    the non-quadratic D of `powerlaw_dissipation_potential` (gsmq.dislocation for the full nonlinear case).
+    the non-quadratic Phi of `powerlaw_dissipation_potential` (gsmq.dislocation for the full nonlinear case).
     Returns a MaxwellModel with attributes eta_tan, eta_sec, edot0, n."""
     edot0 = A * sigma0 ** n
     eta_sec = sigma0 / edot0
@@ -522,7 +524,7 @@ def composite_tangent_maxwell(G, eta_diff, A, n, sigma0):
     """Composite (diffusion + dislocation in series) creep edot = sigma/eta_diff + A sigma^n, linearised about
     sigma0: 1/eta_tan = 1/eta_diff + n A sigma0^(n-1). Returns a MaxwellModel (attributes eta_tan, eta_sec)."""
     edot0 = sigma0 / eta_diff + A * sigma0 ** n
-    # series creep mechanisms: their dual potentials add, Omega* = sigma^2/(2 eta_diff) + A sigma^(n+1)/(n+1)
+    # series creep mechanisms: their dual potentials add, Phi* = sigma^2/(2 eta_diff) + A sigma^(n+1)/(n+1)
     eta_tan = _tangent_from_dual_potential(lambda s: s ** 2 / (2 * eta_diff) + A * s ** (n + 1) / (n + 1), G, sigma0)
     m = MaxwellModel(G, eta_tan)
     m.name = "composite tangent Maxwell"
@@ -531,8 +533,8 @@ def composite_tangent_maxwell(G, eta_diff, A, n, sigma0):
 
 
 def _tangent_from_dual_potential(Omega_star, G, sigma0):
-    """Tangent viscosity 1/eta_tan = d^2 Omega*/d sigma^2 at sigma0, obtained symbolically from the dual
-    dissipation potential Omega*(sigma) (flow law edot = d Omega*/d sigma) by `gsmq.linearise`."""
+    """Tangent viscosity 1/eta_tan = d^2 Phi*/d sigma^2 at sigma0, obtained symbolically from the dual
+    dissipation potential Phi*(sigma) (argument `Omega_star`; flow law edot = d Phi*/d sigma) by `gsmq.linearise`."""
     import sympy as sp
     from .linearise import SymbolicRateModel
     s = sp.symbols("sigma", positive=True)

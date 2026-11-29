@@ -1,12 +1,12 @@
 """
-gsmq.linearise — exact small-amplitude tangent of a nonlinear internal-variable GSM, derived
+gsmq.linearise: exact small-amplitude tangent of a nonlinear internal-variable GSM, derived
 AUTOMATICALLY from its potentials (no hand-derived tangent formulas).
 
 A nonlinear model under stress control is specified by symbolic (sympy) expressions for
     eps_p_dot = f(sigma, x),        x_dot = g(sigma, x)          (x: internal state vector),
-which the model itself obtains by differentiating its potentials (e.g. f = d Omega_glide / d sigma,
-recovery = d Omega_rec / d x). About a steady state g(sigma0, x0) = 0 the linearised response to
-a stress increment s is
+which the model itself obtains by differentiating its potentials (e.g. f = d Phi*_glide / d sigma,
+recovery = d Phi*_rec / d x, with Phi* the dual dissipation potentials). About a steady state g(sigma0, x0) = 0
+the linearised response to a stress increment s is
     J(w) = 1/E_U + [f_s + f_x (i w I - g_x)^-1 g_s] / (i w).
 Diagonalising g_x = V diag(-lam_n) V^-1 (lam_n > 0 for a stable steady state) and writing
 f_x (i w I - g_x)^-1 g_s = sum_n r_n / (i w + lam_n) gives, by partial fractions,

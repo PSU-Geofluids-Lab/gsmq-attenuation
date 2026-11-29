@@ -1,5 +1,5 @@
 """
-Demo 01 -- Quick start: one GSM, three read-outs (relaxation, creep, Q).
+Demo 01. Quick start: one GSM, three response functions (relaxation, creep, Q).
 
 Run (from the repository root):  python demos/01_quickstart.py
 Shows: a physical Burgers model and a standard linear solid built from two potentials (K, H, B, C_u);

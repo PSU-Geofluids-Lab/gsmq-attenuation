@@ -10,33 +10,35 @@ dislocations, the wattmeter) are explicit and their dissipation is checked term 
 ## Potentials
 State under stress control: viscous strain $\varepsilon_v$, Taylor stress $\sigma_\rho$, grain size $d$.
 
-$$\Psi=\tfrac12E_U(\varepsilon-\varepsilon_v)^2+\frac{\sigma_\rho^2}{2M}+\frac{c_{gb}\gamma}{d},\qquad X_d=-\frac{\partial\Psi}{\partial d}=\frac{c_{gb}\gamma}{d^2}.$$
+$$\Psi=\tfrac12E_U(\varepsilon-\varepsilon_v)^2+\frac{\sigma_\rho^2}{2M}+\frac{c_{gb}\gamma}{d},\qquad A_d=\frac{\partial\Psi}{\partial d}=-\frac{c_{gb}\gamma}{d^2},$$
 
-Dual dissipation potentials ($s=\sigma-\sigma_\rho-\sigma_d$, $\sigma_d=\beta\mu b/d$):
+so the capillary force driving grain growth is $-A_d=c_{gb}\gamma/d^2>0$.
+
+Dual dissipation potentials, functions of the forces (effective stress $\sigma_{\mathrm{eff}}=\sigma-\sigma_\rho-\sigma_d$, $\sigma_d=\beta\mu b/d$):
 
 | potential | form | flux | status |
 |---|---|---|---|
-| diffusion (HK03 dry) | $\Omega_{diff}=A_{diff}(T,P)\,d^{-3}\sigma^2/2$ | $f_{diff}=\partial_\sigma\Omega_{diff}$ | associative |
-| glide with back stress (Breithaupt/Hein) | $\Omega_{glide}=2A'\sigma_\rho^2\sigma_{ref}\sinh^2(s/2\sigma_{ref})$ | $f_{dis}=\partial_\sigma\Omega_{glide}$ | associative in $s$ |
-| disGBS (Hansen et al. 2011) | $\Omega_{gbs}=A_{gbs}(T,P)\,d^{-0.73}\sigma^{n+1}/(n+1)$ | $f_{gbs}$ | associative |
-| static recovery | $\Omega_{rec}=R'_p\sigma_\rho^6/6+R'_{gb}\sigma_\rho^4\sigma_d/4$ | $R=\partial_{\sigma_\rho}\Omega_{rec}$ | associative |
-| grain growth | $\Omega_{grow}=L(d)X_d^2/2$, $L=K_g d^{3-p}/(p\,c_{gb}\gamma)$ | $\dot d_{grow}=(K_g/p)d^{1-p}$ | associative |
+| diffusion (HK03 dry) | $\Phi^*_{diff}=A_{diff}(T,P)\,d^{-3}\sigma^2/2$ | $f_{diff}=\partial_\sigma\Phi^*_{diff}$ | associative |
+| glide with back stress (Breithaupt/Hein) | $\Phi^*_{glide}=2A'\sigma_\rho^2\sigma_{ref}\sinh^2(\sigma_{\mathrm{eff}}/2\sigma_{ref})$ | $f_{dis}=\partial_\sigma\Phi^*_{glide}$ | associative in $\sigma_{\mathrm{eff}}$ |
+| disGBS (Hansen et al. 2011) | $\Phi^*_{gbs}=A_{gbs}(T,P)\,d^{-0.73}\sigma^{n+1}/(n+1)$ | $f_{gbs}$ | associative |
+| static recovery | $\Phi^*_{rec}=R'_p\sigma_\rho^6/6+R'_{gb}\sigma_\rho^4\sigma_d/4$ | $R=\partial_{\sigma_\rho}\Phi^*_{rec}$ | associative |
+| grain growth | $\Phi^*_{grow}=L(d)A_d^2/2$, $L=K_g d^{3-p}/(p\,c_{gb}\gamma)$ | $\dot d_{grow}=\partial\Phi^*_{grow}/\partial(-A_d)=(K_g/p)d^{1-p}$ | associative |
 
 $\dot\varepsilon_v=f_{diff}+f_{dis}+f_{gbs}$ (the strain rates add because the dual potentials add). Non-associative
 couplings:
 
 $$\dot\sigma_\rho=M\Big[\frac{\sigma_\rho+\sigma_d}{\sigma_\rho}f_{dis}-\frac{\sigma_\rho}{\sigma_{\rho,max}}|f_{dis}|-R\Big],\qquad
-\dot d_{red}=-\lambda_w\frac{d^2}{c_{gb}\gamma}D_{dyn},\quad D_{dyn}=sf_{dis}+\sigma_\rho R+\frac{\sigma_\rho^2}{\sigma_{\rho,max}}|f_{dis}|+\sigma f_{gbs}.$$
+\dot d_{red}=-\lambda_w\frac{d^2}{c_{gb}\gamma}\mathcal D_{dyn},\quad \mathcal D_{dyn}=\sigma_{\mathrm{eff}}f_{dis}+\sigma_\rho R+\frac{\sigma_\rho^2}{\sigma_{\rho,max}}|f_{dis}|+\sigma f_{gbs}.$$
 
 The wattmeter of Austin & Evans (2007) charges a fraction $\lambda_w$ of the work of the dislocation-mediated
-processes to new boundary area. Here it is charged to their *dissipation* $D_{dyn}$ (`partition="dissipation"`,
+processes to new boundary area. Here it is charged to their *dissipation rate* $\mathcal D_{dyn}$ (`partition="dissipation"`,
 default), which equals the work $\sigma(f_{dis}+f_{gbs})$ at steady state, so the steady grain size is exactly the
 wattmeter $d_{ss}^{p+1}=c_{gb}\gamma K_g/[p\lambda_w\sigma(f_{dis}+f_{gbs})]$, and the second law holds term by term:
 
-$$D=\sigma f_{diff}+(1-\lambda_w)D_{dyn}+LX_d^2\ \ge 0 .$$
+$$\mathcal D=\sigma f_{diff}+(1-\lambda_w)\mathcal D_{dyn}+LA_d^2\ \ge 0 .$$
 
 The literal work version (`partition="work"`) has the same steady state, but where the network is still being
-charged part of that work is stored, and $D<0$ occurs (tests; SI).
+charged part of that work is stored, and $\mathcal D<0$ occurs (tests; SI).
 
 ## Tangent and the hybrid
 `tangent_full` linearises about the steady state $(\sigma_\rho,d)$ with `gsmq.linearise` (40-digit Jacobian):
@@ -78,7 +80,7 @@ exponent near 5 and is about 2200 times slower than HK03 dislocation creep at 1 
 - rates are symbolic gradients of the potentials; parameters come from `params.toml`;
 - steady $d$ equals the Austin–Evans closed form (6e-14);
 - the configured $\lambda_w$ reproduces the Van der Wal et al. (1993) piezometer (rms 0.026, max 0.046 in $\log_{10}d$ over 30–300 MPa at 1300 °C, 0.3 GPa) and is its least-squares optimum to rounding; $d_{ss}\propto\lambda_w^{-1/(p+1-p_{gbs})}$ verified;
-- $D$ direct = term-by-term sum (2e-14) and $\ge0$ at 2000 random states; `partition="work"` violates it;
+- $\mathcal D$ direct = term-by-term sum (2e-14) and $\ge0$ at 2000 random states; `partition="work"` violates it;
 - $1/\eta$ = slope of steady composite creep (9e-9);
 - nonlinear forced oscillation at 3 Pa amplitude = exact tangent at 1e-5 and 1e-6 Hz (3e-6). Above the steady effective
   stress (31 Pa at 3 MPa) the Armstrong–Frederick $|f_{dis}|$ kink is crossed and $Q^{-1}$ departs by about 1e-3 at any

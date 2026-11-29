@@ -21,19 +21,19 @@ Large-grain branch. Take the plastic strain $\varepsilon_p$ and a recovered stra
 
 $$\Psi(\varepsilon,\varepsilon_p,\varepsilon_r)=\tfrac12E_U(\varepsilon-\varepsilon_p)^2+\tfrac12M(\varepsilon_p-\varepsilon_r)^2 .$$
 
-The thermodynamic forces are $A_p=-\partial\Psi/\partial\varepsilon_p=\sigma-\sigma_\rho$ and $A_r=-\partial\Psi/\partial\varepsilon_r=\sigma_\rho$. The fluxes are gradients of two convex dual dissipation potentials (`Omega_glide`, `Omega_recovery` in the code),
+The dissipative driving forces are $X^d_p=-\partial\Psi/\partial\varepsilon_p=\sigma-\sigma_\rho$ and $X^d_r=-\partial\Psi/\partial\varepsilon_r=\sigma_\rho$ (minus the affinities $A_p=\partial\Psi/\partial\varepsilon_p$ and $A_r=\partial\Psi/\partial\varepsilon_r$). The fluxes are gradients of two convex dual dissipation potentials (`Omega_glide`, `Omega_recovery` in the code),
 
-$$\Omega^*_{glide}(A_p)=A'\sigma_\rho^2\,\sigma_{ref}\Big[\cosh\frac{A_p}{\sigma_{ref}}-1\Big],\qquad \Omega^*_{rec}(A_r)=\tfrac16R'_pA_r^6 ,$$
+$$\Phi^*_{glide}(X^d_p)=A'\sigma_\rho^2\,\sigma_{ref}\Big[\cosh\frac{X^d_p}{\sigma_{ref}}-1\Big],\qquad \Phi^*_{rec}(X^d_r)=\tfrac16R'_p\,(X^d_r)^6 ,$$
 
-$\dot\varepsilon_p=\partial\Omega^*_{glide}/\partial A_p$ and $\dot\varepsilon_r=\partial\Omega^*_{rec}/\partial A_r$. Then $\dot\sigma_\rho=M(\dot\varepsilon_p-\dot\varepsilon_r)$ is exactly the large-grain law, and the dissipation $A_p\dot\varepsilon_p+A_r\dot\varepsilon_r\ge0$. The prefactor $A'\sigma_\rho^2$ depends on the state, so $\Omega^*_{glide}$ is convex in the force at fixed state (a state-dependent associative GSM). The code writes $\Psi$ with $\sigma_\rho^2/2M$ in place of the second term, which is the same function.
+$\dot\varepsilon_p=\partial\Phi^*_{glide}/\partial X^d_p$ and $\dot\varepsilon_r=\partial\Phi^*_{rec}/\partial X^d_r$. Then $\dot\sigma_\rho=M(\dot\varepsilon_p-\dot\varepsilon_r)$ is exactly the large-grain law, and the dissipation rate $\mathcal D=X^d_p\dot\varepsilon_p+X^d_r\dot\varepsilon_r\ge0$. The prefactor $A'\sigma_\rho^2$ depends on the state, so $\Phi^*_{glide}$ is convex in the force at fixed state (a state-dependent associative GSM). The code writes $\Psi$ with $\sigma_\rho^2/2M$ in place of the second term, which is the same function.
 
-Full polycrystal (`large_grain=False`). The storage factor $(\sigma_\rho+\sigma_d)/\sigma_\rho$ and the dynamic-recovery term $-(\sigma_\rho/\sigma_{\rho,max})|\dot\varepsilon_p|$ are not normal to any potential, so this branch is non-associative (see [bipotentials.md](bipotentials.md)). Its dissipation is still non-negative term by term: $\dot W_d=(\sigma-\sigma_\rho-\sigma_d)\dot\varepsilon_p+\sigma_\rho\dot\varepsilon_r+(\sigma_\rho^2/\sigma_{\rho,max})|\dot\varepsilon_p|\ge0$ (`DislocationCreep.dissipation`).
+Full polycrystal (`large_grain=False`). The storage factor $(\sigma_\rho+\sigma_d)/\sigma_\rho$ and the dynamic-recovery term $-(\sigma_\rho/\sigma_{\rho,max})|\dot\varepsilon_p|$ are not normal to any potential, so this branch is non-associative (see [bipotentials.md](bipotentials.md)). Its dissipation rate is still non-negative term by term: $\mathcal D=(\sigma-\sigma_\rho-\sigma_d)\dot\varepsilon_p+\sigma_\rho\dot\varepsilon_r+(\sigma_\rho^2/\sigma_{\rho,max})|\dot\varepsilon_p|\ge0$ (`DislocationCreep.dissipation`).
 
 Exact tangent (SI, "The exact tangent of the dislocation model"). `tangent_gsm` evaluates the partials analytically (`tangent_partials`) and the dashpot in the cancelled form $f_\sigma\lambda_d+f_\rho g_\sigma=Mf_\sigma(R'-S_\rho)$; at low bias the steady effective stress is only ~1 Pa (1 MPa) to ~100 Pa (5 MPa) and the two terms agree to ~5 digits, which a finite-difference tangent cannot resolve. `tangent_fd_partials` is the finite-difference cross-check (agreement ≤1e-8 from 1 to 100 MPa, `tests/test_dislocation.py`). Linearise about the steady state at bias $\bar\sigma$, with $f=\dot\varepsilon_p$, $g=\dot\sigma_\rho$, $f_\sigma$, $f_\rho$, $g_\sigma$ the partial derivatives and $\lambda_d=-\partial g/\partial\sigma_\rho>0$. Then
 
 $$J(\omega)=\frac1{E_U}+\frac{\delta J}{1+i\omega\tau}+\frac1{i\omega\eta},\qquad \tau=\frac1{\lambda_d},\quad \delta J=-\frac{f_\rho g_\sigma}{\lambda_d^2},\quad \eta=\frac{\lambda_d}{f_\sigma\lambda_d+f_\rho g_\sigma}.$$
 
-This is a Burgers element. As a GSM it is $\Psi=\tfrac12E_U(\varepsilon-b_1-b_\eta)^2+\tfrac12k_1b_1^2$, $\mathcal D=\tfrac12\eta_1'\dot b_1^2+\tfrac12\eta\dot b_\eta^2$ with $k_1=1/\delta J$ and $\eta_1'=\tau/\delta J$ ($\mathbf K$, $\mathbf H$, $\mathbf B$ as for [Burgers](burgers.md); built by `GSMModel.from_retardation`).
+This is a Burgers element. As a GSM it is $\Psi=\tfrac12E_U(\varepsilon-b_1-b_\eta)^2+\tfrac12k_1b_1^2$, $\Phi=\tfrac12\eta_1'\dot b_1^2+\tfrac12\eta\dot b_\eta^2$ with $k_1=1/\delta J$ and $\eta_1'=\tau/\delta J$ ($\mathbf K$, $\mathbf H$, $\mathbf B$ as for [Burgers](burgers.md); built by `GSMModel.from_retardation`).
 
 Relation to Hein's SLS. In the large-grain limit, with $\rho_\eta=\eta_1/\eta_{sec}$ and $\eta_{sec}=\bar\sigma/\dot{\bar\varepsilon}$ the secant steady-state viscosity, the partial derivatives give
 
@@ -42,7 +42,7 @@ $$\delta J=\frac1{E_R}\big(1-8\rho_\eta+\dots\big),\qquad \tau=\frac{\eta_1}{E_R
 where $E_R$ and $\eta_1$ are Hein's eqs. 16–17 evaluated at the model's own steady Taylor stress (in the large-grain limit $\sigma_d=0$, so $E_R=M$). `tangent_sls` keeps Hein's grain-size threshold for $d$ = 1 mm, so its $E_R$ exceeds $M$ by $\sigma_d/\sigma_\rho$ (0.3% at 20 MPa); that is why its $E_U/E_R$ = 1.4028 in the example below lies close to the tangent's $E_U\delta J$ = 1.4025 while $E_U/M$ = 1.4074. So the Kelvin part of the exact tangent is Hein's SLS up to $O(\eta_1/\eta_{sec})$, which is $3\times10^{-5}$ to $3\times10^{-3}$ between 5 and 50 MPa at 1473 K. The new element is the Maxwell dashpot: the linearised steady creep, whose viscosity is the secant viscosity divided by the steady-state stress exponent. That exponent is 5 because at steady state $\dot{\bar\varepsilon}=R'_p\bar\sigma_\rho^5$ and $\bar\sigma_\rho\approx\bar\sigma$. Hein's SLS omits the dashpot, which is why it underpredicts $Q^{-1}$ on the low-frequency flank. `tangent_sls(bias)` builds Hein's SLS with $\sigma_\rho$ = bias; `BackstressModel(sig_MPa)` follows VBRc and uses $0.8\,\sigma$.
 
 ## GSM status
-Nonlinear. The large-grain branch is an associative GSM with state-dependent, non-quadratic $\mathcal D^*$; the full-polycrystal branch is non-associative with $\dot W_d\ge0$. The exact tangent at any bias is an exact finite GSM (Burgers, N = 2, a fluid); Hein's linearised model and `BackstressModel` are exact finite GSMs (SLS, N = 1).
+Nonlinear. The large-grain branch is an associative GSM with state-dependent, non-quadratic $\Phi^*$; the full-polycrystal branch is non-associative with $\mathcal D\ge0$. The exact tangent at any bias is an exact finite GSM (Burgers, N = 2, a fluid); Hein's linearised model and `BackstressModel` are exact finite GSMs (SLS, N = 1).
 
 ## Worked example
 ```python
@@ -63,8 +63,8 @@ Figure (demo 21). (a) Plastic strain ($\times10^3$, dimensionless) against time 
 |---|---|---|
 | `test_dislocation.py::test_transient_creep_bauschinger_sense_and_magnitude` | Breithaupt Fig. 2: forward creep > 1e-3 after a 5% drop; reverse strain below −5e-4 (69%) and −1e-3 (79%) | pass |
 | `test_dislocation.py::test_forced_oscillation_fixed_bias_both_branches` | both branches: $Q^{-1}$ flat within 5% in amplitude at fixed bias; THD grows; loop-area $Q^{-1}$ = $\tan\delta_1$ within 2%; $Q^{-1}$(50 MPa) > 5 $Q^{-1}$(5 MPa) | pass |
-| `test_dislocation.py::test_rates_are_potential_gradients` | flow law and recovery flux are gradients of the convex potentials (1e-5); $\dot W_d\ge0$ | pass |
-| `test_dislocation.py::test_af_term_in_dissipation_nonnegative` | full branch $\dot W_d\ge0$ on 200 random states | pass |
+| `test_dislocation.py::test_rates_are_potential_gradients` | flow law and recovery flux are gradients of the convex potentials (1e-5); $\mathcal D\ge0$ | pass |
+| `test_dislocation.py::test_af_term_in_dissipation_nonnegative` | full branch $\mathcal D\ge0$ on 200 random states | pass |
 | `test_dislocation.py::test_steady_state_consistency` | $\dot\sigma_\rho=0$ at the computed steady state | pass |
 | `test_dislocation.py::test_small_amplitude_limit_is_backstress_sls_at_sigma_p_equal_bias` | at 5 MPa bias the nonlinear $Q^{-1}$ equals Hein's SLS within 2% from $10^{-5}$ to $10^{-2}$ Hz; VBRc 0.8 convention scales the high-frequency $Q^{-1}$ by $1/0.8^2$ | pass |
 | `test_dislocation.py::test_exact_tangent_is_burgers_and_matches_nonlinear_model` | tangent is a fluid Burgers; equals the nonlinear $Q^{-1}$ within 0.2% (large grain) and 1.5% (full) at 5 and 20 MPa; Hein SLS > 15% low at $10^{-5}$ Hz, 20 MPa | pass |

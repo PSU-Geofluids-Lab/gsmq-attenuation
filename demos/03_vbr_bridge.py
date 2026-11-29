@@ -1,5 +1,5 @@
 """
-Demo 03 -- The VBR calculator's anelastic methods as GSMs.
+Demo 03. The VBR calculator's anelastic methods as GSMs.
 
 Run (from the repository root):  python demos/03_vbr_bridge.py
 Shows: Andrade and extended Burgers reproduced by the GSM Gibbs (compliance) dual; Lau & Faul complex

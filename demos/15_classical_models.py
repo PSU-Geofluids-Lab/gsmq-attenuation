@@ -1,9 +1,9 @@
 """
-Demo 15 -- The classical finite GSMs: Maxwell, Kelvin-Voigt, standard linear solid, Burgers.
+Demo 15. The classical finite GSMs: Maxwell, Kelvin-Voigt, standard linear solid, Burgers.
 
 Run (from the repository root):  python demos/15_classical_models.py
-Shows, for each model, the four read-outs of ONE pair of potentials (creep J(t), relaxation G(t), Q^-1(f),
-storage M'(f)), computed by the GSM route (normal modes of K v = lambda H v, Gibbs dual for creep) and
+Shows, for each model, the four response functions of ONE pair of potentials (creep J(t), relaxation G(t), Q^-1(f),
+storage M'(f)), computed from the GSM (normal modes of K v = lambda H v, Gibbs dual for creep) and
 compared with the published closed forms (Tobie et al. 2025, Fig. 2; Nowick & Berry 1972) as open
 markers. Kelvin-Voigt has no instantaneous elasticity: it is built as the k1 -> infinity limit of the SLS.
 The Burgers panel also shows its two normal modes and the second (transient) dissipation peak in viscosity
@@ -28,7 +28,7 @@ bu = gsmq.BurgersModel(k_M=60e9, k_K=30e9, eta_M=1e18, eta_K=1e16)
 def maxdev(a, b):
     return float(np.max(np.abs(np.asarray(a) / np.asarray(b) - 1)))
 
-print("GSM route vs published closed form (max relative deviation over the plotted range):")
+print("GSM vs published closed form (max relative deviation over the plotted range):")
 print(f"  Maxwell   J*: {maxdev(mx.compliance(w), mx.compliance_analytical(w)):.1e}  J(t): "
       f"{maxdev(mx.creep_function(t), mx.creep_analytical(t)):.1e}  (T25 eq. 18 M*: "
       f"{maxdev(mx.complex_modulus(w), mx.modulus_analytical(w)):.1e})")

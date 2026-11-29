@@ -49,19 +49,19 @@ arrow(30, 57.6, 30, 55.2); arrow(70, 57.6, 70, 55.2)
 box(8, 44, 38, 10.5, "Free energy  Ψ(ε, α)",
     r"½$C_u\varepsilon^2 + \varepsilon B^{\mathrm{T}}\alpha$ + ½$\alpha^{\mathrm{T}}K\alpha$"
     "\nstored (recoverable) energy;  " r"$K \succ 0$", "pot")
-box(54, 44, 38, 10.5, "Dissipation potential  $\\mathcal{D}(\\dot{\\alpha})$",
+box(54, 44, 38, 10.5, "Dissipation potential  $\\Phi(\\dot{\\alpha})$",
     r"½$\dot\alpha^{\mathrm{T}}H\dot\alpha$"
-    "\nconvex, dissipation " r"$\dot\alpha^{\mathrm{T}}H\dot\alpha = 2\mathcal{D} \geq 0$;  $H \succ 0$", "pot")
-arrow(27, 43.5, 40, 38.6, "∂Ψ/∂α", -9, 0.5); arrow(73, 43.5, 60, 38.6, "$\\partial\\mathcal{D}/\\partial\\dot{\\alpha}$", 2.5, 0.5)
+    "\nconvex; dissipation rate " r"$\mathcal{D} = 2\Phi \geq 0$;  $H \succ 0$", "pot")
+arrow(27, 43.5, 40, 38.6, "$A_\\alpha = \\partial\\Psi/\\partial\\alpha$", -14, 0.5); arrow(73, 43.5, 60, 38.6, "$X^d = \\partial\\Phi/\\partial\\dot{\\alpha}$", 6.0, 0.5)
 # core
 box(16, 25.5, 68, 12.5, "One relaxation spectrum",
     r"$H\dot\alpha + K\alpha = -B\varepsilon$   $\rightarrow$   normal modes  $Kv = \lambda Hv$   $\rightarrow$   "
     r"$(\tau_n = 1/\lambda_n,\ \Delta_n)$" "\n"
     r"stable ($\lambda > 0$), passive ($\Delta \geq 0$), causal (Kramers–Kronig);  sum rule "
     r"$\Sigma\Delta_n = B^{\mathrm{T}}K^{-1}B = C_u - C_r$" "\n"
-    "relaxation G(t), creep J(t) (Gibbs dual) and M*(ω) are exact read-outs of the same modes", "core",
+    "G(t), J(t) (Gibbs dual) and M*(ω) are exact response functions of these modes", "core",
     bsize=8)
-# read-outs
+# observables
 arrow(28, 25, 17, 20.8); arrow(50, 25, 50, 20.8); arrow(72, 25, 83, 20.8)
 box(2, 4.2, 30, 16, "Laboratory",
     "strain or stress control\nstress–strain loops, creep,\nstress relaxation\n(forced oscillation: Q⁻¹ = tan δ)",
@@ -70,7 +70,7 @@ box(35, 4.2, 30, 16, "Seismology",
     "Q⁻¹(ω) = M″/M′,  V(ω)\nsurface & body waves,\nnormal modes\n" r"($Q^{-1}$ fixes only $\Delta_n/C_u$)", "out")
 box(68, 4.2, 30, 16, "Geodesy",
     "tides (M₂), postseismic,\nglacial isostatic adjustment\ntransients across the\nMaxwell time $\\tau_M$", "out")
-ax.text(50, 0.6, "one set of potentials, three read-outs: no separate rheology per observable", ha="center",
+ax.text(50, 0.6, "one set of potentials, three kinds of observation: no separate rheology for each", ha="center",
         va="bottom", fontsize=8, color=fs.INK2, style="italic")
 fig.savefig(ROOT / "build" / "fig01_schematic.pdf"); fig.savefig(ROOT / "build" / "fig01_schematic.png", dpi=150)
 print("ok")

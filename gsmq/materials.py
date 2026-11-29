@@ -1,5 +1,5 @@
 """
-gsmq.materials — geologically calibrated GSM materials (olivine, magmatic mush).
+gsmq.materials: geologically calibrated GSM materials (olivine, magmatic mush).
 
 These reproduce the PAPER's documented parameterizations (SI §6, §8, §15), unlike the
 legacy code (see CODE_AUDIT C-1, C-3). Olivine uses the tau^{+alpha} Andrade convention and
@@ -239,7 +239,7 @@ class MushModel(GSMModel):
         self.alpha = p["alpha"]
 
     def relaxation_budget(self) -> float:
-        """C_u(phi) - C_relax(phi) [Pa] — the quantity that peaks near phi~0.122."""
+        """C_u(phi) - C_relax(phi) [Pa], the quantity that peaks near phi~0.122."""
         return self.C_u - self.C_relax
 
     def tau_scale(self) -> float:

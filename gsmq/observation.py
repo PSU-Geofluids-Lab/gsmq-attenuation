@@ -1,5 +1,5 @@
 """
-gsmq.observation -- from the two channels (K*(w), mu*(w)) to seismic observables, EXACTLY.
+gsmq.observation: from the bulk and shear moduli (K*(w), mu*(w)) to seismic observables, EXACTLY.
 
     P-wave modulus   M_P* = K* + (4/3) mu*
     phase velocity   V = 1 / Re sqrt(rho / M*)                (no low-loss expansion)

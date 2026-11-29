@@ -1,5 +1,5 @@
 """
-gsmq.vbr_bridge — implement the VBR-calculator and Lau & Faul anelasticity methods in the GSM
+gsmq.vbr_bridge: implement the VBR-calculator and Lau & Faul anelasticity methods in the GSM
 framework, EXACTLY, via the GSM's Gibbs (compliance) dual.
 
 Key fact. The GSM has two Legendre-dual representations (main text Section 3-4; M*J=1):
@@ -303,7 +303,7 @@ def premelt_yt24_gsm(Gu, tau_m, Tn, phi, mode="calibrated", direct_melt=True, **
     GSM status: X(tau'; T', phi) >= 0 for phi >= 0, so reading X as a retardation density (mode='exact') is an
     exact infinite chain; YT24 eq. 7 itself is the narrow-kernel (not KK) pair, whose closest admissible GSM is
     mode='calibrated'. Note: Delta_poro (melt squirt) is assumed relaxed at all frequencies considered, as in
-    YT24's lab analysis; at seismic frequencies the squirt channel may be unrelaxed (Paper 2)."""
+    YT24's lab analysis; at seismic frequencies the melt squirt may be unrelaxed (Paper 2)."""
     if direct_melt:
         c = YT24_DIRECT_MELT
         kw = dict(dict(beta_B=c["beta_B"], Beta_p=c["Beta_p"], Delta_poro=c["Lambda_poro"] * phi), **kw)

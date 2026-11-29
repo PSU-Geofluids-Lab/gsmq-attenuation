@@ -1,6 +1,6 @@
 """Shared plotting helpers for the model-library demos (15-24). Not a demo itself (leading underscore).
 
-Style: one categorical palette in fixed order, thin lines for the GSM route, open markers for the
+Style: one categorical palette in fixed order, thin lines for the GSM, open markers for the
 published closed form, recessive grid. Every figure is saved twice: demos/figs/<demo>.png (regenerated)
 and docs/figs/models/<page>.png (used by docs/models/*.md)."""
 import os
@@ -47,7 +47,7 @@ def _pub(ax, x, y, color, every):
 
 
 def readout_figure(series, t, f, title, units_note="", every=6, time_unit="s"):
-    """Four read-outs of one or more GSMs: (a) J(t) G_U, (b) G(t)/G_U, (c) Q^-1(f), (d) M'(f)/G_U.
+    """Four response functions of one or more GSMs: (a) J(t) G_U, (b) G(t)/G_U, (c) Q^-1(f), (d) M'(f)/G_U.
     series: list of dicts with keys label, model (GSM), and optional pub_J(t), pub_G(t), pub_Jw(omega)
     (published closed forms, drawn as open markers)."""
     w = 2 * np.pi * f
@@ -75,7 +75,7 @@ def readout_figure(series, t, f, title, units_note="", every=6, time_unit="s"):
     from matplotlib.lines import Line2D
     handles = [Line2D([], [], color=PAL[k % len(PAL)], label=s["label"]) for k, s in enumerate(series)]
     if any(("pub_J" in s) or ("pub_Jw" in s) for s in series):
-        handles += [Line2D([], [], color=INK2, label="GSM route (lines)"),
+        handles += [Line2D([], [], color=INK2, label="GSM (lines)"),
                     Line2D([], [], color=INK2, marker="o", mfc="none", ls="none", label="published formula")]
     fig.legend(handles=handles, loc="lower center", ncol=min(len(handles), 4), bbox_to_anchor=(0.5, -0.01))
     fig.suptitle(title + (f"\n{units_note}" if units_note else ""), fontsize=10)

@@ -1,14 +1,14 @@
 """
-gsmq.fit -- fit the two potentials of a linear GSM to data (time series or Q^-1(f)).
+gsmq.fit: fit the two potentials of a linear GSM to data (time series or Q^-1(f)).
 
 Why this is possible. Every admissible relaxation spectrum {tau_n, Delta_n >= 0} is the spectrum of a GSM. One
 realisation is the generalized Maxwell (Wiechert) gauge, in which internal variable n is the viscous strain of
 one Maxwell arm:
-    Psi = 1/2 C_r eps^2 + 1/2 sum_n Delta_n (eps - alpha_n)^2,     D = 1/2 sum_n eta_n alpha_n_dot^2,
+    Psi = 1/2 C_r eps^2 + 1/2 sum_n Delta_n (eps - alpha_n)^2,     Phi = 1/2 sum_n eta_n alpha_n_dot^2,
     eta_n = Delta_n tau_n,  i.e.  K = diag(Delta),  H = diag(Delta tau),  B = -Delta,  C_u = C_r + sum Delta.
 Any other gauge alpha -> T alpha gives the same response (Paper 1, limit ii). Fitting the potentials of a linear
 GSM is therefore fitting non-negative strengths on a fixed grid of times, and for the three data types below the
-read-out is LINEAR in those strengths: each fit is a non-negative least-squares (NNLS) problem, convex, with a
+response function is LINEAR in those strengths: each fit is a non-negative least-squares (NNLS) problem, convex, with a
 unique minimiser for a given smoothing weight, and admissible (causal, passive, Kramers-Kronig) by construction.
 
 (A) Strain-controlled time series (stress relaxation, constant strain rate, any strain history):
@@ -172,9 +172,9 @@ class FitResult:
     extras: dict = field(default_factory=dict)
     _refit: object = None             # callable(y_perturbed, lam) -> FitResult (used by ensemble)
 
-    # --------------------------------------------------------------------------------- read-outs
+    # --------------------------------------------------------------------------------- response functions
     def readouts(self, f=None, t=None):
-        """Exact read-outs of the fitted GSM: dict(f, Qinv, M_prime, t, G, J). Normalised by C_u if normalised."""
+        """Exact response functions of the fitted GSM: dict(f, Qinv, M_prime, t, G, J). Normalised by C_u if normalised."""
         from .readouts import creep_compliance, relaxation_modulus
         m = self.model
         out = {}
@@ -564,7 +564,7 @@ def fit_frequency(f, Qinv, *, M_prime=None, V=None, rho=None, sigma_lnQ=None, si
 # ============================================================================================ potentials, two gauges
 def wiechert_potentials(model: GSMModel, prune: float = 1e-12) -> dict:
     """Generalized Maxwell (Wiechert) gauge of a GSM: alpha_n is the viscous strain of Maxwell arm n,
-        Psi = 1/2 C_r eps^2 + 1/2 sum Delta_n (eps - alpha_n)^2,   D = 1/2 sum eta_n alpha_n_dot^2,
+        Psi = 1/2 C_r eps^2 + 1/2 sum Delta_n (eps - alpha_n)^2,   Phi = 1/2 sum eta_n alpha_n_dot^2,
         K = diag(Delta), H = diag(Delta tau), B = -Delta, C_u.
     Returns dict(K, H, B, C_u, C_r, tau, Delta, eta) with the springs and dashpots of each arm."""
     D, tau = model.Delta_n, model.tau_n
@@ -577,7 +577,8 @@ def wiechert_potentials(model: GSMModel, prune: float = 1e-12) -> dict:
 def burgers_potentials(model: GSMModel, prune: float = 1e-12) -> dict:
     """Generalized Burgers-chain gauge: an elastic spring G_U = C_u in series with Kelvin elements (k_k = 1/dJ_k,
     eta_k = tau_k/dJ_k) and, for a fluid, a Maxwell dashpot eta_ss:
-        Psi = 1/2 G_U (eps - sum beta)^2 + 1/2 sum k_k beta_k^2,   D = 1/2 sum eta_k beta_k_dot^2 [+ 1/2 eta_ss b^2].
+        Psi = 1/2 G_U (eps - sum beta)^2 + 1/2 sum k_k beta_k^2,
+        Phi = 1/2 sum eta_k beta_k_dot^2 [+ 1/2 eta_ss b_dot^2].
     Returns dict(K, H, B, C_u, tau_ret, dJ, k, eta, eta_ss)."""
     tr, dJ, eta_ss = model.retardation_spectrum()
     keep = dJ > prune * max(dJ.sum(), 1e-300)

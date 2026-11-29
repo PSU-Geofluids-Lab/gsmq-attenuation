@@ -1,5 +1,5 @@
 """
-gsmq.examples -- synthetic data sets with a known truth, for the fitting tools (gsmq.fit), the GUI and the demos.
+gsmq.examples: synthetic data sets with a known truth, for the fitting tools (gsmq.fit), the GUI and the demos.
 
 Each generator returns a dict with the data arrays, the generating GSM (`truth`), a short description and the
 column names used by `write_csv`. Noise is seeded, so every call returns the same data. The laboratory examples

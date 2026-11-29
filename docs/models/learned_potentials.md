@@ -10,9 +10,9 @@ $$\Delta_n=C_u\,\mathrm{sigmoid}(s)\,\mathrm{softmax}(\boldsymbol\theta)_n ,\qqu
 and the object is built with `GSMModel.from_spectrum` in the canonical gauge
 
 $$\Psi(\varepsilon,\boldsymbol\alpha)=\tfrac12C_u\varepsilon^2+\varepsilon\sum_n\sqrt{\Delta_n}\,\alpha_n+\tfrac12\sum_n\alpha_n^2,\qquad
-\mathcal D(\dot{\boldsymbol\alpha})=\tfrac12\sum_n\tau_n\dot\alpha_n^2,$$
+\Phi(\dot{\boldsymbol\alpha})=\tfrac12\sum_n\tau_n\dot\alpha_n^2,$$
 
-so that $\mathbf K=\mathbf I$, $\mathbf H=\mathrm{diag}(\tau_n)$, $\mathbf B=(\sqrt{\Delta_n})$ and the relaxation equation $\tau_n\dot\alpha_n+\alpha_n=-\sqrt{\Delta_n}\,\varepsilon$ returns the spectrum exactly ($\lambda_n=1/\tau_n$, weights $\Delta_n$). Because every $\Delta_n\ge0$ and $C_r=C_u-\sum\Delta_n>0$ for any parameter values, $\Psi$ is convex, $\mathcal D$ is convex, and $M''\ge0$, $Q^{-1}\ge0$ at every frequency. Admissibility is therefore built into the output layer, not checked afterwards.
+so that $\mathbf K=\mathbf I$, $\mathbf H=\mathrm{diag}(\tau_n)$, $\mathbf B=(\sqrt{\Delta_n})$ and the relaxation equation $\tau_n\dot\alpha_n+\alpha_n=-\sqrt{\Delta_n}\,\varepsilon$ returns the spectrum exactly ($\lambda_n=1/\tau_n$, weights $\Delta_n$). Because every $\Delta_n\ge0$ and $C_r=C_u-\sum\Delta_n>0$ for any parameter values, $\Psi$ is convex, $\Phi$ is convex, and $M''\ge0$, $Q^{-1}\ge0$ at every frequency. Admissibility is therefore built into the output layer, not checked afterwards.
 
 Three entry points use this construction:
 * `fit_admissible_spectrum`: the parameters $(\boldsymbol\theta,s)$ are fitted by least squares to a target $\ln Q^{-1}(\omega)$, with a second-difference penalty `smooth` on $\boldsymbol\theta$. The attribute `fit_cost` is the RMS misfit in natural log.
@@ -20,8 +20,8 @@ Three entry points use this construction:
 * `fit_arrhenius_spectrum`: one reference spectrum at $T_{ref}$ plus an activation energy, fitted jointly to $Q^{-1}(\omega)$ at several temperatures, with $\tau_n(T)=\tau_n\exp[(E_a/R)(1/T-1/T_{ref})]$. This is the parametrised, multi-condition inverse problem of the SI.
 
 ## What it is not
-* It is not a learned nonlinear potential. For every $x$ the potentials are quadratic, so the object is a linear viscoelastic GSM at one state. Learning non-quadratic $\Psi$ or $\mathcal D$ from time-domain records is future work (Paper 1, Conclusions).
-* The input convexity of the network is not what makes it admissible. Thermodynamic convexity concerns $\Psi$ and $\mathcal D$ in $(\varepsilon,\boldsymbol\alpha,\dot{\boldsymbol\alpha})$, and that holds because $\Delta_n\ge0$ (the sigmoid and softmax). Convexity of the logits in $x$ has no thermodynamic role, and the spectrum is not convex in $x$ after the softmax. The module docstring of `gsmq.learned` states this distinction.
+* It is not a learned nonlinear potential. For every $x$ the potentials are quadratic, so the object is a linear viscoelastic GSM at one state. Learning non-quadratic $\Psi$ or $\Phi$ from time-domain records is future work (Paper 1, Conclusions).
+* The input convexity of the network is not what makes it admissible. Thermodynamic convexity concerns $\Psi$ and $\Phi$ in $(\varepsilon,\boldsymbol\alpha,\dot{\boldsymbol\alpha})$, and that holds because $\Delta_n\ge0$ (the sigmoid and softmax). Convexity of the logits in $x$ has no thermodynamic role, and the spectrum is not convex in $x$ after the softmax. The module docstring of `gsmq.learned` states this distinction.
 * It is always a solid. $C_r>0$ by construction and there is no steady-flow dashpot, so a learned model cannot represent Maxwell creep or any spectrum whose weight lies beyond $\tau_{max}$. Weight that the data would put there piles up in the last grid modes (panel (b) of the first figure below).
 * It does not identify the spectrum outside the data band. Only $\Delta/C_u$ inside the sensitivity window is constrained; outside it the spectrum is the regulariser's choice (Paper 1, Fig. 3). A near-zero misfit to a laboratory law (demos 08, 10) is a self-consistency check, because the law is itself a Prony sum; it is not the discovery of a potential from raw measurements.
 * The temperature dependence learned by `ICNNSpectrum` is an interpolation within the training range; nothing constrains extrapolation. `fit_arrhenius_spectrum` replaces it with one physical constant, $E_a$.

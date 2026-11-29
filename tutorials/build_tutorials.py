@@ -26,32 +26,32 @@ NB = {}
 
 # =====================================================================================================
 NB["01_two_potentials_to_Q"] = [
-("md", r"""# Tutorial 1 — From two potentials to $Q$
+("md", r"""# Tutorial 1: From two potentials to $Q$
 
 **Goal.** Build the simplest attenuating material, the *standard linear solid* (SLS), from two scalar
-functions, and see every seismological read-out fall out of them. Nothing here is specific to the SLS:
+functions, and see every seismological response function follow from them. Nothing here is specific to the SLS:
 the same four steps apply to every model in `gsmq`.
 
 A *generalized standard material* (GSM) is specified by
 
-* a **free energy** $\Psi(\varepsilon,\boldsymbol\alpha)$ — the energy stored at strain $\varepsilon$ with internal variables $\boldsymbol\alpha$ (J m$^{-3}$);
-* a **dissipation potential** $\mathcal D(\dot{\boldsymbol\alpha})$ — the rate at which energy is lost (W m$^{-3}$).
+* a **free energy** $\Psi(\varepsilon,\boldsymbol\alpha)$, the energy stored at strain $\varepsilon$ with internal variables $\boldsymbol\alpha$ (J m$^{-3}$);
+* a **dissipation potential** $\Phi(\dot{\boldsymbol\alpha})$, which sets the rate at which energy is lost (W m$^{-3}$): the dissipation rate is $\mathcal D=\dot{\boldsymbol\alpha}\cdot\partial\Phi/\partial\dot{\boldsymbol\alpha}$, equal to $2\Phi$ when $\Phi$ is quadratic.
 
-Both must be convex. The internal variables evolve so that the thermodynamic force balances the dissipative force,
+Both must be convex. The internal variables evolve so that the dissipative driving force $\boldsymbol X^{d}=\partial\Phi/\partial\dot{\boldsymbol\alpha}$ balances the thermodynamic affinity $\boldsymbol A_{\boldsymbol\alpha}=\partial\Psi/\partial\boldsymbol\alpha$,
 
-$$\frac{\partial\mathcal D}{\partial\dot{\boldsymbol\alpha}}+\frac{\partial\Psi}{\partial\boldsymbol\alpha}=0,\qquad \sigma=\frac{\partial\Psi}{\partial\varepsilon}.$$
+$$\boldsymbol X^{d}+\boldsymbol A_{\boldsymbol\alpha}=\frac{\partial\Phi}{\partial\dot{\boldsymbol\alpha}}+\frac{\partial\Psi}{\partial\boldsymbol\alpha}=0,\qquad \sigma=\frac{\partial\Psi}{\partial\varepsilon}.$$
 
 For quadratic potentials this is a linear ODE, $\mathbf H\dot{\boldsymbol\alpha}+\mathbf K\boldsymbol\alpha=-\mathbf B\varepsilon$,
-with $\mathbf K=\partial^2\Psi/\partial\boldsymbol\alpha^2$, $\mathbf H=\partial^2\mathcal D/\partial\dot{\boldsymbol\alpha}^2$,
+with $\mathbf K=\partial^2\Psi/\partial\boldsymbol\alpha^2$, $\mathbf H=\partial^2\Phi/\partial\dot{\boldsymbol\alpha}^2$,
 $\mathbf B=\partial^2\Psi/\partial\boldsymbol\alpha\,\partial\varepsilon$ and $C_u=\partial^2\Psi/\partial\varepsilon^2$
-(the unrelaxed modulus). Everything else — relaxation, creep, $Q$ — follows from $(\mathbf K,\mathbf H,\mathbf B,C_u)$."""),
+(the unrelaxed modulus). Everything else (relaxation, creep, $Q$) follows from $(\mathbf K,\mathbf H,\mathbf B,C_u)$."""),
 ("code", SETUP),
-("md", r"""## Step 1 — write the potentials
+("md", r"""## Step 1: write the potentials
 
 The SLS is a spring $k_1$ in series with a Kelvin element (spring $k_2$, dashpot $\eta$). With the Kelvin strain
 as the internal variable $\alpha$:
 
-$$\Psi=\tfrac12k_1(\varepsilon-\alpha)^2+\tfrac12k_2\alpha^2,\qquad \mathcal D=\tfrac12\eta\,\dot\alpha^2 .$$
+$$\Psi=\tfrac12k_1(\varepsilon-\alpha)^2+\tfrac12k_2\alpha^2,\qquad \Phi=\tfrac12\eta\,\dot\alpha^2 .$$
 
 We let `sympy` take the derivatives, so nothing is typed by hand."""),
 ("code", r"""import sympy as sp
@@ -59,14 +59,14 @@ eps, a, adot = sp.symbols("epsilon alpha alphadot", real=True)
 k1, k2, eta = 40e9, 20e9, 1e15              # Pa, Pa, Pa s
 
 Psi = sp.Rational(1, 2) * k1 * (eps - a)**2 + sp.Rational(1, 2) * k2 * a**2
-D   = sp.Rational(1, 2) * eta * adot**2
+D   = sp.Rational(1, 2) * eta * adot**2     # the dissipation potential Phi
 
 K  = float(sp.diff(Psi, a, 2))              # curvature of Psi in alpha
-H  = float(sp.diff(D, adot, 2))             # curvature of D in alpha-dot
+H  = float(sp.diff(D, adot, 2))             # curvature of Phi in alpha-dot
 B  = float(sp.diff(Psi, a, eps))            # strain coupling
 Cu = float(sp.diff(Psi, eps, 2))            # unrelaxed modulus
 print(f"K = {K:.3e} Pa, H = {H:.3e} Pa s, B = {B:.3e} Pa, C_u = {Cu:.3e} Pa")"""),
-("md", r"""## Step 2 — build the GSM and solve the eigenproblem
+("md", r"""## Step 2: build the GSM and solve the eigenproblem
 
 `GSMModel` solves $\mathbf K\mathbf v=\lambda\mathbf H\mathbf v$. Each eigenpair is a *relaxation mode* with time
 $\tau_n=1/\lambda_n$ and strength $\Delta_n$. It also checks that the potentials are convex (positive-definite
@@ -75,7 +75,7 @@ $\mathbf K$, $\mathbf H$) and that the strengths obey the sum rule $\sum\Delta_n
 print("relaxation time tau =", m.tau_n, "s")
 print("strength Delta      =", m.Delta_n, "Pa")
 print("relaxed modulus C_r =", m.C_relax, "Pa   (series springs: k1 k2/(k1+k2) =", k1*k2/(k1+k2), ")")"""),
-("md", r"""## Step 3 — read out $Q^{-1}(\omega)$
+("md", r"""## Step 3: compute $Q^{-1}(\omega)$
 
 The complex modulus is the sum of the modes, $M(\omega)=C_r+\sum_n\Delta_n\,i\omega\tau_n/(1+i\omega\tau_n)$, and
 $Q^{-1}=M''/M'$. We compare with the built-in `StandardLinearSolid`, whose peak has a closed form."""),
@@ -86,7 +86,7 @@ plt.figure(figsize=(5, 3.2))
 plt.loglog(f, Qinv, label="GSM from our potentials")
 plt.loglog(f[::20], sls.Qinv(TWO_PI * f[::20]), "o", ms=4, mfc="none", label="gsmq.StandardLinearSolid")
 plt.xlabel("frequency (Hz)"); plt.ylabel(r"$Q^{-1}$"); plt.legend(); plt.title("One relaxation peak");"""),
-("md", r"""## Step 4 — the same potentials give every other read-out
+("md", r"""## Step 4: the same potentials give every other response function
 
 * **Relaxation** $G(t)$ after a strain step and **creep** $J(t)$ after a stress step (the Gibbs dual).
 * **Hysteresis**: drive the material at one frequency. The loop area $\Delta W$ is the energy lost per cycle, and
@@ -106,7 +106,7 @@ print(f"Q^-1 from the loop area = {loop['Qinv_energy']:.6f};  from the spectrum 
 
 1. Double $\eta$. What happens to the peak *height* and to the peak *frequency*? Why?
 2. Make $k_2\to0$. The relaxed modulus goes to zero: which classical model do you get, and what happens to $Q^{-1}$ at low frequency?
-3. Add a second internal variable (a second Kelvin element) to $\Psi$ and $\mathcal D$ and rebuild $\mathbf K$, $\mathbf H$, $\mathbf B$ as $2\times2$ / length-2 arrays with `sp.hessian`. You have just built a two-peak material.
+3. Add a second internal variable (a second Kelvin element) to $\Psi$ and $\Phi$ and rebuild $\mathbf K$, $\mathbf H$, $\mathbf B$ as $2\times2$ / length-2 arrays with `sp.hessian`. You have just built a two-peak material.
 
 **Next:** Tutorial 2 builds the classical models (Maxwell, Kelvin–Voigt, Burgers, Andrade) and shows that a published
 *spectrum* can always be turned back into potentials."""),
@@ -114,10 +114,10 @@ print(f"Q^-1 from the loop area = {loop['Qinv_energy']:.6f};  from the spectrum 
 
 # =====================================================================================================
 NB["02_classical_models"] = [
-("md", r"""# Tutorial 2 — The classical models as GSMs
+("md", r"""# Tutorial 2: The classical models as GSMs
 
 Maxwell, Kelvin–Voigt, SLS, Burgers and Andrade are usually introduced as separate spring–dashpot cartoons with
-separate formulas for $Q$. In the GSM they are all the same object — a set of relaxation modes — and differ only in
+separate formulas for $Q$. In the GSM they are all the same object, a set of relaxation modes, and differ only in
 their potentials. This tutorial compares them on one set of axes and checks two exact identities that every
 admissible model obeys."""),
 ("code", SETUP),
@@ -132,13 +132,13 @@ models = {
 }
 for name, mdl in models.items():
     print(f"{name:16s} modes = {mdl.tau_n.size:4d}   C_u = {mdl.C_u:.2e}   C_r = {mdl.C_relax:.2e}")"""),
-("md", r"""A note on Kelvin–Voigt: a spring and dashpot in *parallel* has no instantaneous elasticity — its unrelaxed modulus is
+("md", r"""A note on Kelvin–Voigt: a spring and dashpot in *parallel* has no instantaneous elasticity: its unrelaxed modulus is
 infinite. `KelvinVoigtModel` is therefore built as the limit of an SLS whose series spring is $10^{12}$ times stiffer
 (hence the huge $C_u$ printed above), and it is left out of the normalised dispersion panel below."""),
 ("md", r"""## Loss and dispersion on one plot
 
 Frequencies are scaled by the Maxwell time $\tau_M=\eta/G$. Note the shapes: a single Debye peak (SLS, Kelvin),
-a monotonic rise to low frequency (Maxwell — a fluid flows), and the broad power law $Q^{-1}\propto\omega^{-\alpha}$ of Andrade,
+a monotonic rise to low frequency (Maxwell: a fluid flows), and the broad power law $Q^{-1}\propto\omega^{-\alpha}$ of Andrade,
 which is what seismic and laboratory data show."""),
 ("code", r"""f = np.logspace(-6, 4, 400) / tauM
 fig, ax = plt.subplots(1, 2, figsize=(10, 3.6))
@@ -155,7 +155,7 @@ fig.tight_layout()"""),
 1. **Kramers–Kronig sum rule**: the total relaxation equals the area under the loss,
    $C_u-C_r=\tfrac{2}{\pi}\int M''(\omega)\,\mathrm d\ln\omega$. Loss and dispersion are not independent.
 2. **Gibbs duality**: the relaxation spectrum (strain control) and the retardation spectrum (stress control) describe the
-   same material. Their times differ — for a Burgers body the creep times are longer than the relaxation times."""),
+   same material. Their times differ: for a Burgers body the creep times are longer than the relaxation times."""),
 ("code", r"""from gsmq import readouts as ro
 for name in ["SLS", "Burgers"]:
     I, S, res = ro.loss_integral_sum_rule(models[name])
@@ -171,7 +171,7 @@ turns any positive retardation spectrum $\{\delta J_n,\tau_n\}$ (plus a steady v
 generalized Burgers chain:
 
 $$\Psi=\tfrac12G_U\Big(\varepsilon-\sum_n\beta_n\Big)^2+\tfrac12\sum_n\frac{\beta_n^2}{\delta J_n},\qquad
-\mathcal D=\tfrac12\sum_n\frac{\tau_n}{\delta J_n}\dot\beta_n^2\;(+\text{Maxwell dashpot}).$$
+\Phi=\tfrac12\sum_n\frac{\tau_n}{\delta J_n}\dot\beta_n^2\;(+\text{Maxwell dashpot}).$$
 
 So "is this published model thermodynamically admissible?" becomes "are all its $\delta J_n\ge0$?"."""),
 ("code", r"""m = gsmq.GSMModel.from_retardation(J_U=1 / G, dJ_n=[0.2 / G, 0.1 / G], tau_ret_n=[1e3, 1e6], eta_ss=1e20)
@@ -188,10 +188,10 @@ print("relaxation times:", np.array2string(m.tau_n, precision=3), "s   (shorter 
 
 # =====================================================================================================
 NB["03_olivine_and_temperature"] = [
-("md", r"""# Tutorial 3 — Olivine: $Q$, temperature and grain size
+("md", r"""# Tutorial 3: Olivine $Q$, temperature and grain size
 
-The upper mantle is mostly olivine. `gsmq.OlivineJF10` is the laboratory model of Jackson & Faul (2010) — an extended
-Burgers (Andrade-like) absorption band plus a steady viscosity — written as a GSM with ~150 modes. Temperature,
+The upper mantle is mostly olivine. `gsmq.OlivineJF10` is the laboratory model of Jackson & Faul (2010), an extended
+Burgers (Andrade-like) absorption band plus a steady viscosity, written as a GSM with ~150 modes. Temperature,
 pressure and grain size enter by shifting all relaxation times together (a single Arrhenius and grain-size scaling).
 
 **Question:** if we measure $Q_S$ and $V_S$ at one frequency, how well do we know the temperature?"""),
@@ -245,10 +245,10 @@ plt.xlabel("temperature (K)"); plt.ylabel("posterior probability"); plt.legend(f
 
 # =====================================================================================================
 NB["04_nonlinear_and_tangents"] = [
-("md", r"""# Tutorial 4 — Nonlinear models and their exact tangents
+("md", r"""# Tutorial 4: Nonlinear models and their exact tangents
 
 Mantle rocks creep nonlinearly (power-law dislocation creep), but seismic and tidal waves are tiny perturbations on top
-of a background stress. The small-amplitude response is then a **linear GSM — the tangent** of the nonlinear one — and
+of a background stress. The small-amplitude response is then a **linear GSM, the tangent** of the nonlinear one, and
 the tangent depends on the background (bias) stress.
 
 `gsmq.linearise` derives that tangent *automatically*: the model supplies its potentials as symbolic expressions, the
@@ -257,7 +257,7 @@ tangent formula by hand."""),
 ("code", SETUP),
 ("md", r"""## 1. Power-law creep: the tangent viscosity is the secant viscosity divided by $n$
 
-For $\dot\varepsilon=A\sigma^n$ the dual dissipation potential is $\Omega^*(\sigma)=A\sigma^{n+1}/(n+1)$. Its curvature at
+For $\dot\varepsilon=A\sigma^n$ the dual dissipation potential is $\Phi^*(\sigma)=A\sigma^{n+1}/(n+1)$. Its curvature at
 the bias stress is the inverse tangent viscosity."""),
 ("code", r"""m = gsmq.powerlaw_tangent_maxwell(G=60e9, A=1e-30, n=3.5, sigma0=1e6)
 print(f"secant viscosity  sigma0/edot0 = {m.eta_sec:.3e} Pa s")
@@ -287,14 +287,14 @@ print(f"nonlinear forced oscillation Q^-1 = {r['Qinv']:.5f};  exact tangent = {q
       f"harmonic distortion = {r['THD']:.1e}")"""),
 ("md", r"""## 3. Write your own nonlinear model
 
-Give `SymbolicRateModel` the plastic strain rate $f(\sigma,x)$ and the internal-variable rates $g(\sigma,x)$ — ideally as
-gradients of potentials — and ask for the tangent. Here: a creep law with a hardening variable $x$ (a kinematic back stress
+Give `SymbolicRateModel` the plastic strain rate $f(\sigma,x)$ and the internal-variable rates $g(\sigma,x)$ (ideally as
+gradients of potentials) and ask for the tangent. Here: a creep law with a hardening variable $x$ (a kinematic back stress
 with linear recovery)."""),
 ("code", r"""import sympy as sp
 from gsmq.linearise import SymbolicRateModel
 s, x = sp.symbols("sigma x", real=True)
 A, n, h, r_ = 1e-30, 3.0, 5e10, 1e-9          # creep prefactor, exponent, hardening modulus, recovery rate
-Omega = A * (s - x)**(n + 1) / (n + 1)        # dual dissipation potential of glide, driven by sigma - x
+Omega = A * (s - x)**(n + 1) / (n + 1)        # dual dissipation potential Phi* of glide, driven by sigma - x
 f_ = sp.diff(Omega, s)                        # plastic rate = gradient of the potential
 g_ = h * f_ - r_ * x                          # back stress: hardening by glide, static recovery
 model = SymbolicRateModel(s, [x], f_, [g_], E_U=60e9, name="my back-stress creep")
@@ -305,18 +305,18 @@ print("tangent: dJ*E =", f"{tg.dJ_ret[0]*60e9:.3f}", " tau =", f"{tg.tau_ret[0]:
 
 1. Plot the tangent $Q^{-1}$ of your model at 1, 5 and 20 MPa. At which bias does its transient enter the tidal band (~$2\times10^{-5}$ Hz)?
 2. In the dislocation model, switch on lattice-diffusion recovery: `gsmq.DislocationCreep(..., Rlat=...)`. Breithaupt et al.
-   set it to zero but note it may matter at mantle conditions — how does the tangent change?
+   set it to zero but note it may matter at mantle conditions. How does the tangent change?
 3. See `docs/models/dislocation_backstress.md` and `docs/models/powerlaw_tangent.md`.
 
-**Next:** Tutorial 5 turns to the bulk channel: fluids, and how the P-wave loss splits into bulk and shear parts."""),
+**Next:** Tutorial 5 turns to volumetric (bulk) deformation: fluids, and how the P-wave loss splits into bulk and shear parts."""),
 ]
 
 # =====================================================================================================
 NB["05_bulk_and_partition"] = [
-("md", r"""# Tutorial 5 — Bulk attenuation and the partition of P-wave loss (Paper 2)
+("md", r"""# Tutorial 5: Bulk attenuation and the partition of P-wave loss (Paper 2)
 
 Seismologists usually assume all attenuation is in shear. But a P wave also compresses the rock, and anything that
-relaxes under compression — fluid flowing between pores, melt squirting between pockets, a phase change — attenuates
+relaxes under compression (fluid flowing between pores, melt squirting between pockets, a phase change) attenuates
 the **bulk** modulus $K$. The P-wave modulus is $M_P=K+\tfrac43G$, and its loss splits *exactly* as
 
 $$Q_P^{-1}=L_K\,Q_K^{-1}+L_S\,Q_S^{-1},\qquad L_K=\frac{K'}{M_P'},\quad L_S=\frac{\tfrac43G'}{M_P'},\quad L_K+L_S=1 .$$"""),
@@ -350,13 +350,13 @@ ax[0].loglog(f, o["Qinv_S"], ":", label=r"$Q_S^{-1}$"); ax[0].set(xlabel="freque
 share = o["L_K"] * o["Qinv_K"] / o["Qinv_P"]
 ax[1].semilogx(f, 100 * share); ax[1].set(xlabel="frequency (Hz)", ylabel="bulk share of P loss (%)")
 fig.tight_layout()
-i = np.argmax(o["Qinv_K"]); print(f"at the bulk peak ({f[i]:.2g} Hz) the bulk channel carries {100*share[i]:.0f} % of the P-wave loss")"""),
-("md", r"""So near a bulk relaxation, a P-wave attenuation model that ignored bulk loss would assign almost all of it to shear — and
+i = np.argmax(o["Qinv_K"]); print(f"at the bulk peak ({f[i]:.2g} Hz) bulk loss is {100*share[i]:.0f} % of the P-wave loss")"""),
+("md", r"""So near a bulk relaxation, a P-wave attenuation model that ignored bulk loss would assign almost all of it to shear, and
 hence to temperature or melt. Paper 2 applies this to Mauna Loa and Kīlauea (Butler 2025), where $Q_K<Q_S$.
 
 ## Try it
 
-1. Replace water by gas (`K_f=0.1e9, eta_f=2e-5`). Why does the bulk loss almost vanish? (Paper 2 calls this the compressibility gate.)
+1. Replace water by gas (`K_f=0.1e9, eta_f=2e-5`). Why does the bulk loss almost vanish? (Paper 2 calls this the compressibility criterion.)
 2. Set $Q_S=50$. How does the bulk share at the peak change?
 3. Check $L_K+L_S=1$ and that $Q_P^{-1}$ equals the weighted sum to round-off.
 
@@ -365,9 +365,9 @@ hence to temperature or melt. Paper 2 applies this to Mauna Loa and Kīlauea (Bu
 
 # =====================================================================================================
 NB["06_synthetic_inversion"] = [
-("md", r"""# Tutorial 6 — Inverting $Q(f)$: what the data can and cannot tell you
+("md", r"""# Tutorial 6: Inverting $Q(f)$ and what the data can and cannot tell you
 
-We run the forward model one way — potentials → spectrum → $Q^{-1}(f)$ — add noise, and try to recover the spectrum from
+We run the forward model one way (potentials → spectrum → $Q^{-1}(f)$), add noise, and try to recover the spectrum from
 the noisy data. The lesson (Paper 1, synthetic-inversion section) is general: **inside the data window the recovered model
 follows the data; outside it, the regulariser decides.** The fit is always admissible, because the spectrum is
 parameterised with non-negative strengths."""),
@@ -395,10 +395,10 @@ from each other: there the answer comes from the smoothness penalty, not from th
 
 ## Try it
 
-1. Change `smooth` by factors of 10. Which part of the curve changes — inside or outside the window?
+1. Change `smooth` by factors of 10. Which part of the curve changes: inside or outside the window?
 2. Widen the window to 6 decades. Does the extrapolation improve?
 3. Every fit is a GSM: check `fit.Delta_n.min() >= 0` and compute its creep function with `gsmq.readouts.creep_compliance`.
-   A spectrum fitted to $Q$ alone predicts transient creep — but only where the data constrained it.
+   A spectrum fitted to $Q$ alone predicts transient creep, but only where the data constrained it.
 
 **Where next.** `docs/models/` (one page per model), `demos/` (scripts behind every paper figure) and the two papers."""),
 ]

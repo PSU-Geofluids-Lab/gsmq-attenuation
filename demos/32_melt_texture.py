@@ -1,5 +1,5 @@
 """
-Demo 32 -- Melt texture: contiguity sets the strength, pocket shape sets the frequency.
+Demo 32. Melt texture: contiguity sets the strength, pocket shape sets the frequency.
 
 Run (from the repository root):  python demos/32_melt_texture.py
 Physics: in a partially molten rock the grain-boundary contiguity psi (solid-solid fraction of grain-boundary area)

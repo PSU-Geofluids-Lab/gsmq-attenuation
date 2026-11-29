@@ -1,5 +1,5 @@
 """
-gsmq.poro -- poroelastic closures and wave-induced-flow (WIFF) models for the BULK channel.
+gsmq.poro: poroelastic closures and wave-induced-flow (WIFF) models for the BULK modulus.
 
 Convention: exp(+i w t); complex moduli M* = M' + i M'' with M'' >= 0; Q^-1 = M''/M'.
 (Several source papers use exp(-i w t); formulas below are already converted.)

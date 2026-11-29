@@ -22,14 +22,14 @@ The only internal variable is $D$. With the deviatoric strain $\mathbf e$,
 
 $$\Psi(\mathbf e,D)=G_0f(D)\,\mathbf e:\mathbf e,\qquad \mathbf s=\frac{\partial\Psi}{\partial\mathbf e}=2G_0f(D)\,\mathbf e,\qquad Y=-\frac{\partial\Psi}{\partial D}=|f'|\,G_0\,\mathbf e:\mathbf e\ \ge0 .$$
 
-$Y$ is the energy-release rate conjugate to damage, and the dissipation is $\dot W_d=Y\dot D\ge0$ because $\dot D\ge0$ (the Charles law is gated at $K_I\le0$). At fixed confining pressure and damage, $\dot D$ is a non-decreasing function of $Y$, so it is the gradient of the convex, state-dependent dual potential
+$Y$ is the energy-release rate, the dissipative driving force on the damage $D$, and the dissipation rate is $\mathcal D=Y\dot D\ge0$ because $\dot D\ge0$ (the Charles law is cut off at $K_I\le0$). At fixed confining pressure and damage, $\dot D$ is a non-decreasing function of $Y$, so it is the gradient of the convex, state-dependent dual potential
 
-$$\mathcal D^*(Y;p_c,D)=\int_0^Y\dot D(y;p_c,D)\,dy,\qquad \dot D=\frac{\partial\mathcal D^*}{\partial Y}$$
+$$\Phi^*(Y;p_c,D)=\int_0^Y\dot D(y;p_c,D)\,dy,\qquad \dot D=\frac{\partial\Phi^*}{\partial Y}$$
 
-(`scam_dual_potential`). SCAM is therefore an associative GSM with a non-quadratic, state-dependent $\mathcal D^*$ and an irreversible flux ($\mathcal D=+\infty$ for $\dot D<0$). The Maxwell form of eq. 4 is not a separate dashpot variable: $\eta_D$ is the rate of modulus loss expressed as a viscosity. A bipotential $b=w(\dot D)+w^*(\Xi)+(Y-\Xi)\dot D$ (`scam_bipotential`) is kept in the code only as a check, because $Y$ cancels in $b-Y\dot D$ and it reduces to ordinary Fenchel–Young (see [bipotentials.md](bipotentials.md)).
+(`scam_dual_potential`). SCAM is therefore an associative GSM with a non-quadratic, state-dependent $\Phi^*$ and an irreversible flux ($\Phi=+\infty$ for $\dot D<0$). The Maxwell form of eq. 4 is not a separate dashpot variable: $\eta_D$ is the rate of modulus loss expressed as a viscosity. A bipotential $b=w(\dot D)+w^*(\Xi)+(Y-\Xi)\dot D$ (`scam_bipotential`) is kept in the code only as a check, because $Y$ cancels in $b-Y\dot D$ and it reduces to ordinary Fenchel–Young (see [bipotentials.md](bipotentials.md)).
 
 ## GSM status
-Nonlinear. An associative damage GSM ($\Psi$ quadratic in $\mathbf e$ at fixed $D$, $\mathcal D^*$ convex and non-quadratic in $Y$). There is no finite linear tangent with a fixed spectrum: at fixed $D$ below the growth threshold the response is elastic, and once cracks grow the modulus itself changes.
+Nonlinear. An associative damage GSM ($\Psi$ quadratic in $\mathbf e$ at fixed $D$, $\Phi^*$ convex and non-quadratic in $Y$). There is no finite linear tangent with a fixed spectrum: at fixed $D$ below the growth threshold the response is elastic, and once cracks grow the modulus itself changes.
 
 ## Worked example
 ```python
@@ -52,5 +52,5 @@ Figure (demo 22). SCAM for Westerly granite (Petit Table 1). Colours in (a), (b)
 | `test_scam.py::test_brittle_creep_three_phase_and_time_to_failure` | decelerating then accelerating creep at three hold stresses; time to failure falls with stress | pass |
 | `test_scam.py::test_KI_sign_and_damage_gate` | $K_I\le0$ and $\dot D=0$ at zero differential stress under confinement; growth at 1 GPa | pass |
 | `test_bipotential_engine.py::test_scam_through_engine_Dgeq0_and_peak` | $Y\dot D\ge0$ at every path point; peak preserved | pass |
-| `test_bipotential_convexity.py::test_scam_dual_potential_convex_and_generates_rate` | $\mathcal D^*(Y)$ convex; $\partial\mathcal D^*/\partial Y=\dot D$ within 1% | pass |
+| `test_bipotential_convexity.py::test_scam_dual_potential_convex_and_generates_rate` | $\Phi^*(Y)$ convex; $\partial\Phi^*/\partial Y=\dot D$ within 1% | pass |
 | `test_bipotential_convexity.py::test_scam_bipotential_gated_obeys_FY` | the gated SCAM $b\ge Y\dot D$ on 20 000 random pairs | pass |

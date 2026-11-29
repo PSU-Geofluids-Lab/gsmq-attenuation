@@ -1,18 +1,18 @@
 # Model catalogue
 
-Every rheological model in `gsmq`, written as a Generalized Standard Material: a free energy $\Psi(\varepsilon,\boldsymbol\alpha)$, a dissipation potential $\mathcal D(\dot{\boldsymbol\alpha})$ and, for linear models, the relaxation equation $\mathbf H\dot{\boldsymbol\alpha}+\mathbf K\boldsymbol\alpha=-\mathbf B\varepsilon$ whose normal modes $\mathbf K\mathbf v=\lambda\mathbf H\mathbf v$ give an exact Prony series. Notation follows [`../notation.md`](../notation.md). Each model page has the same sections: published constitutive form with its source, the potentials and $\mathbf K$, $\mathbf H$, $\mathbf B$ (or the bipotential), GSM status, a worked example with the numbers the code prints, fully captioned figures, and the tests that check it.
+Every rheological model in `gsmq`, written as a Generalized Standard Material: a free energy $\Psi(\varepsilon,\boldsymbol\alpha)$, a dissipation potential $\Phi(\dot{\boldsymbol\alpha})$ and, for linear models, the relaxation equation $\mathbf H\dot{\boldsymbol\alpha}+\mathbf K\boldsymbol\alpha=-\mathbf B\varepsilon$ whose normal modes $\mathbf K\mathbf v=\lambda\mathbf H\mathbf v$ give an exact Prony series. Notation follows [`../notation.md`](../notation.md). Each model page has the same sections: published constitutive form with its source, the potentials and $\mathbf K$, $\mathbf H$, $\mathbf B$ (or the bipotential), GSM status, a worked example with the numbers the code prints, fully captioned figures, and the tests that check it.
 
 GSM status key:
 * finite: an exact finite GSM, meaning a finite $(\mathbf K,\mathbf H,\mathbf B,C_u)$ and an exact Prony series.
 * ∞-chain: an exact infinite chain. The compliance is a Stieltjes function (a continuous retardation density), and any finite `gsmq` object truncates it with a stated error.
 * closest-adm.: the published $J_1$, $J_2$ pair is not a Kramers–Kronig pair, so no GSM reproduces it exactly. `gsmq` offers the closest admissible GSM and, where it makes sense, the exact GSM of the published spectrum read as a density.
-* nonlinear: a non-quadratic $\mathcal D$ (associative) or a bipotential (non-associative). The tangent about a steady state is a finite GSM.
+* nonlinear: a non-quadratic dissipation potential $\Phi$ or dual $\Phi^*$ (associative) or a bipotential (non-associative). The tangent about a steady state is a finite GSM.
 * parameter law: not a model on its own; it moves $\mathbf K$ or $\mathbf H$ of another model.
 * not a GSM object: a complex modulus or an elastic closure used inside other models; listed for completeness.
 
 Tests are in `tests/` (`ML` = `test_model_library.py`). Demos are in [`../../demos/`](../../demos/README.md). The last column names the section of the Paper 1 Supporting Information (published with the paper, not in this repository) that derives each model; "none" means the Supporting Information has no section for it.
 
-## Linear models, one shear channel (Paper 1)
+## Linear models in shear (Paper 1)
 
 | Model (`gsmq` object) | Family | GSM status | Page | Demo | Tests | Paper 1 SI section |
 |---|---|---|---|---|---|---|
@@ -20,7 +20,7 @@ Tests are in `tests/` (`ML` = `test_model_library.py`). Demos are in [`../../dem
 | `KelvinVoigtModel(G, eta)` | classical | finite, degenerate ($C_u=\infty$; SLS limit) | [kelvin_voigt.md](kelvin_voigt.md) | 15 | ML `test_kelvin_voigt_is_the_sls_limit` | `SI_models.tex` "Kelvin–Voigt" |
 | `StandardLinearSolid(k1, k2, eta)` | classical | finite (N = 1, solid) | [sls.md](sls.md) | 15, 01 | ML `test_sls_*`; `test_creep_and_retardation.py` | `SI_models.tex` "Standard linear solid (Zener)" |
 | `BurgersModel(k_M, k_K, eta_M, eta_K)` | classical | finite (N = 2, fluid) | [burgers.md](burgers.md) | 15, 01 | ML `test_burgers_*`; `test_creep_and_retardation.py` | `SI_models.tex` "Burgers" |
-| `GSMModel(K, H, B, C_u)`, `.from_spectrum`, `.from_retardation` | generic constructors | finite | [`../Q_to_potentials_primer.md`](../Q_to_potentials_primer.md) | 01, 12 | `test_sum_rule_and_properties.py`, `test_creep_and_retardation.py`, `test_convergence_symmetry.py` | `SI_derivations.tex` (all); `SI_models.tex` "The general recipe" |
+| `GSMModel(K, H, B, C_u)`, `.from_spectrum`, `.from_retardation` | generic constructors | finite | [`../Q_to_potentials_primer.md`](../Q_to_potentials_primer.md) | 01, 12 | `test_sum_rule_and_properties.py`, `test_creep_and_retardation.py`, `test_convergence_symmetry.py` | `SI_derivations.tex` (all); `SI_models.tex` "The general procedure" |
 | `AndradeCreepModel` (`.from_efroimsky`, `.from_tobie`), `andrade_relaxation_function` | Andrade | ∞-chain | [andrade.md](andrade.md) | 16 | ML `test_andrade_*`, `test_efroimsky_*`, `test_pure_andrade_*` | `SI_models_band.tex` "Andrade: the compliance form and its exact chain"; `SI_andrade_prefactor.tex` |
 | `pseudo_andrade_maxwell(model, omega0)` | Andrade | closest-adm. at one frequency (a different GSM for each $\omega_0$) | [andrade.md](andrade.md#pseudo-andrade-not-a-gsm-of-andrade) | 16 | ML `test_pseudo_andrade_matches_one_frequency_only` | `SI_models_band.tex` "Andrade: the compliance form and its exact chain" (pseudo-Andrade paragraph) |
 | `SundbergCooperModel` | Andrade | ∞-chain | [sundberg_cooper.md](sundberg_cooper.md) | 16 | ML `test_sundberg_cooper_*` | `SI_models_band.tex` "Sundberg–Cooper" |
@@ -40,11 +40,11 @@ Tests are in `tests/` (`ML` = `test_model_library.py`). Demos are in [`../../dem
 | `vbr_reference.eburgers_vbrc`, `andrade_analytical_vbrc`, `backstress_linear_vbrc`, `Gu_anharmonic` | VBRc transcriptions (reference only) | not a GSM object (published formulae) | [olivine_jf10.md](olivine_jf10.md), [dislocation_backstress.md](dislocation_backstress.md) | 23, 21 | `test_vbr_reference.py` (6) | none |
 | `vbr_bridge.premelt_viscosity_factor`, `premelt_viscosity`; `scaling.arrhenius_shift`, `grainsize_shift`, `water_shift` | state variables (T, melt, grain size, water) | parameter law (scales $\mathbf H$) | [premelt_yamauchi_takei.md](premelt_yamauchi_takei.md), [olivine_jf10.md](olivine_jf10.md) | 18, 06, 11 | ML `test_premelt_viscosity_factor`; `test_premelt_water.py`, `test_convergence_symmetry.py` (`grainsize_shift`: none) | `SI_sensitivity.tex` |
 
-## Isotropic and bulk channel
+## Bulk deformation and isotropic models
 
 | Model | Family | GSM status | Page | Demo | Tests | Paper 1 SI section |
 |---|---|---|---|---|---|---|
-| `bulk_maxwell(K, zeta)`, `bulk_sls(K_U, K_R, tau)`, `IsotropicGSM(shear, bulk)`, `rheology_library.channel_dissipation_rate` | bulk and two-channel isotropic | finite (bulk Maxwell is a bulk fluid) | [bulk_isotropic.md](bulk_isotropic.md) | 19 | ML `test_bulk_maxwell_*`, `test_isotropic_eq20_*` | `SI_models_nonlinear.tex` "Bulk Maxwell and bulk standard linear solid"; Paper 2: [`../theory_bulk.md`](../theory_bulk.md) |
+| `bulk_maxwell(K, zeta)`, `bulk_sls(K_U, K_R, tau)`, `IsotropicGSM(shear, bulk)`, `rheology_library.channel_dissipation_rate` | bulk, and isotropic (shear and bulk) | finite (bulk Maxwell is a bulk fluid) | [bulk_isotropic.md](bulk_isotropic.md) | 19 | ML `test_bulk_maxwell_*`, `test_isotropic_eq20_*` | `SI_models_nonlinear.tex` "Bulk Maxwell and bulk standard linear solid"; Paper 2: [`../theory_bulk.md`](../theory_bulk.md) |
 | `MesoscopicFlowModel` | poroelastic slab (wave-induced flow) | ∞-chain (exact Prony series, 200 modes) | [`../theory_bulk.md`](../theory_bulk.md) | – | `test_mesoscopic_flow.py` | Paper 2 |
 | `SquirtFlowModel` (v1, deprecated) | Biot–Coussy single mode | finite (N = 1); time scale 2.5–3× too long | [`../theory_bulk.md`](../theory_bulk.md) | – | `test_squirt.py` | Paper 2 |
 | `squirt.penny_gsm`, `distributed_penny_gsm`, `maxwell_melt_debye`; `texture.melt_squirt_gsm` | squirt flow, melt squirt | ∞-chain (Bessel-mode Prony series) | [`../theory_bulk.md`](../theory_bulk.md) | – | `test_squirt_coupled.py`, `test_texture.py` | Paper 2 |
@@ -57,7 +57,7 @@ Tests are in `tests/` (`ML` = `test_model_library.py`). Demos are in [`../../dem
 
 | Model | Family | GSM status | Page | Demo | Tests | Paper 1 SI section |
 |---|---|---|---|---|---|---|
-| `series_mechanisms`, `parallel_mechanisms`, `CoactiveGSM`, `loss_decomposition` | co-active mechanisms | finite or ∞-chain (union of the channel spectra; loss moduli add) | [API: `gsmq.mixing`](../api.md#gsmqmixing) | 07 | `test_mixing.py` | none |
+| `series_mechanisms`, `parallel_mechanisms`, `CoactiveGSM`, `loss_decomposition` | co-active mechanisms | finite or ∞-chain (union of the mechanisms' spectra; loss moduli add) | [API: `gsmq.mixing`](../api.md#gsmqmixing) | 07 | `test_mixing.py` | none |
 | `voigt`, `reuss`, `hashin_shtrikman`, `melt_contiguity`, `melt_skeleton_factor`, `crack_density_modulus`, `Qinv_of` | multiphase homogenisation (correspondence principle) | not a GSM object (bounds on complex moduli) | [API: `gsmq.mixing`](../api.md#gsmqmixing) | 07 | `test_mixing.py` | none |
 
 ## Nonlinear models and their tangents
@@ -69,7 +69,7 @@ Tests are in `tests/` (`ML` = `test_model_library.py`). Demos are in [`../../dem
 | `composite.CompositeCreepGSM` (`.tangent_full`, `.tangent_gsm`, `.hybrid_gsm`, `.loss_partition`, `.dissipation_terms`) | composite olivine creep (HK03 diffusion + Breithaupt/Hein glide + Hansen disGBS) with dislocation-density and wattmeter grain-size evolution; hybrid with the JF10 band | nonlinear, partly non-associative (storage, AF, wattmeter); GSM part of the tangent finite (Burgers), grain-size mode a passive weakening element | [composite_creep.md](composite_creep.md) | 25 | `test_composite.py` (12) | `SI_models_nonlinear.tex` "Composite creep with grain-size evolution" |
 | `SCAMModel`, `SCAM_WESTERLY`, `SCAM_DARLEY_DALE`, `run_scam_bipotential`, `bipotential.scam_dual_potential` | brittle damage (Petit et al. 2024) | nonlinear (associative damage GSM) | [scam.md](scam.md) | 22, 04, 05 | `test_scam.py` (3); `test_bipotential_engine.py`, `test_bipotential_convexity.py` | `SI_models_nonlinear.tex` "SCAM brittle damage"; `SI_bipotential.tex` "Damage (SCAM) is associative" |
 | `bipotential.dp_bipotential`, `check_bipotential` | non-associated Drucker–Prager | nonlinear (certified bipotential) | [bipotentials.md](bipotentials.md) | 24, 05 | `test_bipotential_convexity.py` (7) | `SI_models_nonlinear.tex` "Bipotentials: Drucker–Prager and Armstrong–Frederick"; `SI_bipotential.tex` "The Drucker–Prager bipotential and its certification" |
-| `ArmstrongFrederick`, `NonAssociativeGSM`, `bipotential.af_bipotential`, `run_dislocation_bipotential` | kinematic hardening, second-law engine | nonlinear (non-associative; $\dot W_d\ge0$ enforced, bipotential not certified) | [bipotentials.md](bipotentials.md) | 24, 05 | `test_bipotential_engine.py` (5) | `SI_models_nonlinear.tex` "Bipotentials: Drucker–Prager and Armstrong–Frederick"; `SI_bipotential.tex` "Armstrong–Frederick hardening and its return map" |
+| `ArmstrongFrederick`, `NonAssociativeGSM`, `bipotential.af_bipotential`, `run_dislocation_bipotential` | kinematic hardening, second-law engine | nonlinear (non-associative; $\mathcal D\ge0$ enforced, bipotential not certified) | [bipotentials.md](bipotentials.md) | 24, 05 | `test_bipotential_engine.py` (5) | `SI_models_nonlinear.tex` "Bipotentials: Drucker–Prager and Armstrong–Frederick"; `SI_bipotential.tex` "Armstrong–Frederick hardening and its return map" |
 | `bipotential.coulomb_bipotential`, `scam_bipotential` | Coulomb friction; SCAM check form | nonlinear (bipotential forms) | [bipotentials.md](bipotentials.md) | – | `test_bipotential_engine.py`, `test_bipotential_convexity.py` | `SI_bipotential.tex` "Definition and the extremal pairs" |
 | `DruckerPrager` (`.step`, `.tangent`, `.drained_triaxial`) | non-associated Drucker–Prager integrator: exact closed-form step incl. apex, consistent tangent | nonlinear (non-associative, bipotential) | [druckerprager.md](druckerprager.md) | 40 | `test_druckerprager.py` (20) | `SI2_main.tex` Section 7 "Drucker–Prager: the exact step" |
 | `bipotential_solver.solve_step`, `BipotentialLaw` | general frozen-force solver for one step of any bipotential law (exact inner solve, verified result) | numerical method | [druckerprager.md](druckerprager.md) | 40 | `test_bipotential_solver.py` (25) | `SI2_main.tex` Section 7 "The general solver" |
@@ -81,7 +81,7 @@ Tests are in `tests/` (`ML` = `test_model_library.py`). Demos are in [`../../dem
 | `fit_admissible_spectrum`, `ICNNSpectrum`, `fit_arrhenius_spectrum` | learned spectra | finite (N = `n_modes`, always a solid) | [learned_potentials.md](learned_potentials.md) | 08, 09, 10, 13, 14 | `test_learned.py` (5) | `SI_inversion.tex` "Identifiability (main-text Fig. 3)" |
 
 ## Not models
-Read-out and inversion tools act on any of the objects above and are documented in the API: `gsmq.readouts` (complex viscosity, stored energy, dissipation rate, hysteresis loop, $k_2$ Love number, time-domain ODE and Boltzmann routes; `test_readouts.py`), `gsmq.models.creep_function` and `relaxation_function`, `gsmq.observation` ($V$, $Q$ from $K$ and $G$), `gsmq.thermometry` (temperature inversion; `test_thermometry.py`) and `gsmq.Q_spectrum`.
+Response functions and inversion tools act on any of the objects above and are documented in the API: `gsmq.readouts` (complex viscosity, stored energy, dissipation rate, hysteresis loop, $k_2$ Love number, time-domain ODE and Boltzmann methods; `test_readouts.py`), `gsmq.models.creep_function` and `relaxation_function`, `gsmq.observation` ($V$, $Q$ from $K$ and $G$), `gsmq.thermometry` (temperature inversion; `test_thermometry.py`) and `gsmq.Q_spectrum`.
 
 ## Figures
 All figures on the model pages are written by the demos: demos 15–24 save to both `demos/figs/` and `docs/figs/models/` through `demos/_plotstyle.py`; `python docs/make_model_figs.py` reruns them and copies the four figures reused from demos 02, 06, 08 and 09.

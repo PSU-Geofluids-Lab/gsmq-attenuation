@@ -1,8 +1,8 @@
 # Physical priors enforced by the tests
 
 Every result of `gsmq` must satisfy the constraints below. Each has an identifier used in the test headers, a
-statement, and the tests that enforce it. The equations are those of Paper I (framework and shear channel) and Paper II
-(bulk channel) and their Supporting Information; notation is in [`notation.md`](notation.md).
+statement, and the tests that enforce it. The equations are those of Paper I (framework and shear deformation) and Paper II
+(bulk attenuation in fluid- and melt-bearing rock) and their Supporting Information; notation is in [`notation.md`](notation.md).
 
 ## Thermodynamic admissibility
 
@@ -37,7 +37,7 @@ statement, and the tests that enforce it. The equations are those of Paper I (fr
 
 | ID | Statement | Enforced by |
 |---|---|---|
-| P-NUM-CONV | Time-domain integration agrees with the spectral (frequency-domain) route; discretized spectra converge with the number of modes; the relaxation spectrum of a Burgers chain is exact for any span (90-digit reference to 35 decades) and every chain model builds over its full parameter range | `test_readouts.py`, `test_fit.py`, `test_energy_route.py`, `test_convergence_symmetry.py`, `test_solver_range.py` |
+| P-NUM-CONV | Time-domain integration agrees with the spectral (frequency-domain) method; discretized spectra converge with the number of modes; the relaxation spectrum of a Burgers chain is exact for any span (90-digit reference to 35 decades) and every chain model builds over its full parameter range | `test_readouts.py`, `test_fit.py`, `test_energy_route.py`, `test_convergence_symmetry.py`, `test_solver_range.py` |
 
-Bulk-channel benchmarks (Gassmann and Biot-Gassmann, Wood and Hill, layered flow, patchy saturation, Biot) are the
+Benchmarks for bulk deformation (Gassmann and Biot-Gassmann, Wood and Hill, layered flow, patchy saturation, Biot) are the
 B-series of the Paper II Supporting Information and are tested in `test_poro_bulk.py` and `test_bulk_mechanisms.py`.

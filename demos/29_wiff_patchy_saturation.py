@@ -1,12 +1,12 @@
 """
-Demo 29 -- Wave-induced fluid flow (WIFF) and patchy saturation: the compressibility gate.
+Demo 29. Wave-induced fluid flow (WIFF) and patchy saturation: the compressibility criterion.
 
 Run (from the repository root):  python demos/29_wiff_patchy_saturation.py
 Physics: a passing wave squeezes a heterogeneous saturated rock; where pore pressure builds up differently
 (different fluids or frames) fluid flows between regions and dissipates energy. Strength = the gap between the
 undrained-per-patch (unrelaxed) and pressure-equilibrated (relaxed) moduli; time = pressure diffusion over the
 patch size, tau ~ L^2 eta S/kappa. The gap is set by the pore-pressure CONTRAST, so a compressible gas next to
-water attenuates strongly while two water-saturated layers barely do ("compressibility gate").
+water attenuates strongly while two water-saturated layers barely do (the compressibility criterion).
   (a) periodic layered stack (White/Norris), exact closed form vs finite differences (gsmq.poro)
   (b) the single drained slab as an exact GSM (gsmq.MesoscopicFlowModel, Prony sum vs closed form): both have
       Q^-1 ~ f at low f and ~ f^-1/2 at high f, not the Debye f^-1
@@ -119,7 +119,7 @@ a = ax[1, 1]
 for k, (lab, qJ, gap) in enumerate(jres):
     a.loglog(x, qJ, color=PAL[k], label=f"water + {lab}: $K_{{GH}}/K_{{GW}}-1$ = {gap:.3f}")
 a.set(xlabel=r"normalised frequency $\omega\tau_J$", ylabel=r"$Q_K^{-1}$",
-      title=r"(d) Johnson patchy model, $S_w$ = 0.9: the gate", ylim=(1e-5, 0.3))
+      title=r"(d) Johnson patchy model, $S_w$ = 0.9: fluid compressibility", ylim=(1e-5, 0.3))
 a.legend(loc="lower center", fontsize=7)
 fig.suptitle("Mesoscopic wave-induced flow and patchy saturation (gsmq.poro)", fontsize=10)
 fig.tight_layout()

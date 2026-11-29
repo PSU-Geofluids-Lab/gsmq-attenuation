@@ -1,5 +1,5 @@
 """
-gsmq.dislocation — nonlinear dislocation creep / anelasticity (Breithaupt et al. 2023, PNAS;
+gsmq.dislocation: nonlinear dislocation creep / anelasticity (Breithaupt et al. 2023, PNAS;
 Hein et al. 2025, JGR) as a nonlinear internal-variable GSM.
 
 This is the *nonlinear* generalization of the single-mode standard-linear-solid `BackstressModel`
@@ -20,7 +20,8 @@ with storage and static recovery (pipe + grain-boundary diffusion):
 Lattice-diffusion recovery (Breithaupt et al. 2023, SI eqs [6], [25]: - R'_lattice sigma_rho^3) is available through
 the optional coefficient `Rlat` (Pa-units, default 0). Breithaupt et al. set it to zero in their calibration because it
 alone would give a stress exponent of 3 and rho ~ sigma^2, both inconsistent with olivine experiments, and no mechanical
-data constrain it; they note it may dominate at higher T and lower stress. It is one more convex term of Omega_recovery.
+data constrain it; they note it may dominate at higher T and lower stress. It is one more convex term of Phi*_rec
+(method `Omega_recovery`).
 
 Large-grain (single-crystal) limit (sigma_d -> 0, gb recovery negligible; Breithaupt Eqs 28-29):
       eps_dot      = A'(T) sigma_rho^2 sinh( (sigma - sigma_rho)/sigma_ref )
@@ -94,8 +95,8 @@ class DislocationCreep:
         # cosh(x) - 1 written as 2 sinh^2(x/2): at low bias x ~ 1e-6 and cosh(x) - 1 loses ~4 digits
         Og = 2 * self.Aprime * sr ** 2 * self.sig_ref * sp.sinh(se / (2 * self.sig_ref)) ** 2
         Orec = self.Rpipe * sr ** 6 / 6 + self.Rgb * sr ** 4 * self.sig_d / 4 + self.Rlat * sr ** 4 / 4
-        f = sp.diff(Og, sig)                                   # flow law = d Omega_glide / d sigma
-        R = sp.diff(Orec, sr)                                  # static recovery = d Omega_rec / d sigma_rho
+        f = sp.diff(Og, sig)                                   # flow law = d Phi*_glide / d sigma
+        R = sp.diff(Orec, sr)                                  # static recovery = d Phi*_rec / d sigma_rho
         if self.large_grain or self.sig_d == 0.0:
             storage = f
         else:                                                  # non-associative storage + AF dynamic recovery
@@ -111,8 +112,9 @@ class DislocationCreep:
     # ---- GSM potentials -------------------------------------------------------
     # The model is a nonlinear GSM: its kinetics are GRADIENTS of convex potentials, not ad hoc
     # ODEs. Free energy Psi stores lattice-elastic + dislocation back-stress energy; two convex
-    # dual dissipation potentials (Omega_glide for thermally-activated glide, Omega_rec for static
-    # recovery) generate the flow law and the recovery flux. Convexity => dissipation >= 0.
+    # dual dissipation potentials (Phi*_glide for thermally-activated glide, method `Omega_glide`; Phi*_rec for
+    # static recovery, method `Omega_recovery`) generate the flow law and the recovery flux. Convexity => dissipation
+    # rate >= 0.
     def free_energy(self, eps, eps_p, sig_rho):
         """Psi(eps, eps_p, sigma_rho) = 1/2 E_U (eps-eps_p)^2 + sigma_rho^2/(2 M)  [J/m^3].
         The back stress is sigma_rho = M d(Psi_back)/d(back-strain); Psi_back = sigma_rho^2/(2M)."""
@@ -120,13 +122,13 @@ class DislocationCreep:
 
     def Omega_glide(self, sigma, sig_rho):
         """Convex dual dissipation potential for thermally-activated glide [Pa/s].
-        d Omega_glide / d sigma_eff = eps_dot (flow law). Omega>=0, =0 at sigma_eff=0.
+        Phi*_glide: d Phi*_glide / d sigma_eff = eps_dot (flow law); Phi*_glide >= 0, = 0 at sigma_eff = 0.
         Evaluated from the symbolic expression built in `_build_symbolic`."""
         return self._Og_num(sigma, sig_rho)
 
     def Omega_recovery(self, sig_rho):
         """Convex dual dissipation potential for static recovery [Pa/s].
-        d Omega_rec / d sigma_rho = recovery flux (pipe + grain-boundary + optional lattice diffusion)."""
+        Phi*_rec: d Phi*_rec / d sigma_rho = recovery flux (pipe + grain-boundary + optional lattice diffusion)."""
         return self._Orec_num(sig_rho)
 
     # ---- kinetics: ALL rates are numerical gradients of the potentials above ---
@@ -144,18 +146,18 @@ class DislocationCreep:
         return self._ddx(lambda e: self.free_energy(e, eps_p, 0.0), eps)
 
     def eps_dot(self, sigma, sig_rho):
-        """Plastic strain rate = d Omega_glide / d sigma  (force conjugate to eps_p is sigma), the
+        """Plastic strain rate = d Phi*_glide / d sigma  (force conjugate to eps_p is sigma), the
         symbolic gradient of the potential (sympy), evaluated numerically."""
         return self._f_num(sigma, sig_rho)
 
     def recovery_flux(self, sig_rho):
-        """Static-recovery flux = d Omega_recovery / d sigma_rho (symbolic gradient)."""
+        """Static-recovery flux = d Phi*_rec / d sigma_rho (symbolic gradient)."""
         return self._R_num(sig_rho)
 
     def sig_rho_dot(self, sigma, sig_rho, ed=None):
         """Taylor-stress rate (Eq 25/28): M [ storage(eps_dot) - recovery_flux ].
         Storage = associative kinematic-hardening coupling to glide (large-grain: = eps_dot);
-        recovery = grad(Omega_rec). Both fluxes are potential gradients."""
+        recovery = grad(Phi*_rec). Both fluxes are potential gradients."""
         if ed is None:
             ed = self.eps_dot(sigma, sig_rho)
         if self.large_grain or self.sig_d == 0.0:
@@ -244,9 +246,9 @@ class DislocationCreep:
 
     def tangent_partials(self, bias):
         """HAND-DERIVED closed-form partials (independent check of `tangent_gsm`; SI eq. si:eq:dislpartials) of the rate equations at the steady state for applied stress `bias` [Pa].
-        With f = eps_dot = A' sr^2 sinh(s/sig_ref), s = sigma - sr - sig_d, and
-        g = sr_dot = M [S(f, sr) - R(sr)] (S = storage, R = d Omega_rec/d sr):
-            a = f_sigma = A' sr^2 cosh(s/sig_ref)/sig_ref,     b = f_rho = 2 f/sr - f_sigma,
+        With f = eps_dot = A' sr^2 sinh(sigma_eff/sig_ref), sigma_eff = sigma - sr - sig_d, and
+        g = sr_dot = M [S(f, sr) - R(sr)] (S = storage, R = d Phi*_rec/d sr):
+            a = f_sigma = A' sr^2 cosh(sigma_eff/sig_ref)/sig_ref,     b = f_rho = 2 f/sr - f_sigma,
             c = g_sigma = M S_f f_sigma,                         lam = -g_rho = -M [S_f f_rho + S_rho - R'],
         and the combination that sets the steady-creep dashpot is free of cancellation:
             a lam + b c = M f_sigma (R' - S_rho).

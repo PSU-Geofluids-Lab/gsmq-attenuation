@@ -1,9 +1,9 @@
 """
-Demo 30 -- Grain-scale squirt flow and cracked-rock moduli.
+Demo 30. Grain-scale squirt flow and cracked-rock moduli.
 
 Run (from the repository root):  python demos/30_squirt_and_cracks.py
 Physics: thin, compliant cracks are squeezed shut by a passing wave faster than their fluid can escape into the
-stiffer pores ("squirt"). One penny crack drains through the disk-diffusion kernel Phi = 2 I1(g)/(g I0(g)),
+stiffer pores ("squirt"). One penny crack drains through the disk-diffusion kernel Upsilon = 2 I1(g)/(g I0(g)),
 g = sqrt(i w/w_D), whose partial fractions sum_n (4/j_n^2)/(1 + i w/(w_D j_n^2)) (j_n: zeros of J0) are a positive
 retardation series, i.e. an EXACT GSM (gsmq.squirt.penny_gsm); a log-normal spread of aspect ratios broadens it.
 The drainage rate scales as w_D ~ alpha^3 K_f/eta for thin cracks. In a rock with stiff pores + cracks the
@@ -74,7 +74,8 @@ a.loglog(x[::20], q_closed[::20], "o", mfc="none", mec=INK2, ms=5, label="one cr
 for k, (s, m) in enumerate(spreads):
     a.loglog(x, m.Qinv(x), color=PAL[k + 1], ls=("--", ":")[k], label=rf"log-normal aspect ratios, $\sigma_{{\ln}}$ = {s}")
 a.axvline(nu_star, color=INK2, lw=0.6, ls=":")
-a.text(nu_star * 1.3, 0.15, r"$\nu^*$ (peak of $-$Im $\Phi$)", fontsize=7.5, color=INK2)
+a.text(nu_star * 1.3, 0.15, r"$\nu^*$ (peak of $-$Im $\Upsilon$)", fontsize=7.5, color=INK2,
+       math_fontfamily="cm")                     # Computer Modern: an Upsilon that does not read as Y
 a.set(xlabel=r"normalised frequency $\omega/\omega_D$", ylabel=r"$Q^{-1}$",
       title=f"(a) disk-drainage kernel ($M_U$ = {M_U/1e9:g}, $M_R$ = {M_R/1e9:g} GPa)", ylim=(1e-6, 0.3))
 a.legend(loc="lower right", fontsize=7)

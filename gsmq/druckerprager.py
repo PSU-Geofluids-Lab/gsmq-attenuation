@@ -1,5 +1,5 @@
 """
-gsmq.druckerprager -- a complete strain-driven integrator for the NON-ASSOCIATED Drucker-Prager law written as a
+gsmq.druckerprager: a complete strain-driven integrator for the NON-ASSOCIATED Drucker-Prager law written as a
 bipotential (de Saxce & Feng 1991; Hjiaj, Fortin & de Saxce 2003), with the apex treated exactly.
 
 Law (small strain, isotropic elasticity K, G, perfect plasticity; tension positive)
@@ -56,8 +56,8 @@ class DruckerPrager:
     a_f      friction coefficient (> 0)
     a_g      dilatancy coefficient, 0 <= a_g <= a_f  (a_g = a_f: associated flow)
 
-    State: total strain `eps`, plastic strain `eps_p`, stress `sigma`, cumulative dissipation `W_d`, the smallest
-    dissipation increment `min_dW`, and `mode` ('elastic', 'smooth' or 'apex') of the last step."""
+    State: total strain `eps`, plastic strain `eps_p`, stress `sigma`, cumulative dissipated energy `W_d`, the
+    smallest dissipation increment `min_dW`, and `mode` ('elastic', 'smooth' or 'apex') of the last step."""
 
     def __init__(self, K, G, k, a_f, a_g):
         if not (K > 0 and G > 0):

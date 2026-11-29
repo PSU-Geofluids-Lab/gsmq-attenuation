@@ -1,5 +1,5 @@
 """
-gsmq.vbr_reference — faithful Python transcription of the VBRc (Very Broadband Rheology
+gsmq.vbr_reference: faithful Python transcription of the VBRc (Very Broadband Rheology
 calculator) anelastic methods, used to CROSS-VALIDATE that the GSM Gibbs (compliance) dual
 reproduces VBRc exactly.
 
@@ -61,7 +61,7 @@ def Gu_anharmonic(T_K, P_Pa):
 
 
 def _arrhenius(T_K, P_Pa, d_um, p, key):
-    """(d/dR)^m exp[(E/R)(1/T-1/TR)] exp[(Vstar/R)(P/T-PR/TR)] — Q_eBurgers_mxwll.m."""
+    """(d/dR)^m exp[(E/R)(1/T-1/TR)] exp[(Vstar/R)(P/T-PR/TR)], as in Q_eBurgers_mxwll.m."""
     return ((d_um / p["dR"]) ** p[key]
             * np.exp((p["E"] / R) * (1.0 / T_K - 1.0 / p["TR"]))
             * np.exp((p["Vstar"] / R) * (P_Pa / T_K - p["PR"] / p["TR"])))

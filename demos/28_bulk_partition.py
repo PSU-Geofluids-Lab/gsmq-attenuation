@@ -1,13 +1,13 @@
 """
-Demo 28 -- How bulk and shear loss combine into Q_P: the exact partition.
+Demo 28. How bulk and shear loss combine into Q_P: the exact partition.
 
 Run (from the repository root):  python demos/28_bulk_partition.py
-Physics: an isotropic medium has two independent loss channels, K*(w) and mu*(w). The P-wave modulus is
-M_P* = K* + (4/3) mu*, so with REAL-part weights
+Physics: an isotropic medium dissipates energy independently in bulk and in shear, through K*(w) and mu*(w).
+The P-wave modulus is M_P* = K* + (4/3) mu*, so with REAL-part weights
     Q_P^-1 = L_K Q_K^-1 + L_S Q_S^-1,    L_K = K'/M_P',  L_S = (4/3) mu'/M_P',  L_K + L_S = 1
 holds EXACTLY (no low-loss expansion). Writing L_S = (4/3)(V_S/V_P)^2 with phase velocities adds an O(Q^-2) error.
-Bulk channel: wave-induced (mesoscopic) pressure diffusion in a water-saturated sandstone slab
-(gsmq.MesoscopicFlowModel, exact 200-mode GSM); shear channel: a frequency-independent Q_S (an idealised
+In bulk: wave-induced (mesoscopic) pressure diffusion in a water-saturated sandstone slab
+(gsmq.MesoscopicFlowModel, exact 200-mode GSM); in shear: a frequency-independent Q_S (an idealised
 absorption band, not itself a finite GSM). The bulk share of Q_P^-1 peaks where the flow relaxes and grows with
 V_P/V_S because L_K = 1 - (4/3)(V_S/V_P)^2.
 Related: Paper 2 Section on the observation operator and Fig. 5 (repro/paper2/fig05_partition.py);
@@ -66,7 +66,7 @@ a.loglog(f, o["Qinv_S"], color=PAL[1], ls="--", label=rf"shear $Q_S^{{-1}}$ (con
 a.loglog(f, qK_contrib, color=PAL[0], label=r"$L_K Q_K^{-1}$")
 a.loglog(f, qS_contrib, color=PAL[1], label=r"$L_S Q_S^{-1}$")
 a.loglog(f, o["Qinv_P"], color="k", lw=2.4, alpha=0.35, label=r"$Q_P^{-1}$ = sum (exact)")
-a.set(xlabel="frequency f (Hz)", ylabel=r"$Q^{-1}$", title="(a) channels and their weighted contributions",
+a.set(xlabel="frequency f (Hz)", ylabel=r"$Q^{-1}$", title=r"(a) $Q_K^{-1}$, $Q_S^{-1}$ and their weighted contributions",
       ylim=(1e-4, 0.3))
 a.legend(loc="lower left", fontsize=7)
 
@@ -86,6 +86,6 @@ a.plot(r, LS_r, color=PAL[4], ls=":", label=r"$L_S$")
 a.set(xlabel=r"$V_P/V_S$ (varied through $\mu'$)", ylabel="fraction (dimensionless)",
       title=r"(c) bulk share vs $V_P/V_S$ (at the peak)", ylim=(0, 1), xlim=(r[0], r[-1]))
 a.legend(loc="center right", fontsize=7)
-fig.suptitle("Exact partition of P-wave attenuation into bulk and shear channels (gsmq.observation)", fontsize=10)
+fig.suptitle("Exact partition of P-wave attenuation into bulk and shear loss (gsmq.observation)", fontsize=10)
 fig.tight_layout()
 save(fig, "28_bulk_partition")

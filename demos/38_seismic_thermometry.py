@@ -1,5 +1,5 @@
 """
-Demo 38 -- Seismic thermometry from one spectrum: velocity and Q are two read-outs of the same M*(w).
+Demo 38. Seismic thermometry from one spectrum: velocity and Q are two observables of the same M*(w).
 
 Run (from the repository root):  python demos/38_seismic_thermometry.py
 Physics: the shear-wave phase velocity V = 1/Re sqrt(rho/M*(w)) and Q^-1 = M''/M' come from ONE complex modulus, so

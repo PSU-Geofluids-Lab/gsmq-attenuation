@@ -1,5 +1,5 @@
 """
-gsmq.learned — learned (neural-network) GSM potentials, the data-driven alternative to analytic forms.
+gsmq.learned: learned (neural-network) GSM potentials, the data-driven alternative to analytic forms.
 
 The GSM forward map is potentials -> relaxation spectrum -> M(omega), Q^-1. Nothing requires the
 potentials to be analytic (Andrade, Burgers, ...). Here the relaxation spectrum is produced by an
@@ -19,7 +19,7 @@ INPUT-CONVEX NEURAL NETWORK (ICNN; Amos, Xu & Kolter 2017) of an external condit
 Pure numpy/scipy (no autodiff dependency): the spectrum->Q^-1 map is analytic and differentiable in
 its parameters, so a learned spectrum can be fit to data by least squares (`fit_admissible_spectrum`)
 or supplied by a trained network (`ICNNSpectrum`). This realises the paper's data-driven-learning
-route while keeping the released package light.
+approach while keeping the released package light.
 """
 from __future__ import annotations
 import numpy as np
@@ -139,7 +139,7 @@ def fit_admissible_spectrum(omega, Qinv_target, tau_min=1e-3, tau_max=1e3, n_mod
     sum Delta_n < C_u for any (theta, s): the learned model is a thermodynamically admissible solid by
     construction, C_relax > 0, and cannot represent a fluid) and fits (theta, s) by least squares on
     log Q^-1, with a mild second-difference smoothness penalty `smooth` on theta (= on ln Delta_n). Returns the
-    fitted GSMModel. This is the non-parametric demonstration of the data-driven route; the
+    fitted GSMModel. This is the non-parametric demonstration of the data-driven approach; the
     parametric/condition-generalising version is `ICNNSpectrum`.
     """
     omega = np.atleast_1d(np.asarray(omega, float))

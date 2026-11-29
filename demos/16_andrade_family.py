@@ -1,5 +1,5 @@
 """
-Demo 16 -- The Andrade family as exact infinite GSM chains: Maxwell-Andrade (Tobie/Efroimsky compliance form),
+Demo 16. The Andrade family as exact infinite GSM chains: Maxwell-Andrade (Tobie/Efroimsky compliance form),
 pure Andrade (Mittag-Leffler relaxation), the pseudo-Andrade effective Maxwell body, Sundberg-Cooper, and a
 gsmq re-drawing of Tobie et al. (2025) Fig. 3 (silicates).
 

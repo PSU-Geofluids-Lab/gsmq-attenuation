@@ -1,5 +1,5 @@
 """
-Demo 41 -- fit the two potentials to a stress-strain record (gsmq.fit; Paper 1, 'Fitting the potentials to data').
+Demo 41. Fit the two potentials to a stress-strain record (gsmq.fit; Paper 1, 'Fitting the potentials to data').
 
 A virtual creep-and-recovery test on fine-grained olivine (gsmq.examples, known truth) is written to CSV in the
 format the GUI reads, read back as a user would read their own data, and fitted with an admissible GSM by
@@ -46,7 +46,7 @@ print(f"G_U fitted {r.model.C_u / 1e9:.2f} GPa, true {ex['truth'].C_u / 1e9:.2f}
 for line in r.identified()["text"]:
     print(" -", line)
 w = F.wiechert_potentials(r.model)
-print("\nWiechert potentials: Psi = 1/2 C_r eps^2 + 1/2 sum Delta_n (eps - alpha_n)^2,  D = 1/2 sum eta_n alpha_n_dot^2")
+print("\nWiechert potentials: Psi = 1/2 C_r eps^2 + 1/2 sum Delta_n (eps - alpha_n)^2,  Phi = 1/2 sum eta_n alpha_n_dot^2")
 print("   tau_n [s]    Delta_n [GPa]   eta_n [GPa s]   (five strongest arms)")
 for k in np.argsort(w["Delta"])[::-1][:5]:
     print(f"  {w['tau'][k]:10.3g}  {w['Delta'][k] / 1e9:12.4g}  {w['eta'][k] / 1e9:12.4g}")

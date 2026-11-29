@@ -1,5 +1,5 @@
 """
-Demo 34 -- Tidal Love number k2 of an icy body for Maxwell, Andrade and Cole ice rheologies.
+Demo 34. Tidal Love number k2 of an icy body for Maxwell, Andrade and Cole ice rheologies.
 
 Run (from the repository root):  python demos/34_tidal_love_icy_moon.py
 Physics: for a homogeneous, incompressible, self-gravitating sphere the degree-2 Love number follows from the
@@ -13,7 +13,7 @@ Ice parameters follow the Tobie et al. (2025) Fig. 3 caption (G = 3.3 GPa, eta =
 1/(G tau_M^alpha) with alpha = 0.2, 0.3; Cole alpha_g = 0.53, tau_d = 3300 s, dD = 1.4e-9 /Pa, 'exact' reading);
 see docs/models/tobie_family.md and docs/models/cole.md. The body is ILLUSTRATIVE: a homogeneous ice sphere with
 the radius and mean density of Enceladus (real moons are layered, with a rocky core and possibly an ocean).
-Related: Paper 1 Fig. 2(h) (Love number read-out); demos 16, 17, 26; API gsmq.readouts.love_k2_homogeneous.
+Related: Paper 1 Fig. 2(h) (Love number); demos 16, 17, 26; API gsmq.readouts.love_k2_homogeneous.
 Figure: demos/figs/34_tidal_love_icy_moon.png
 """
 import pathlib, sys, warnings

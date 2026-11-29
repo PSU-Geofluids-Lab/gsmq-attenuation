@@ -1,17 +1,17 @@
 """
-invert_Q_with_uncertainty.py — invert a measured attenuation spectrum Q^-1(f) +/- sigma to an
+invert_Q_with_uncertainty.py: invert a measured attenuation spectrum Q^-1(f) +/- sigma to an
 ENSEMBLE of admissible GSM potentials, propagating the data uncertainties.
 
 This is the "do it properly, uncertainties and all" inversion. For a single Q^-1(f) curve the bare
 fit (gsm.fit_admissible_spectrum) returns one admissible spectrum {tau_n, Delta_n, C_u, C_relax}.
 That spectrum is non-unique: sparse / band-limited / noisy data under-determine the relaxation
-distribution. We quantify that by a parametric bootstrap — perturb the data within its stated
+distribution. We quantify that by a parametric bootstrap: perturb the data within its stated
 uncertainty, re-invert, and report the posterior spread of admissible spectra (the recovered
 potential AND its non-uniqueness).
 
 NOTE ON STATE VARIABLES. This inversion has NONE. It does not know or use temperature, grain size,
 melt fraction, water, or pressure. It recovers only the GSM *form* (the relaxation spectrum) that
-reproduces the loss curve at whatever — fixed, unknown — conditions the data were measured; T is
+reproduces the loss curve at whatever (fixed, unknown) conditions the data were measured; T is
 implicit in where the spectrum sits on the tau-axis. Mapping the recovered potential to T is a
 separate, degenerate step (T trades off with grain size / melt / water) and is NOT done here.
 

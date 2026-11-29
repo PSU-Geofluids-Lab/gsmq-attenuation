@@ -1,5 +1,5 @@
 """
-Demo 25 -- Composite olivine creep with grain-size evolution as ONE nonlinear GSM (gsmq.composite).
+Demo 25. Composite olivine creep with grain-size evolution as ONE nonlinear GSM (gsmq.composite).
 
 Run (from the repository root):  python demos/25_composite_creep.py          (about 15 s)
 Model: Psi = 1/2 E_U (eps - eps_v)^2 + sigma_rho^2/(2M) + c_gb gamma/d; series creep mechanisms add their dual

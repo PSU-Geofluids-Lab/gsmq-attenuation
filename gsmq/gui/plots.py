@@ -2,7 +2,7 @@
 
 Conventions: data = dark grey markers; fitted or forward model = blue solid; known truth (examples) = black
 dashed; ensemble 16-84 per cent = blue band; sensitivity window of the data = grey shading. Log axes carry the
-window as a filled rectangle trace in data coordinates (robust on log axes)."""
+window as a filled rectangle trace in data coordinates (correct on log axes)."""
 from __future__ import annotations
 
 import numpy as np

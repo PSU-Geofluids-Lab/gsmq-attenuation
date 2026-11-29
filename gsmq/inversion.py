@@ -1,5 +1,5 @@
 """
-gsmq.inversion -- inverting Q^-1(f) data: the non-parametric spectrum inversion and the (T, grain size) grid
+gsmq.inversion: inverting Q^-1(f) data with the non-parametric spectrum inversion and the (T, grain size) grid
 posterior of Paper 1 (Sec. inversion, Fig. synthinv; repro/paper1/fig_synth_inversion.py,
 inversion_identifiability.py, inversion_ql6_prem.py, thermometry_joint.py).
 
@@ -38,7 +38,7 @@ __all__ = ["normalised_readouts", "sumrule_error", "fit_admissible_pruned", "log
 
 # ============================================================================ (i) spectrum inversion
 def normalised_readouts(m, f, t):
-    """Exact read-outs of a GSM normalised by C_u: (Q^-1(f), G(t)/C_u, J(t) C_u); f in Hz, t in s."""
+    """Exact response functions of a GSM normalised by C_u: (Q^-1(f), G(t)/C_u, J(t) C_u); f in Hz, t in s."""
     tr, dJ, eta = m.retardation_spectrum()
     q = m.Qinv(2 * np.pi * np.asarray(f, float))
     G = (m.C_relax + np.sum(m.Delta_n[None] * np.exp(-t[:, None] / m.tau_n[None]), axis=1)) / m.C_u

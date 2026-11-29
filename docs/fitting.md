@@ -3,11 +3,11 @@
 Every admissible relaxation spectrum is the spectrum of a GSM. In the generalized Maxwell (Wiechert) gauge,
 internal variable *n* is the viscous strain of one Maxwell arm,
 
-    Psi = 1/2 C_r eps^2 + 1/2 sum_n Delta_n (eps - alpha_n)^2,     D = 1/2 sum_n Delta_n tau_n alpha_n_dot^2,
+    Psi = 1/2 C_r eps^2 + 1/2 sum_n Delta_n (eps - alpha_n)^2,     Phi = 1/2 sum_n Delta_n tau_n alpha_n_dot^2,
 
 so `K = diag(Delta)`, `H = diag(Delta tau)`, `B = -Delta`, `C_u = C_r + sum Delta`. Fitting the quadratic potentials is
 therefore fitting non-negative strengths on a fixed grid of relaxation times, and for the three common data types the
-read-out is linear in them. Each fit is a non-negative least-squares (NNLS) problem with a curvature penalty on the
+response function is linear in them. Each fit is a non-negative least-squares (NNLS) problem with a curvature penalty on the
 strengths per unit ln tau (weight by the discrepancy principle): convex, a unique minimiser for a given weight, and
 admissible by construction. Theory and validation: Paper 1, Section "Fitting the potentials to data", Fig. datafit.
 
@@ -36,7 +36,7 @@ band = r.ensemble_readouts(f=f, n_boot=20)             # 16/50/84 % over noise r
 W = r.potentials("maxwell"); B = r.potentials("burgers")   # the potentials in two gauges
 ```
 
-`FitResult` carries the admissible `model` (a `GSMModel`, so every read-out of `gsmq.readouts` applies), the
+`FitResult` carries the admissible `model` (a `GSMModel`, so every response function in `gsmq.readouts` applies), the
 sensitivity `window`, the smoothing weight, the misfit, the data and fitted response, and the methods `readouts`,
 `ensemble`, `ensemble_readouts`, `potentials` and `identified`.
 

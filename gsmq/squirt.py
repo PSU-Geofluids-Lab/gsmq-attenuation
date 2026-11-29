@@ -1,5 +1,5 @@
 """
-gsmq.squirt -- grain-scale squirt flow with COUPLED bulk and shear dispersion (modified-frame form
+gsmq.squirt: grain-scale squirt flow with COUPLED bulk and shear dispersion (modified-frame form
 of Gurevich, Makarynska, de Paula & Pervukhina 2010, with the Mavko & Jizba 1991 4/15 shear rule).
 
 Microstructure: a stiff pore space (porosity phi_s, drained 'high-pressure' frame K_h, mu_h) plus
@@ -59,7 +59,8 @@ def penny_relaxation_modulus(x, M_U, M_R):
     """Single penny-crack relaxation with the disk lubrication kernel, normalised frequency x = w/w_D
     (DILUTE approximation: linear interpolation in compliance; Gurevich et al. 2010 put the kernel inside
     K_f*, see squirt_moduli):
-        M(x) = 1 / (1/M_U + (1/M_R - 1/M_U) Phi(x)),  Phi = 2 I1(g)/(g I0(g)),  g = sqrt(i x).
+        M(x) = 1 / (1/M_U + (1/M_R - 1/M_U) Upsilon(x)),  Upsilon = 2 I1(g)/(g I0(g)),  g = sqrt(i x)
+    (local variable `Phi` below).
     Broader than Debye (survey benchmark B6: peak Q^-1 = 0.0674, FWHM 1.48 decades for 36/30)."""
     x = np.atleast_1d(np.asarray(x, float))
     g = np.sqrt(1j * x)
@@ -68,8 +69,8 @@ def penny_relaxation_modulus(x, M_U, M_R):
 
 
 # ---------------------------------------------------------------- disk-drainage kernel as an exact GSM
-# Phi(x) = 2 I1(g)/(g I0(g)), g = sqrt(i x), x = w/w_D, has the partial-fraction (Mittag-Leffler) form
-#     Phi(x) = sum_n (4/j_n^2) / (1 + i x / j_n^2),     j_n = zeros of J0,   sum_n 4/j_n^2 = 1,
+# Upsilon(x) = 2 I1(g)/(g I0(g)), g = sqrt(i x), x = w/w_D, has the partial-fraction (Mittag-Leffler) form
+#     Upsilon(x) = sum_n (4/j_n^2) / (1 + i x / j_n^2),     j_n = zeros of J0,   sum_n 4/j_n^2 = 1,
 # i.e. a retardation spectrum with POSITIVE weights: one crack (or any population of cracks) is an exact
 # generalized Burgers chain, causal and passive by construction (bulk audit 2026-09-24, B2).
 
@@ -89,9 +90,9 @@ def omega_diffusion(aspect, eta, E_prime, K_f, c_e=4.0 / np.pi, c=3.0):
 
 
 def disk_peak_factor():
-    """nu* = argmax_x of -Im Phi(x) (the disk-drainage peak factor, ~6.33; close to j_1^2 = 5.78).
+    """nu* = argmax_x of -Im Upsilon(x) (the disk-drainage peak factor, ~6.33; close to j_1^2 = 5.78).
     A property of the Bessel kernel only (not of crack topology or nonlocal elasticity).
-    NOTE: this is the peak of the kernel -Im Phi, NOT of Q^-1. The Q^-1 peak of a penny-crack model lies higher and
+    NOTE: this is the peak of the kernel -Im Upsilon, NOT of Q^-1. The Q^-1 peak of a penny-crack model lies higher and
     depends on the relaxation strength (e.g. ~6.8 omega_D for M_U/M_R = 36/30), because Q^-1 = M''/M' also
     carries the dispersion of M'."""
     from scipy.optimize import minimize_scalar
@@ -110,7 +111,7 @@ def _bessel_modes(n):
 
 
 def penny_gsm(M_U, M_R, omega_D, n_modes=200):
-    """Single penny crack (dilute), 1/M*(w) = 1/M_U + (1/M_R - 1/M_U) Phi(w/omega_D), as an exact GSM
+    """Single penny crack (dilute), 1/M*(w) = 1/M_U + (1/M_R - 1/M_U) Upsilon(w/omega_D), as an exact GSM
     (generalized Burgers chain). Returns a GSMModel with C_u = M_U, C_relax = M_R."""
     from .core import GSMModel
     j, w = _bessel_modes(n_modes)

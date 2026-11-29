@@ -1,20 +1,20 @@
 """
-Demo 10 — Inversion of attenuation targets (lab laws; illustrative points in field Q ranges) to GSM potentials, and an improved
+Demo 10. Inversion of attenuation targets (lab laws; illustrative points in field Q ranges) to GSM potentials, and an improved
 learned (ICNN) olivine model trained on a laboratory law (JF10).
 
-Two things the data-driven GSM route makes concrete:
+Two things the data-driven GSM approach makes concrete:
 
 (A) INVERSION  Q^-1(omega) data  ->  an admissible GSM potential.
     Given a measured/!calibrated attenuation curve we solve for a thermodynamically admissible
     relaxation spectrum {tau_n, Delta_n, C_u, C_relax} (Delta_n>=0, C_relax>0 => Q^-1>=0 by
-    construction). That spectrum *is* the two convex potentials (Psi, phi). We invert four real
+    construction). That spectrum *is* the two convex potentials (Psi, Phi). We invert four real
     targets spanning the expected physical range:
-      1. Olivine high-T background  -- Jackson & Faul (2010) extended-Burgers `bg_only` fit,
+      1. Olivine high-T background: Jackson & Faul (2010) extended-Burgers `bg_only` fit,
          transcribed verbatim from the VBR calculator source and verified to machine precision.
-      2. Olivine background+peak     -- Jackson & Faul (2010) `bg_peak` fit (a dissipation peak
+      2. Olivine background+peak: Jackson & Faul (2010) `bg_peak` fit (a dissipation peak
          superposed on the background) => a *peaked* recovered spectrum.
-      3. PI-LAB equatorial Mid-Atlantic-Ridge surface waves -- Saikia et al. (2021), hot ridge.
-      4. NoMelt old (~70 Ma) Pacific lithosphere -- Russell et al. (2019) / Lin et al. (2016), cold.
+      3. PI-LAB equatorial Mid-Atlantic-Ridge surface waves: Saikia et al. (2021), hot ridge.
+      4. NoMelt old (~70 Ma) Pacific lithosphere: Russell et al. (2019) / Lin et al. (2016), cold.
 
 (B) LEARNING   train an input-convex neural network (ICNN) on the REAL olivine lab law across
     temperature, so it generalises Q^-1(omega,T) to a held-out T. Every prediction is admissible
@@ -25,14 +25,14 @@ WHAT THIS DOES AND DOES NOT SHOW (read this before believing the misfits).
   * Targets 1-2 are *fitted laws*. The Jackson & Faul extended-Burgers model is itself a Prony /
     Debye sum over a relaxation-time distribution D(tau), i.e. it ALREADY IS an admissible GSM
     potential by the structural identity. "Inverting" it therefore recovers a spectrum we know
-    exists, and the ~0% misfit is a self-consistency check of the bridge — NOT the discovery of a
+    exists, and the ~0% misfit is a self-consistency check of the bridge, NOT the discovery of a
     potential from raw measurements. (The raw forced-oscillation (G, Q^-1) points that the law was
     fit to appear only as figure symbols in the paper, not as machine-readable tables, so they are
     not used here.)
   * Targets 3-4 are the genuine inverse-problem *form*: PI-LAB and NoMelt are field observations,
     not GSM-generated, so admissibility (Delta_n>=0) does real work. BUT the inputs used here are
     representative values within the reported Q bands, not a digitized data series with
-    uncertainties — sparse and band-limited, so the recovered potential is illustrative and
+    uncertainties; they are sparse and band-limited, so the recovered potential is illustrative and
     non-unique outside the measured band.
   A genuinely non-circular raw-data inversion needs discrete (frequency, Q^-1 +/- sigma)
   measurements that are not themselves a fitted law (digitized JF10 Fig.1 / a tabulated dataset /
@@ -46,7 +46,7 @@ import gsmq as gsm
 from gsmq import vbr_reference as vr
 
 # ----------------------------------------------------------------------------------------------
-# (A) Inversion targets — two lab laws and two sets of ILLUSTRATIVE points inside published field Q ranges
+# (A) Inversion targets: two lab laws and two sets of ILLUSTRATIVE points inside published field Q ranges
 # ----------------------------------------------------------------------------------------------
 f_lab = np.logspace(-3, 1, 48)                       # seismic band, Hz
 T_lab = 1473.0                                        # 1200 C, upper-mantle
@@ -107,7 +107,7 @@ for seed in (0, 1, 2, 3):                       # multi-seed restarts, keep the 
         best = (net, b, a, seed)
 net, ho_before, ho_after, seed = best
 train_rms = np.mean([rms_logQ(net, T) for T in T_train])
-print("(B) IMPROVED LEARNED OLIVINE — ICNN trained on the REAL JF10 lab law across T:")
+print("(B) IMPROVED LEARNED OLIVINE: ICNN trained on the REAL JF10 lab law across T:")
 print(f"    train T = {[int(T) for T in T_train]} K, held-out {int(T_hold)} K (best of 4 seeds: #{seed})")
 print(f"    mean training log10 RMS = {train_rms:.3f}")
 print(f"    held-out {int(T_hold)} K log10 RMS:  {ho_before:.3f} (untrained)  ->  {ho_after:.3f} (trained)")

@@ -39,7 +39,8 @@
 \newcommand{\bK}{\mathbf K}\newcommand{\bH}{\mathbf H}\newcommand{\bB}{\mathbf B}
 \newcommand{\bv}{\mathbf v}\newcommand{\balpha}{\boldsymbol\alpha}
 \newcommand{\Cu}{C_{\mathrm u}}\newcommand{\Cr}{C_{\mathrm r}}\newcommand{\Qinv}{Q^{-1}}
-\newcommand{\Dpot}{\mathcal D}\newcommand{\dd}{\mathrm d}
+\newcommand{\Dpot}{\Phi}\newcommand{\Drate}{\mathcal D}\newcommand{\dd}{\mathrm d}   % TIP-INN notation: Phi potential, D rate
+\newcommand{\Xd}{\boldsymbol X^{d}}\newcommand{\Aalpha}{\boldsymbol A_{\boldsymbol\alpha}}
 \newcommand{\muted}[1]{{\color{muted}\small #1}}
 \newcommand{\refs}[1]{\par\vfill{\color{muted}\scriptsize #1}\par\vspace{0.2em}}
 
@@ -92,13 +93,13 @@
 \column{0.47\textwidth}
 \begin{enumerate}\setlength{\itemsep}{0.9em}
 \item \textbf{Concept}\\\muted{one material, several measurements; internal variables and two potentials}
-\item \textbf{Linear theory}\\\muted{relaxation equation, normal modes, admissibility, read-outs}
+\item \textbf{Linear theory}\\\muted{relaxation equation, normal modes, admissibility, response functions}
 \item \textbf{Building models}\\\muted{Burgers chains, published models, the secular equation, combining mechanisms}
 \end{enumerate}
 \column{0.47\textwidth}
 \begin{enumerate}\setcounter{enumi}{3}\setlength{\itemsep}{0.9em}
 \item \textbf{From data to potentials}\\\muted{fitting as a convex problem; what data identify}
-\item \textbf{The bulk channel}\\\muted{fluids, melt and phase change as internal variables; the $Q_P$ partition}
+\item \textbf{Bulk deformation}\\\muted{fluids, melt and phase change as internal variables; the $Q_P$ partition}
 \item \textbf{Using \texttt{gsmq}}\\\muted{workflow and summary}
 \end{enumerate}
 \end{columns}
@@ -117,13 +118,13 @@
 \node[box,minimum width=3.9cm] (geo) at (10.2,-1.35) {\textbf{Geodesy and tides}\\ transients $J(t)$, Love number $k_2$};
 \draw[arr] (pot) -- (spec) node[lbl,midway,above=2pt]{normal modes};
 \foreach \t in {lab,seis,geo} \draw[arr,{Stealth[length=5pt]}-{Stealth[length=5pt]}] (spec.east) -- (\t.west);
-\node[lbl,align=center] at (5.0,-1.15) {read-outs $\rightarrow$ \quad $\leftarrow$ fits};
+\node[lbl,align=center] at (5.0,-1.15) {response functions $\rightarrow$ \quad $\leftarrow$ fits};
 \end{tikzpicture}
 \vfill
 \begin{minipage}{0.9\textwidth}
 A linear material at one state has one relaxation spectrum. Laboratory records, seismic attenuation and geodetic
-transients sample it in different windows of time and under different controls (strain or stress). Every read-out is
-computed from the spectrum, and each kind of data can be fitted to return it.
+transients sample it in different windows of time and under different controls (strain or stress). Every response
+function is computed from the spectrum, and each kind of data can be fitted to return it.
 \end{minipage}
 \vspace{0.8em}
 \end{frame}
@@ -193,15 +194,15 @@ construction.
 \begin{itemize}\setlength{\itemsep}{0.45em}
 \item $\Cu$: unrelaxed modulus, the instantaneous response
 \item $\bB$: coupling of strain to the internal variables
-\item $\bK$, $\bH$: Hessians of $\Psi$ and $\Dpot$ in $\balpha$, symmetric and positive definite (a stiffness and a
-viscosity matrix)
+\item $\bK$, $\bH$: Hessians of $\Psi$ in $\balpha$ and of $\Dpot$ in $\dot\balpha$, symmetric and positive definite (a
+stiffness and a viscosity matrix)
 \end{itemize}
 \column{0.47\textwidth}
 \begin{itemize}\setlength{\itemsep}{0.45em}
 \item Stress: $\sigma=\partial\Psi/\partial\varepsilon=\Cu\varepsilon+\bB^{\mathsf T}\balpha$
 \item Any smooth convex pair has this form as its second-order term about a reference state, so the linear theory is
 also the tangent of a nonlinear model.
-\item In an isotropic material bulk and shear decouple; each channel has its own pair.
+\item In an isotropic material bulk and shear deformation decouple; each has its own pair of potentials.
 \end{itemize}
 \end{columns}
 \end{frame}
@@ -209,9 +210,9 @@ also the tangent of a nonlinear model.
 \begin{frame}{The relaxation equation}
 \begin{columns}[c]
 \column{0.48\textwidth}
-The force conjugate to $\balpha$ equals the dissipative force (normality):
+The dissipative driving force is the gradient of $\Dpot$ (normality) and balances the thermodynamic affinity:
 \[
-\mathbf A=-\frac{\partial\Psi}{\partial\balpha}=\frac{\partial\Dpot}{\partial\dot\balpha}
+\Xd=\frac{\partial\Dpot}{\partial\dot\balpha}=-\Aalpha,\qquad \Aalpha=\frac{\partial\Psi}{\partial\balpha}
 \]
 so the internal variables obey
 \[
@@ -219,7 +220,7 @@ so the internal variables obey
 \]
 \column{0.48\textwidth}
 \begin{itemize}\setlength{\itemsep}{0.55em}
-\item Rate of dissipation $\dot W_{\mathrm d}=\dot\balpha^{\mathsf T}\bH\dot\balpha=2\Dpot\ge0$ for every history.
+\item Dissipation rate $\Drate=\Xd\cdot\dot\balpha=\dot\balpha^{\mathsf T}\bH\dot\balpha=2\Dpot\ge0$ for every history.
 \item A variable with its own stiffness relaxes to equilibrium: recoverable (anelastic) strain.
 \item A variable with no stiffness of its own (a dashpot strain) gives steady flow: the relaxed modulus vanishes and
 the material is a fluid.
@@ -311,13 +312,13 @@ J(t)=\frac1{\Cu}+\sum_n\delta J_n\big(1-e^{-t/\tau^{\mathrm{ret}}_n}\big)+\frac{
 \end{columns}
 \end{frame}
 
-\begin{frame}{One spectrum, many read-outs}
+\begin{frame}{One spectrum, every response function}
 \begin{columns}[c]
 \column{0.62\textwidth}
 \small
 \begin{tabular}{@{}L{3.0cm}L{5.4cm}@{}}
 \toprule
-Read-out & From the spectrum \\
+Response function & From the spectrum \\
 \midrule
 relaxation modulus & $G(t)=\Cr+\sum_n\Delta_ne^{-t/\tau_n}$\\
 creep compliance & $J(t)$ from the dual spectrum\\
@@ -455,7 +456,7 @@ Armstrong--Frederick (bipotentials) \\
 small-amplitude response is again a spectrum.
 \item \textbf{Attenuation at a bias.} $\Qinv=\tan\delta_1$, the phase lag of the fundamental of the strain under
 sinusoidal stress at fixed bias.
-\item \textbf{Second law without normality.} A separately convex bipotential with $b\ge\mathbf A\cdot\dot\balpha$
+\item \textbf{Second law without normality.} A separately convex bipotential with $b(\dot\balpha,\Xd)\ge\Xd\cdot\dot\balpha$
 keeps the dissipation non-negative.
 \end{itemize}
 \refs{de Saxc\'e \& Feng (1991); O'Connell \& Budiansky (1978); Hein et al.\ (2025)}
@@ -490,7 +491,7 @@ Fitting the potentials becomes fitting non-negative strengths $\Delta_n$ on a fi
 \end{columns}
 \end{frame}
 
-\begin{frame}{The read-outs are linear in the strengths}
+\begin{frame}{The response functions are linear in the strengths}
 \textbf{Strain control} (relaxation, constant rate, any strain history):
 \[
 \sigma(t)=\Cr\varepsilon(t)+\sum_n\Delta_n\!\int_0^t\!e^{-(t-s)/\tau_n}\,\dd\varepsilon(s)
@@ -541,7 +542,7 @@ q_n(t_j)=e^{-h/\tau_n}q_n(t_{j-1})+r_j\tau_n\big(1-e^{-h/\tau_n}\big)
 \item[(ii)] A change of internal variables leaves the spectrum unchanged: the spectrum is identifiable, the matrices
 are not.
 \item[(iii)] Data in $[\omega_1,\omega_2]$ constrain the spectrum for $1/\omega_2\lesssim\tau\lesssim1/\omega_1$.
-\item[(iv)] Linear data see only the quadratic part of the potentials.
+\item[(iv)] Linear data constrain only the quadratic part of the potentials.
 \item[(v)] Where temperature and grain size shift a band as a whole, they cannot be separated within it.
 \end{itemize}
 \column{0.43\textwidth}\centering
@@ -560,7 +561,7 @@ are not.
 \end{frame}
 
 % ============================================================================================== 5 bulk
-\section{5 \textperiodcentered\ The bulk channel}
+\section{5 \textperiodcentered\ Bulk deformation}
 \begin{frame}{Bulk mechanisms as internal variables}
 The bulk modulus $K(\omega)$ has its own pair of potentials; each mechanism adds internal variables and a time scale.
 \vspace{0.6em}
@@ -636,7 +637,7 @@ with $L_K+L_S=1$, exact at every frequency.
 \begin{tikzpicture}[node distance=0.32cm, every node/.style={font=\footnotesize}]
 \node[box,text width=2.15cm,minimum height=1.1cm] (w1) {\textbf{Potentials}\\ $\Psi$, $\Dpot$ or a spectrum};
 \node[box,right=of w1,text width=2.15cm,minimum height=1.1cm] (w2) {\textbf{Build}\\ \texttt{GSMModel}};
-\node[box,right=of w2,text width=2.15cm,minimum height=1.1cm] (w3) {\textbf{Read out}\\ $\Qinv$, $M'$, $G(t)$, $J(t)$};
+\node[box,right=of w2,text width=2.15cm,minimum height=1.1cm] (w3) {\textbf{Evaluate}\\ $\Qinv$, $M'$, $G(t)$, $J(t)$};
 \node[box,right=of w3,text width=2.15cm,minimum height=1.1cm] (w4) {\textbf{Fit}\\ \texttt{gsmq.fit} or the GUI};
 \node[key,right=of w4,text width=2.15cm,minimum height=1.1cm] (w5) {\textbf{Check}\\ sum rule, passivity};
 \foreach \a/\b in {w1/w2,w2/w3,w3/w4,w4/w5} \draw[arr] (\a) -- (\b);
@@ -662,17 +663,17 @@ the repository has tutorials, one page per model and runnable examples.
 \begin{enumerate}\setlength{\itemsep}{0.2em}
 \item Two convex potentials define the material; normality gives the relaxation equation.
 \item Its normal modes give one relaxation spectrum; stability, passivity and the sum rule follow from convexity.
-\item Relaxation, creep, $\Qinv(\omega)$, energy and tidal response are read-outs of that spectrum.
+\item Relaxation, creep, $\Qinv(\omega)$, energy and tidal response are response functions of that spectrum.
 \item Published models are chains or tangents of this form, and mechanisms combine without leaving it.
 \item Each kind of data is fitted by a convex problem, with what it can identify stated in advance.
-\item The bulk channel uses the same construction for fluids, melt and phase change.
+\item Bulk (volumetric) deformation uses the same construction for fluids, melt and phase change.
 \end{enumerate}
 \column{0.38\textwidth}
 \begin{block}{Further reading}
 \small
 Code, documentation and tutorials:\\ \texttt{github.com/PSU-Geofluids-Lab/\\gsmq-attenuation}\\[5pt]
-Paper I: framework and the shear channel\\
-Paper II: the bulk channel, fluids and melt\\[2pt]
+Paper I: framework and shear deformation\\
+Paper II: bulk attenuation in fluid- and\\ melt-bearing rock\\[2pt]
 \muted{companion papers for \emph{Geophysical Journal International}}
 \end{block}
 \end{columns}

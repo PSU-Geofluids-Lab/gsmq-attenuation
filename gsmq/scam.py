@@ -1,5 +1,5 @@
 """
-gsmq.scam — Sub-Critically Altered Maxwell (SCAM) brittle constitutive law
+gsmq.scam: Sub-Critically Altered Maxwell (SCAM) brittle constitutive law
 (Petit et al. 2024, G3, 10.1029/2023GC011229) as a damage-GSM.
 
 The SCAM law is a Maxwell viscoelastic GSM whose shear modulus G = G0 f(D) is degraded by a scalar

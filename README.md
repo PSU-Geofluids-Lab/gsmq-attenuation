@@ -1,16 +1,16 @@
-# gsmq — seismic attenuation and transient rheology from two thermodynamic potentials
+# gsmq: seismic attenuation and transient rheology from two thermodynamic potentials
 
 `gsmq` computes the complex modulus M(ω), attenuation Q⁻¹(ω), creep and relaxation of
 linear (and, for dislocations/SCAM, nonlinear) viscoelastic solids from **two convex potentials**:
-a free energy Ψ and a dissipation potential 𝒟 (a Generalized Standard Material, GSM; notation in `docs/notation.md`). Lab
-stress–strain tests, seismic/tidal Q and geodetic transients are three read-outs of the same
+a free energy Ψ and a dissipation potential Φ (a Generalized Standard Material, GSM; notation in `docs/notation.md`). Lab
+stress–strain tests, seismic/tidal Q and geodetic transients are three observables of the same
 relaxation spectrum; the package makes that explicit and checks it numerically.
 
 **Start here:** [documentation landing page](https://psu-geofluids-lab.github.io/gsmq-attenuation/) ([`docs/index.html`](docs/index.html)) · [GUI: fit your own Q(f) or stress–strain data](#gui-fit-your-own-data) · [concepts and method (slides, PDF)](docs/slides/gsmq_concepts.pdf) · [tutorials](tutorials/README.md) · [examples](demos/README.md) · [model catalogue](docs/models/index.md)
 
 It is the code base for two companion GJI papers:
 
-| | Paper 1 (framework + shear channel) | Paper 2 (bulk attenuation) |
+| | Paper 1 (framework and shear deformation) | Paper 2 (bulk attenuation in fluid- and melt-bearing rock) |
 |---|---|---|
 | Scope | GSM theory, Gibbs dual (creep ↔ relaxation), literature benchmarks (VBRc methods, Burgers, Andrade, back-stress, dislocation, SCAM, bipotentials), KK-exact broadband olivine, identifiability, Q/V_S thermometry, one short bulk example | Q_K and the Q_K/Q_μ partition: poroelastic, crack/squirt, mesoscopic, anisotropic, phase-change and thermoelastic mechanisms |
 | Physics | `core`, `models`, `rheology_library`, `materials`, `readouts`, `fit`, `vbr_*`, `dislocation`, `scam`, `composite`, `bipotential`, `druckerprager`, `thermometry`, `inversion` | `poro`, `cracks`, `squirt`, `fabric`, `observation`, `bulk_mechanisms`, `texture`, `fielddata` |
@@ -98,8 +98,8 @@ time_s,strain,stress_MPa
 20.0,2.4e-5,1.0
 ```
 
-Each fit returns an admissible pair of potentials, the relaxation spectrum, every read-out (Q⁻¹(f), modulus
-dispersion, relaxation, creep), what the data identify, an ensemble that shows where the data stop constraining the
+Each fit returns an admissible pair of potentials, the relaxation spectrum, every response function (Q⁻¹(f),
+modulus dispersion, relaxation, creep), what the data identify, an ensemble that shows where the data stop constraining the
 spectrum, and JSON/CSV downloads. Every tab has worked examples with a known answer and downloads them in the upload
 format. Tab 1 runs the forward models; tab 4 explains the method. The same fits from Python are
 [`gsmq.fit`](gsmq/fit.py) (`fit_frequency`, `fit_stress_controlled`, `fit_strain_controlled`; examples 41 and 42), and
@@ -138,7 +138,7 @@ public release.
 |---|---|---|
 | `core` | `GSMModel` (K, H, B, C_u) → relaxation spectrum (Kv = λHv); `from_spectrum`; `from_retardation` (secular-equation spectrum); `compliance`, `Qinv`; `retardation_spectrum`; `creep_response` (stress control); `time_domain_response` (strain control) | sum rule, causality/passivity, Gibbs dual and interlacing, creep vs analytic |
 | `models`, `rheology_library` | Maxwell, Kelvin–Voigt (as an SLS limit), SLS, Burgers (physical η_M, η_K), Andrade (modulus and Tobie/Efroimsky compliance forms), Sundberg–Cooper, extended Burgers, Cole (ice), bulk Maxwell/SLS, power-law tangent, `MesoscopicFlowModel` (exact drained slab); catalogue in `docs/models/index.md` | closed forms, Gassmann limits, ω^−1/2 tail, published forms (tests/test_model_library.py) |
-| `readouts` | every read-out of one GSM: hysteresis loop and energy per cycle, complex viscosity, tidal Love number k₂ and lag, time-domain forward solve | energy identity ΔW/2πW = M″/M′, k₂ limits, ODE vs spectral |
+| `readouts` | every response function of one GSM: hysteresis loop and energy per cycle, complex viscosity, tidal Love number k₂ and lag, time-domain forward solve | energy identity ΔW/2πW = M″/M′, k₂ limits, ODE vs spectral |
 | `materials` | `OlivineJF10`, `MushJF10` (melt-dependent compliance and times), `BackstressModel`; legacy `OlivineModel`/`MushModel` (reference only) | VBRc transcription, no roll-over, Hein Eq. 19 |
 | `vbr_reference`, `vbr_bridge` | Python transcription of VBRc anelastic methods (no Octave); Gibbs-dual bridges; `premelt_gsm`, `mxw_gsm` (exact / calibrated) | exact vs narrow-kernel forms, sec(πα/2) derivation |
 | `dislocation`, `scam`, `bipotential` | Breithaupt/Hein back-stress dislocation model with fixed-bias forced oscillation (tan δ₁, loop area, THD); SCAM; bipotentials (separately convex Drucker–Prager, SCAM dual potential, generic convexity/Fenchel–Young checker) | published equations (no stress–strain data fits), convexity certificates |
@@ -166,4 +166,5 @@ public release.
 - Illustrative Paper-2 parameters are listed in Paper-2 Table S1; the phase-change inputs are independent literature
   values, and the relaxed modulus they give agrees with that of Weidner & Li (2021) within its uncertainty.
 - The Armstrong–Frederick dissipation function is not a separately convex bipotential as written (at fixed back stress its
-  domain is two rays of different slope, a non-convex set); only D ≥ 0 is claimed, and it is checked at every step.
+  domain is two rays of different slope, a non-convex set); only a non-negative dissipation rate 𝒟 ≥ 0 is claimed, and
+  it is checked at every step.

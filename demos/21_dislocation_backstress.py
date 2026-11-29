@@ -1,5 +1,5 @@
 """
-Demo 21 -- Nonlinear dislocation back stress (Breithaupt et al. 2023; Hein et al. 2025) and its linear tangents.
+Demo 21. Nonlinear dislocation back stress (Breithaupt et al. 2023; Hein et al. 2025) and its linear tangents.
 
 Run (from the repository root):  python demos/21_dislocation_backstress.py
 Shows: (a) Breithaupt Fig. 2 stress-reduction transients (forward creep for small drops, Bauschinger reverse

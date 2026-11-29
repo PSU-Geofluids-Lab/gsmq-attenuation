@@ -1,10 +1,10 @@
 """
-Demo 04 -- Microphysical nonlinear models: dislocation back stress (Breithaupt 2023; Hein 2025) and
+Demo 04. Microphysical nonlinear models: dislocation back stress (Breithaupt 2023; Hein 2025) and
 brittle damage (SCAM, Petit 2024).
 
 Run (from the repository root):  python demos/04_dislocation_scam.py
 Shows: (a) at FIXED bias, Q^-1 = tan(delta_1) is flat in amplitude while the harmonic distortion grows
-with it; Q^-1 is set by the bias. The small-amplitude limit is the exact tangent GSM -- a Burgers element
+with it; Q^-1 is set by the bias. The small-amplitude limit is the exact tangent GSM, a Burgers element
 (back-stress SLS + the linearised steady-creep dashpot); Hein's SLS is its high-frequency limit.
 (b) SCAM peak strength and brittle creep times to failure.
 """

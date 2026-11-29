@@ -291,7 +291,7 @@ def figure(m_true, spec, levels, lams, xi, q_true, Tg, dg, post, ridge, st, prio
     a.set_xscale("log")
     ratio_axis(a, [0.5, 1, 2, 4])
     a.set(xlabel="time after stress step (s)", ylabel=r"predicted / true $J(t)$", ylim=(0.45, 5),
-          xlim=(T_PLOT[0], T_PLOT[-1]), title="(c) creep read-out")
+          xlim=(T_PLOT[0], T_PLOT[-1]), title="(c) creep compliance")
     a.set_xticks([1e-2, 1e1, 1e4, 1e7, 1e10])
 
     # (d) half-width of the 16-84% range of ln(predicted/true) against noise, both weights

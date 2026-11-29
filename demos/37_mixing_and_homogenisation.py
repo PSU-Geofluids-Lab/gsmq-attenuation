@@ -1,5 +1,5 @@
 """
-Demo 37 -- Combining mechanisms and phases: series and parallel mechanisms, Voigt/Reuss/Hashin-Shtrikman.
+Demo 37. Combining mechanisms and phases: series and parallel mechanisms, Voigt/Reuss/Hashin-Shtrikman.
 
 Run (from the repository root):  python demos/37_mixing_and_homogenisation.py
 Physics: (1) Co-active mechanisms in one volume. Under a COMMON STRAIN on a shared elastic backbone (parallel,

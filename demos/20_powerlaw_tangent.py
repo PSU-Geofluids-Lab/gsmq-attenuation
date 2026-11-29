@@ -1,11 +1,11 @@
 """
-Demo 20 -- Tangent linearisation of power-law (Glen/dislocation) creep: a Maxwell GSM with eta_tan = eta_sec/n.
+Demo 20. Tangent linearisation of power-law (Glen/dislocation) creep: a Maxwell GSM with eta_tan = eta_sec/n.
 
 Run (from the repository root):  python demos/20_powerlaw_tangent.py
-Shows: a Maxwell body whose dashpot follows edot = A sigma^n (dissipation potential D = n/(n+1) A^(-1/n)
+Shows: a Maxwell body whose dashpot follows edot = A sigma^n (dissipation potential Phi = n/(n+1) A^(-1/n)
 |adot|^(1+1/n), non-quadratic) is loaded by a bias stress sigma0 (e.g. convective stress in an ice shell) plus a
 small tidal perturbation. The integrated NONLINEAR response (markers) equals the tangent Maxwell GSM with
-eta_tan = sigma0/(n edot0) = d^2 D/d adot^2 (lines), not the secant Maxwell eta_sec = sigma0/edot0 (dashed):
+eta_tan = sigma0/(n edot0) = d^2 Phi/d adot^2 (lines), not the secant Maxwell eta_sec = sigma0/edot0 (dashed):
 the relevant Maxwell time is n times shorter. Illustrative ice values: G = 3.3 GPa, n = 3,
 A = 2.4e-24 Pa^-3 s^-1 (Glen law near 0 C, Cuffey & Paterson 2010), sigma0 = 100 kPa.
 """
@@ -57,10 +57,10 @@ ax[1].set(xlabel=r"$\omega\,\eta_{tan}/G$", ylabel=r"$M'/G$", title="(b) storage
 ax[0].legend(loc="lower left", fontsize=6.8)
 adot = np.logspace(-2, 1, 200) * tan.edot0
 D, dD, d2D = rl.powerlaw_dissipation_potential(adot, A, n)
-ax[2].loglog(adot / tan.edot0, d2D, color=PAL[0], label=r"$\partial^2\mathcal{D}/\partial\dot\alpha^2$ (tangent H)")
+ax[2].loglog(adot / tan.edot0, d2D, color=PAL[0], label=r"$\partial^2\Phi/\partial\dot\alpha^2$ (tangent H)")
 ax[2].loglog(adot / tan.edot0, dD / adot, color=PAL[1], ls="--", label=r"$\sigma/\dot\alpha$ (secant)")
 ax[2].axvline(1.0, color=INK2, lw=0.8, ls=":")
-ax[2].set(xlabel=r"$\dot\alpha/\dot\varepsilon_0$", ylabel="viscosity (Pa s)", title="(c) Hessian of $\\mathcal{D}$ = tangent $H$")
+ax[2].set(xlabel=r"$\dot\alpha/\dot\varepsilon_0$", ylabel="viscosity (Pa s)", title="(c) Hessian of $\\Phi$ = tangent $H$")
 ax[2].legend(loc="upper right", fontsize=6.8)
 fig.suptitle(r"Power-law creep ($n$ = 3, ice) about a bias stress $\sigma_0$ = 100 kPa: the tangent GSM", fontsize=10)
 fig.tight_layout()

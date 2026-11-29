@@ -85,7 +85,7 @@ def _wiff_peak(cfg, K_band):
 
 
 def q_gate(cfg):
-    """Compressibility gate: bubble-bearing / volatile-free peak Q_P^-1 of the melt-banded fabric (claim: >> 1)."""
+    """Compressibility criterion: bubble-bearing / volatile-free peak Q_P^-1 of the melt-banded fabric (claim: >> 1)."""
     C = cfg["p2_wiff"]
     r = _wiff_peak(cfg, C["K_volatile"]) / _wiff_peak(cfg, C["K_melt"])
     return r, r >= CRIT["gate"]
@@ -379,7 +379,7 @@ HAW_FILM = [("p2_hawaii", k) for k in ("K_s", "G_s", "K_melt", "eta_melt", "film
                                        "sigma_ln_aspect")] + HAW_OBS
 PHASE = _all("p2_phase", exclude=("K_U", "tau_map", "tau_pc", "dv"))     # dv follows Clausius-Clapeyron (with_value)
 CLAIMS = [
-    ("gate", "Compressibility gate: bubble-bearing melt bands attenuate much more than volatile-free ones "
+    ("gate", "Compressibility criterion: bubble-bearing melt bands attenuate much more than volatile-free ones "
              "(peak ratio $\\geq 10$)", q_gate, _all("p2_wiff")),
     ("gatedry", "Mesoscopic flow in volatile-free melt is orders of magnitude below the Mauna Loa target "
                 "(peak $(H/K)\\,Q_P^{-1}Q_K\\leq0.01$)", q_gate_dry,
@@ -422,7 +422,7 @@ CHEAP_ONLY_ENDS = {"film"}                           # film squirt is slow: ends
 # The "as stated" verdict is then checked, not assumed: every sampled point that satisfies the condition must hold.
 # Placeholders: {lo}, {hi}, {inv_hi} = 1/hi, {crit}, {crit_pct} = 100 crit, {crit_lo}, {crit_hi}.
 STATED = {
-    "gate": ("bound", "Compressibility gate: bubble-bearing melt bands attenuate at least {lo} times more than "
+    "gate": ("bound", "Compressibility criterion: bubble-bearing melt bands attenuate at least {lo} times more than "
                       "volatile-free ones, and at least {crit} times within the condition (peak ratio)"),
     "gatedry": ("bound", "Mesoscopic flow in volatile-free melt stays at least {inv_hi} times below the Mauna Loa "
                          "target, and below {crit_pct} per cent of it within the condition (peak $Q_P^{-1}$ of the "

@@ -1,13 +1,13 @@
 """
-gsmq.readouts -- observable read-outs of ONE GSM object (K, H, B, C_u).
+gsmq.readouts: response functions of ONE GSM object (K, H, B, C_u).
 
 Every function here takes a `GSMModel` (or its complex modulus) and returns a quantity that some
 community measures: a laboratory stress-strain record, a hysteresis loop and its energy budget, a
-complex viscosity, a tidal Love number. Nothing is re-fitted; each read-out is computed from the
+complex viscosity, a tidal Love number. Nothing is re-fitted; each response function is computed from the
 same potentials
 
     Psi(eps, a) = 1/2 C_u eps^2 + eps B^T a + 1/2 a^T K a        (free energy)
-    D(adot)     = 1/2 adot^T H adot                              (dissipation potential)
+    Phi(adot)   = 1/2 adot^T H adot                              (dissipation potential)
     sigma = C_u eps + B^T a,        H adot + K a = -B eps        (state law, evolution law)
 
 Sign/phase convention (docs/notation.md): harmonic fields are Re[X e^{+i w t}], so
@@ -22,7 +22,7 @@ choice of W):
 Proof: with a = -(iwH + K)^-1 B eps0, a^H K a + i w a^H H a = -eps0 a^H B, so
 <Psi> = 1/4 (C_u eps0^2 + 2 eps0 Re(B^T a) + a^H K a) = 1/4 (C_u eps0^2 - a^H K a) = 1/4 M' eps0^2.
 (The PEAK free energy over the cycle is NOT 1/2 M' eps0^2 in general; `hysteresis_loop` returns it
-so the difference can be shown.) Also dW = oint adot^T H adot dt  (dissipation rate = 2D >= 0).
+so the difference can be shown.) Also dW = oint adot^T H adot dt  (dissipation rate D = 2 Phi >= 0).
 """
 from __future__ import annotations
 from typing import Callable
@@ -37,7 +37,7 @@ __all__ = ["modulus_matrix_route", "stored_energy", "dissipation_rate", "hystere
 G_NEWTON = 6.67430e-11                          # CODATA 2018 [m^3 kg^-1 s^-2]
 
 
-# ----------------------------------------------------------------- frequency domain, matrix route
+# ----------------------------------------------------------------- frequency domain, matrix method
 def _phasor_alpha(model, omega, eps0=1.0):
     """Internal-variable phasor a(w) = -(i w H + K)^-1 B eps0 (steady harmonic state)."""
     return -np.linalg.solve(1j * omega * model.H + model.K, model.B * eps0)
@@ -45,7 +45,7 @@ def _phasor_alpha(model, omega, eps0=1.0):
 
 def modulus_matrix_route(model, omega):
     """M*(w) = C_u + B^T a(w)/eps0 from the matrices (K, H, B) directly (no spectrum). Independent of
-    the spectral route `model.complex_modulus` (which uses tau_n, Delta_n); their agreement is a check."""
+    the spectral method `model.complex_modulus` (which uses tau_n, Delta_n); their agreement is a check."""
     omega = np.atleast_1d(np.asarray(omega, float))
     return np.array([model.C_u + model.B @ _phasor_alpha(model, w) for w in omega])
 
@@ -66,7 +66,7 @@ def stored_energy(model, eps, alpha):
 
 
 def dissipation_rate(model, alpha_dot):
-    """Dissipation rate adot^T H adot = 2 D(adot) >= 0 (second law), vectorised over time."""
+    """Dissipation rate D = adot^T H adot = 2 Phi(adot) >= 0 (second law), vectorised over time."""
     alpha_dot = np.atleast_2d(alpha_dot)
     return np.einsum("ti,ij,tj->t", alpha_dot, model.H, alpha_dot)
 
@@ -83,7 +83,7 @@ def hysteresis_loop(model, strain_amp, omega, n=720):
       dW_theory  = pi M'' eps0^2,
       W          = 1/2 M' eps0^2  (= 2 <Psi>, see module docstring),
       W_mean2    = 2 <Psi> (numerical),  psi_max (peak free energy, NOT equal to W in general),
-      Qinv_energy = dW_loop/(2 pi W),  Qinv_spectral = model.Qinv(w),  M (complex, matrix route).
+      Qinv_energy = dW_loop/(2 pi W),  Qinv_spectral = model.Qinv(w),  M (complex, matrix method).
     """
     omega = float(omega); eps0 = float(strain_amp)
     a = _phasor_alpha(model, omega, eps0)
@@ -146,7 +146,7 @@ def love_k2_homogeneous(model, omega, rho, radius, g=None):
                 mu_eff=s * np.abs(M), g=float(g))
 
 
-# ----------------------------------------------------------------- time domain, spectral route
+# ----------------------------------------------------------------- time domain, spectral method
 def relaxation_modulus(model, t):
     """G(t) = C_r + sum Delta_n exp(-t/tau_n) (strain step, strain-controlled test)."""
     t = np.atleast_1d(np.asarray(t, float))
@@ -179,7 +179,7 @@ def boltzmann_stress_spectral(model, t, eps):
     return out
 
 
-# ----------------------------------------------------------------- time domain, ODE route ("forward model")
+# ----------------------------------------------------------------- time domain, ODE method ("forward model")
 def _trbdf2(Hm, A, b, f, t):
     """Integrate Hm y' + A y = b f(t), y(0) = 0, on the given grid t with the L-stable, second-order
     TR-BDF2 scheme (gamma = 2 - sqrt 2; Bank et al. 1985). Deterministic, no adaptivity: accuracy is
@@ -200,7 +200,7 @@ def forward_strain_ode(model, t, eps_fn: Callable):
     """Forward model under STRAIN control: time-step the evolution law H adot + K a = -B eps(t), a(0) = 0,
     directly from the matrices of the potentials (TR-BDF2 on the grid t, which must start at 0 and resolve
     the forcing); sigma = C_u eps + B^T a. Returns (sigma, alpha). Uses no spectrum, so agreement with the
-    spectral read-outs checks the chain potentials -> GEP -> (tau_n, Delta_n)."""
+    spectral response functions checks the chain potentials -> GEP -> (tau_n, Delta_n)."""
     t = np.asarray(t, float)
     if t[0] != 0 or np.any(np.diff(t) <= 0):
         raise ValueError("t must start at 0 and increase strictly")

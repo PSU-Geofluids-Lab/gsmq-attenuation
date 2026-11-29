@@ -1,11 +1,12 @@
 """
-Demo 27 -- Linearise your own nonlinear model: the exact small-amplitude tangent from its potentials.
+Demo 27. Linearise your own nonlinear model: the exact small-amplitude tangent from its potentials.
 
 Run (from the repository root):  python demos/27_linearise_your_model.py
-Physics: a nonlinear creep law with a back stress x is written as potentials (sympy):
-    glide potential   Omega_g(sigma, x) = A s0 cosh((sigma - x)/s0)       ->  eps_p_dot = dOmega_g/dsigma
+Physics: a nonlinear creep law with a back stress x is written as potentials (sympy; the dual dissipation
+potentials Phi*_g, Phi*_r are the variables Omega_g, Omega_r below):
+    glide potential   Phi*_g(sigma, x) = A s0 cosh((sigma - x)/s0)        ->  eps_p_dot = dPhi*_g/dsigma
     back-stress store Psi_b(x) = x^2/(2h)                                  (hardening modulus h)
-    recovery          Omega_r(x) = c x^(m+1)/(m+1)                         ->  x_dot = h (eps_p_dot - dOmega_r/dx)
+    recovery          Phi*_r(x) = c x^(m+1)/(m+1)                          ->  x_dot = h (eps_p_dot - dPhi*_r/dx)
 About a steady state at bias sigma0 the linear response to a small stress increment is EXACTLY a generalized
 Burgers chain, J(w) = 1/E_U + dJ/(1 + i w tau) + 1/(i w eta): gsmq.linearise.SymbolicRateModel differentiates the
 expressions symbolically and evaluates the Jacobian in 40-digit arithmetic. We verify it at one frequency against

@@ -1,7 +1,7 @@
 """
-gsmq.thermometry -- seismic thermometry from one relaxation spectrum.
+gsmq.thermometry: seismic thermometry from one relaxation spectrum.
 
-Velocity and attenuation are two read-outs of the same complex modulus M(w): the anelastic velocity
+Velocity and attenuation are two response functions of the same complex modulus M(w): the anelastic velocity
 reduction is fixed by the spectrum through Kramers-Kronig, so a V_S -> T conversion always contains a
 Q model (usually an assumed one). This module makes that explicit:
 

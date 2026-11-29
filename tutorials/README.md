@@ -1,4 +1,4 @@
-# gsmq tutorials — a starting place for students
+# gsmq tutorials: a starting place for students
 
 Six short, executed Jupyter notebooks that take you from two scalar functions to the results in both papers.
 Each one runs in well under a minute, stores its figures (so you can read it on GitHub before running anything), and
@@ -6,7 +6,7 @@ ends with **Try it** exercises. Work through them in order.
 
 | # | Notebook | You will learn | Paper |
 |---|---|---|---|
-| 1 | [From two potentials to Q](01_two_potentials_to_Q.ipynb) | write Ψ and 𝒟 for a standard linear solid, derive K, H, B symbolically, solve the eigenproblem, read out Q, relaxation, creep and the hysteresis-loop meaning of Q | Paper 1 §2 |
+| 1 | [From two potentials to Q](01_two_potentials_to_Q.ipynb) | write Ψ and Φ for a standard linear solid, derive K, H, B symbolically, solve the eigenproblem, compute Q, relaxation, creep and the hysteresis-loop meaning of Q | Paper 1 §2 |
 | 2 | [The classical models as GSMs](02_classical_models.ipynb) | Maxwell, Kelvin–Voigt, SLS, Burgers, Andrade on one set of axes; the Kramers–Kronig sum rule; relaxation vs creep (Gibbs dual); turning a published spectrum back into potentials | Paper 1 §2–3, SI S5 |
 | 3 | [Olivine: Q, temperature and grain size](03_olivine_and_temperature.ipynb) | the Jackson–Faul olivine model; why hotter and finer-grained look alike; a Bayesian temperature estimate from Q and V_S | Paper 1 §5 |
 | 4 | [Nonlinear models and exact tangents](04_nonlinear_and_tangents.ipynb) | power-law creep, dislocation back stress, the automatic tangent (`gsmq.linearise`) checked against the nonlinear model; write your own nonlinear model | Paper 1 §3.3, SI S5 |

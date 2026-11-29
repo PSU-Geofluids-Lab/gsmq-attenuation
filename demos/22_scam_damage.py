@@ -1,5 +1,5 @@
 """
-Demo 22 -- SCAM brittle damage (Petit et al. 2024) as a damage GSM.
+Demo 22. SCAM brittle damage (Petit et al. 2024) as a damage GSM.
 
 Run (from the repository root):  python demos/22_scam_damage.py
 Shows: the Sub-Critically Altered Maxwell law for Westerly granite (Petit Table 1): (a) constant strain-rate

@@ -1,4 +1,4 @@
-# Bulk-attenuation theory notes (Paper 2) — prototype derivations, audited
+# Bulk-attenuation theory notes (Paper 2): prototype derivations, audited
 
 > **Status.** Imported 2026-09-25 from the Paper-2 prototype (`MATH_derivations.md`, identical in five
 > prototype zips). Audited against the code in September 2026. The text
@@ -9,13 +9,13 @@
 > 1. §4.1: use one crack geometry. Spheroid, c_e = 4/π, consistent with ε = 3φ/(4πα). The prototype mixed
 >    4/π and 16/(3π). → `gsmq.squirt.omega_diffusion`.
 > 2. §4.2–4.5: "ω_c" was used both for the diffusion rate ω_D = D/a² and for the loss peak
->    ω_pk = ν*ω_D. Two symbols now: ν* = argmax(−Im Φ) ≈ 6.325, a Bessel-kernel property (not topology).
+>    ω_pk = ν*ω_D. Two symbols now: ν* = argmax(−Im Υ) ≈ 6.325, a Bessel-kernel property (not topology).
 >    → `disk_peak_factor`.
-> 3. §2.6: 1/M* = 1/M_U + (1/M_R − 1/M_U)Φ is the DILUTE approximation. Gurevich et al. (2010) put the
+> 3. §2.6: 1/M* = 1/M_U + (1/M_R − 1/M_U)Υ is the DILUTE approximation. Gurevich et al. (2010) put the
 >    kernel inside K_f* in a modified-frame formula, now with the −1/K_s grain term. → `squirt_moduli`.
 > 4. §5.3: Maxwell melt in the lubrication time is exactly one Debye relaxation (τ′ = τ₀ + τ_M). There is no
 >    feature at ω_M and no roll-over. → `maxwell_melt_debye`.
-> 5. §6: the numerical WIFF solver is right. The predicted corner used the wrong layer and length:
+> 5. §6: the numerical WIFF solver is right. The predicted corner frequency used the wrong layer and length:
 >    f_c ≈ (π²/4) D_hyd/(2π l²), with D_hyd and the half-thickness l of the layer whose pressure must relax.
 >    → `poro.layered_wiff_fd` (docstring) and its test against the closed form.
 > 6. §10.2–10.3: the Cole–Cole form is inverted. Correct: M* = M_R + ΔM (iωτ)^(1−a)/(1 + (iωτ)^(1−a)),
@@ -27,10 +27,10 @@
 > 9. Contiguity: three mutually inconsistent laws appear in the prototypes. One shared law must be
 >    adopted (open, Paper 2).
 
-# Mathematical derivations — poroviscoelastic attenuation in melt / mush / geothermal rock
+# Mathematical derivations: poroviscoelastic attenuation in melt / mush / geothermal rock
 
 *Every closed-form result below is verified symbolically in `verify_derivations.py`
-(SymPy, 30/30 checks: forward equality, assumption ledger, dimensional analysis,
+(SymPy, 30/30 checks: forward equality, list of assumptions, dimensional analysis,
 limiting cases incl. ones that could falsify, numerical agreement at 42 points with
 logged seeds and near-singular configurations). Verification status is tagged
 **[V✓]** per equation. Convention throughout: time dependence `exp(+iωt)`,
@@ -38,7 +38,7 @@ logged seeds and near-singular configurations). Verification status is tagged
 
 ---
 
-## 0. Preliminaries — the master object
+## 0. Preliminaries: the master object
 
 **Symbols.** `M*(ω)` complex modulus [Pa]; `M'=Re M*`, `M''=Im M*`; `ε` strain [–];
 `σ` stress [Pa]; `E_st` stored energy density [J m⁻³]; `ΔE_cyc` energy dissipated per
@@ -75,9 +75,9 @@ The numerator is the GENERIC irreversible entropy production × temperature,
 `T[S,S]=⟨∇S, M ∇S⟩`, with conjugate force `∇p` and friction block (mobility)
 `κ/η`; the denominator is the Hamiltonian (reversible) energy. So
 
-    Q⁻¹ = ⟨T[S,S]⟩ / (ω ⟨2 E_stored⟩)                                       (0.5)
+    Q⁻¹ = ⟨T[S,S]⟩ / (ω ⟨2 E_stored⟩),                                      (0.5)
 
-— the ratio of the dissipative-metric contraction to the reversible-metric
+the ratio of the dissipative-metric contraction to the reversible-metric
 contraction on the same harmonic field. **Units:** numerator [Pa s][m s⁻¹]²[m⁻²]⁻¹
 ... `η|w|²/κ` = [Pa s][m²s⁻²]/[m²] = [Pa s⁻¹] = [W m⁻³]; denominator
 `ω·E` = [s⁻¹][J m⁻³] = [W m⁻³]; ratio dimensionless ✓.
@@ -130,7 +130,7 @@ fabric and viscosity).
 
 This is the **narrowest** possible loss peak (a single relaxation time); any
 distribution of `τ` broadens it. A pure Debye in the complex-modulus (Cole–Cole)
-plane is a **semicircle** of diameter `M_U−M_R` — the defining signature of the
+plane is a **semicircle** of diameter `M_U−M_R`, the defining signature of the
 class.
 
 **1.6 Kramers–Kronig / causality.** `M*(ω)−M_U` is the Fourier transform of a
@@ -141,12 +141,12 @@ Hilbert-transform partners:
 
 Verified numerically (Hilbert reconstruction of `M'` from `M''` to `1.7×10⁻³`,
 `squirt_equivalence.py`). Any **positive-weighted sum** of Debye terms inherits
-(1.7) automatically — this is why every mechanism in the catalog is
+(1.7) automatically; this is why every mechanism in the catalog is
 KK-consistent / GENERIC-admissible by construction.
 
 ---
 
-## 2. Penny-shaped crack squirt kernel (Gurevich-type) — derived from scratch
+## 2. Penny-shaped crack squirt kernel (Gurevich-type), derived from scratch
 
 **Symbols.** `p(r,t)` crack pore pressure [Pa]; `a` crack radius [m]; `D_c` in-crack
 hydraulic diffusivity [m² s⁻¹]; `S(t)=S₀e^{iωt}` wave-induced volumetric source
@@ -177,23 +177,23 @@ identity** (from `d/dz[z I₁(z)] = z I₀(z)`):
 
 so `(2/a²)·(a/γ)I₁(γa)/I₀(γa) = 2I₁(γa)/(γa I₀(γa))`. Therefore
 
-    ⟨p̂⟩ = (S₀/iω)[1 − Φ(ω)],   Φ(ω) = 2I₁(γa)/(γa I₀(γa)),  γa=√(iω/ω_c').  (2.5)
+    ⟨p̂⟩ = (S₀/iω)[1 − Υ(ω)],   Υ(ω) = 2I₁(γa)/(γa I₀(γa)),  γa=√(iω/ω_c').  (2.5)
 
-**2.5 Limits of the kernel** (`Φ` = normalized drained pressure relief):
-- `γa→0`: `I₁(z)≈z/2`, `I₀≈1` ⇒ `Φ→2(γa/2)/(γa)=1` **[V✓]** (low-f, fully drained,
+**2.5 Limits of the kernel** (`Υ` = normalized drained pressure relief):
+- `γa→0`: `I₁(z)≈z/2`, `I₀≈1` ⇒ `Υ→2(γa/2)/(γa)=1` **[V✓]** (low-f, fully drained,
   relaxed → soft crack).
-- `γa→∞`: `I₁(z)/I₀(z)→1` **[V✓]** ⇒ `Φ≈2/(γa)→0` (high-f, undrained, stiff crack).
+- `γa→∞`: `I₁(z)/I₀(z)→1` **[V✓]** ⇒ `Υ≈2/(γa)→0` (high-f, undrained, stiff crack).
 
 **2.6 Modified-frame compliance.** The crack stiffening interpolates the relaxed and
-unrelaxed compliances through `Φ`:
+unrelaxed compliances through `Υ`:
 
-    1/M*(ω) = 1/M_U + (1/M_R − 1/M_U) · Φ(ω).                               (2.6)
+    1/M*(ω) = 1/M_U + (1/M_R − 1/M_U) · Υ(ω).                               (2.6)
 
 *Physical reading.* A single penny crack is itself a **spectrum** of radial-diffusion
-eigenmodes, so (2.6) is a mild superposition of Debye terms — slightly broader than
+eigenmodes, so (2.6) is a mild superposition of Debye terms, slightly broader than
 one Zener (verified: FWHM 1.47 vs 1.14 decades) and the first step toward the
 distributed model of §3. **Dimensional check:** `γa=√(iω/ω_c')` dimensionless ✓;
-`Φ` dimensionless ✓; (2.6) in [Pa⁻¹] ✓.
+`Υ` dimensionless ✓; (2.6) in [Pa⁻¹] ✓.
 
 ---
 
@@ -213,16 +213,16 @@ population of aspect ratio `α` is a Debye element in compliance with weight `g(
 identically, isolating the effect of spectral width.
 
 **3.3 The relaxation-time spectrum.** With a log-normal `g` in `log₁₀α` of width
-`σ_logα`, and `τ∝α⁻³` (§4), the loss band spans `≈3σ_logα` decades at ±1σ —
-verified ordering Zener (1.14) < penny (1.47) < distributed (3.32 decades). A
+`σ_logα`, and `τ∝α⁻³` (§4), the loss band spans `≈3σ_logα` decades at ±1σ;
+the verified ordering is Zener (1.14) < penny (1.47) < distributed (3.32 decades). A
 **power-law** `g(α)∝α^{−p}` collapses (3.1) into a single **fractional** element
 (§10).
 
 ---
 
-## 4. Squirt characteristic frequency — the exponent is a derived storativity crossover
+## 4. Squirt characteristic frequency: the exponent is a derived storativity crossover
 
-The squirt corner is often quoted as `f_c ~ α³K/η`, with the exponent "3 or 2,
+The squirt corner frequency is often quoted as `f_c ~ α³K/η`, with the exponent "3 or 2,
 topology-dependent." That ambiguity dissolves once the storage term is written
 out: the exponent is a *derived function of `α`*, fixed by which of two storage
 mechanisms dominates. Only an O(1) prefactor is genuinely model-dependent (pinned
@@ -239,14 +239,14 @@ ways:
     β = β_fluid + β_elastic = 1/K_f + c_e/(E'α).                            (4.1)
 
 - *Fluid compressibility* `β_fluid = 1/K_f`, **independent of α**.
-- *Elastic crack opening* — a penny crack pries its faces apart. Sneddon's solution
+- *Elastic crack opening*: a penny crack pries its faces apart. Sneddon's solution
   gives opening volume `ΔV=(16/3)a³p/E'`, so per unit crack volume `V_c∝αa³` the
   storativity is `β_elastic = c_e/(E'α)`, which **diverges as α→0** (thin cracks are
   extraordinarily compliant to opening). `c_e` is O(1), set by the aperture/volume
-  convention (e.g. `4/π`, `8/3π`, `16/3π` for spheroid vs slot bookkeeping) — this is
+  convention (e.g. `4/π`, `8/3π`, `16/3π` for spheroid vs slot bookkeeping); this is
   the only quantity the analytics leave free.
 
-**4.2 The corner.** The squirt corner is the radial pressure-diffusion frequency
+**4.2 The corner frequency.** The squirt corner frequency is the radial pressure-diffusion frequency
 `ω_c=D_c/a²`, with `D_c=k_c/(ηβ)` and the **cubic (lubrication) law** fixing the
 crack-channel permeability `k_c ≈ α²a²/12` (permeability ∝ aperture²). Hence
 
@@ -276,7 +276,7 @@ equality crossover
 
     α_c = c_e K_f/E'  (where β_fluid=β_elastic).                            (4.5) [V✓]
 
-For melt (`K_f≈15`, `E'≈120` GPa, `c_e=O(1)`), `α_c ~ 0.05–0.2` — so the
+For melt (`K_f≈15`, `E'≈120` GPa, `c_e=O(1)`), `α_c ~ 0.05–0.2`, so the
 **seismically relevant thin films (α~10⁻³) sit firmly in the exponent-3 regime**;
 only near-equant geometry (α≳0.1) approaches exponent 2.
 
@@ -296,7 +296,7 @@ the rim drainage conductance). Both are pinned by the axisymmetric poroelastic
 lubrication solver `squirt_fem_solver.py`: solving the radial pressure-diffusion field
 with the exact Sneddon compliance and a variable rim conductance, the solver returns
 `ω_c(α)` with the crossover and recovers `n→3` in the thin limit, while the prefactor
-shifts smoothly with connection conductance (the quantified topology dependence) — the
+shifts smoothly with connection conductance (the quantified topology dependence); the
 thin-crack **exponent stays 3 regardless**, because the crack-opening compliance
 `∝1/α` always dominates the storativity contrast for thin cracks.
 
@@ -325,7 +325,7 @@ Magnitude and dissipative (real) part:
 and `M*(ω)` is the Zener (1.1) evaluated with this complex `τ(ω)` (nested two-
 relaxation structure).
 
-**5.3 Timescale separation.** Squirt corner `ω_c=α³K_s/η₀`; melt corner
+**5.3 Timescale separation.** Squirt corner frequency `ω_c=α³K_s/η₀`; melt corner frequency
 `ω_M=G_∞/η₀`. Their ratio is independent of viscosity:
 
     ω_c/ω_M = α³ K_s/G_∞.                                                   (5.4) [V✓]
@@ -346,7 +346,7 @@ viscoelastic composite. This is a constitutive-class change, not a perturbation.
 
 ---
 
-## 6. Quasi-static Biot poroelasticity — mesoscopic WIFF (full derivation)
+## 6. Quasi-static Biot poroelasticity: mesoscopic WIFF (full derivation)
 
 **Symbols (1-D uniaxial strain).** `u(x,t)` displacement [m]; `ε=∂u/∂x` strain [–];
 `σ` total stress [Pa]; `p` pore pressure [Pa]; `ζ` increment of fluid content [–];
@@ -358,8 +358,8 @@ permeability [m²]; `η` fluid viscosity [Pa s]; `S` storage [Pa⁻¹].
 
     σ = H ε − α_B p,        ζ = α_B ε + p/M,        q = −(κ/η) ∂p/∂x.        (6.1)
 
-**6.2 Balance laws.** Quasi-static momentum (no inertia — justified: melt Biot
-corner ~GHz, §catalog M7/M14), no body force:
+**6.2 Balance laws.** Quasi-static momentum (no inertia, justified because the melt Biot
+corner frequency is ~GHz, §catalog M7/M14), no body force:
 
     ∂σ/∂x = 0  ⇒  σ = σ̄  (uniform across layers).                          (6.2)
 
@@ -423,9 +423,9 @@ LHS `[Pa s][m²]⁻¹[m s⁻¹]²` = [W m⁻³]; RHS `[s⁻¹][Pa]` = [W m⁻³]
 **6.9 Semi-analytic layered solution.** In each layer the general solution of (6.5)
 is `p_i(x)=p_{p,i}+A_i cosh(k_i x)+B_i sinh(k_i x)`. Four constants `(A₁,B₁,A₂,B₂)`
 fixed by continuity of `p` and `q=−(κ/η)p'` at the interface and periodicity over the
-cell — a 4×4 linear system per `ω`. **Conditioning caveat:** the `sinh` coefficients
+cell: a 4×4 linear system per `ω`. **Conditioning caveat:** the `sinh` coefficients
 become undetermined as `k→0` (low-`ω`, rows degenerate to rank 2) and `cosh` overflows
-as `k→∞` (high-`ω`); the system is well-posed only near the corner. The closed-form
+as `k→∞` (high-`ω`); the system is well-posed only near the corner frequency. The closed-form
 limits (6.9)–(6.10) plus the energy identity (6.11) therefore carry the verification,
 not the 4×4 across all `ω`.
 
@@ -443,7 +443,7 @@ digits.
 
 ---
 
-## 7. Extended Burgers model — the shear channel
+## 7. Extended Burgers model: shear deformation
 
 **Symbols.** `J(t)` shear creep compliance [Pa⁻¹]; `J_U=1/G_U` unrelaxed compliance;
 `Δ_B` anelastic relaxation strength [–]; `D(τ)` normalized anelastic relaxation-time
@@ -482,7 +482,7 @@ Splitting into storage and loss (`1/(1+iωτ)=(1−iωτ)/(1+ω²τ²)`):
 - `ω→0` (geodetic/tidal): the Maxwell term dominates, `J''→J_U/(ωτ_M)`, giving the
   **viscous tail** `Q_μ⁻¹ → 1/[(1+Δ_B)ωτ_M] ∝ ω⁻¹` (`d ln J''/d ln ω = −1`)
   **[V✓]**. This is the tidal/strainmeter regime; present only where `τ_M` is small
-  enough (hot/weak) that the corner has climbed into the band.
+  enough (hot/weak) that the Maxwell corner frequency has climbed into the band.
 
 **7.6 Tidal phase lag (geodetic observable).** The strain response lags stress by
 
@@ -493,24 +493,25 @@ J''` in [Pa⁻¹] ✓; `Q_μ⁻¹`, `δ` dimensionless ✓.
 
 ---
 
-## 8. The friction-matrix / GENERIC structure (channel sum)
+## 8. The friction-matrix / GENERIC structure (sum over mechanisms)
 
-**8.1 Convex dissipation potential.** The total dissipation is a block sum over
+**8.1 Convex dissipation potential.** The total dissipation potential Φ is a block sum over
 fluxes (each block positive semi-definite ⇒ GSM-admissible by construction):
 
-    Φ* = ½ η w·κ⁻¹·w  +  (1/2η)|σ^dev_melt|²  +  Σ_k ½(H_k/τ_k)ξ_k²
+    Φ  = ½ η w·κ⁻¹·w  +  (1/2η)|σ^dev_melt|²  +  Σ_k ½(H_k/τ_k)ξ_k²
          + ½ q·Λ⁻¹·q  +  ½ Ḟ_fab:B:Ḟ_fab,                                   (8.1)
 
 i.e. (a) Darcy/WIFF, (b) melt Maxwell, (c) squirt/anelastic SLS spectrum, (d)
 thermal, (e) fabric evolution, with Onsager-symmetric off-diagonals (a)↔(d) and
-(a)↔(e).
+(a)↔(e). Block (b) is written in its dual (force) form through the melt deviatoric
+stress; its rate form is `½ η |ε̇^dev_melt|²`, the Legendre transform of `(1/2η)|σ^dev_melt|²`.
 
-**8.2 Energy-weighted sum rule.** Because (0.5) weights each channel by the cycle
+**8.2 Energy-weighted sum rule.** Because (0.5) weights each mechanism by the cycle
 energy it stores,
 
-    Q⁻¹_tot(ω) = Σ_α (E_α(ω)/E_tot(ω)) Q⁻¹_α(ω)                            (8.2)
+    Q⁻¹_tot(ω) = Σ_α (E_α(ω)/E_tot(ω)) Q⁻¹_α(ω),                           (8.2)
 
-— **not** a naive sum of peaks. **8.3 Causality.** Each block is a positive sum of
+**not** a naive sum of peaks. **8.3 Causality.** Each block is a positive sum of
 Debye terms (or the viscous limit), each the Fourier transform of a causal kernel, so
 `Q⁻¹_tot` satisfies the Kramers–Kronig relations (1.7) automatically.
 
@@ -565,11 +566,11 @@ mechanisms collapse into (parameter map in `MECHANISMS_catalog.md` §4).
 
 ## 11. Verification log
 
-`verify_derivations.py` — SymPy, **30/30 PASS**. Battery applied to each tagged
-equation: forward symbolic equality `simplify(LHS−RHS)=0`; assumption ledger (all
+`verify_derivations.py` (SymPy): **30/30 PASS**. Battery applied to each tagged
+equation: forward symbolic equality `simplify(LHS−RHS)=0`; list of assumptions (all
 moduli positive, `exp(+iωt)`, nothing injected mid-derivation); dimensional analysis
-(separate check); limiting cases including ones that could falsify (e.g. `Φ→0` as
-well as `Φ→1`; `H_R≤H_U`); numerical agreement via `lambdify` at 42 points with
+(separate check); limiting cases including ones that could falsify (e.g. `Υ→0` as
+well as `Υ→1`; `H_R≤H_U`); numerical agreement via `lambdify` at 42 points with
 logged seeds (20260627, 424242) and near-singular configurations (`x→0,∞`),
 max relative residual `2.4×10⁻¹⁶`.
 
@@ -577,7 +578,7 @@ max relative residual `2.4×10⁻¹⁶`.
 |---|---|---|
 | 0.2,0.3,6.11 | dissipation = ½ω Im(M*)|ε̄|²; `Q⁻¹=M''/M'`; energy identity | PASS |
 | 1.2–1.6 | Zener `M',M'',Q⁻¹`; peak `x*=√(M_R/M_U)`, height, FWHM=2log₁₀(2+√3) | PASS |
-| 2.4–2.5 | Bessel integral; `Φ→1,0` limits | PASS |
+| 2.4–2.5 | Bessel integral; `Υ→1,0` limits | PASS |
 | 6.6,6.7,6.10 | `p_p`, `H_u=H+Mα_B²`, `H_R` closed form; `H_R≤H_U` | PASS |
 | 5.1,5.2,5.4 | `η*=η₀/(1+iωτ_M)`, `|η*|²`, `ω_c/ω_M=α³K_s/G_∞` | PASS |
 | 7.4,7.5 | EBM normalization; `G_R=G_U/(1+Δ_B)`; viscous slope −1; `G→G_U` | PASS |
@@ -585,7 +586,7 @@ max relative residual `2.4×10⁻¹⁶`.
 
 **Reference status:** all literature loci are memory-tagged (network unavailable this
 session) and listed in `MECHANISMS_catalog.md` §10; verify before manuscript use. The
-derivations here are first-principles and reference-independent — the verification
+derivations here are first-principles and reference-independent; the verification
 artifact (`verify_derivations.py`) ships with them.
 
 **Not yet Stage-2 escalated:** equations destined for an abstract/central-result claim
@@ -602,20 +603,20 @@ A single organizing distinction governs this entire framework and should be stat
 plainly in any paper built on it. **The spectral structure is rigorous; the absolute
 magnitudes are a calibrated closure.** "Spectral structure" means the corner
 frequencies `ω_c(α)` and their exponent crossover (§4), the Debye/Zener kernels and
-their Kramers–Kronig consistency (§1, §6), the channel decomposition into bulk and
-shear (§8), and the band-pass character of attenuation in `(φ,α)` and frequency —
+their Kramers–Kronig consistency (§1, §6), the decomposition into bulk and shear
+responses (§8), and the band-pass character of attenuation in `(φ,α)` and frequency;
 these follow from first principles and are verified (`verify_derivations.py`,
 `squirt_fem_solver.py`). "Magnitudes" means the relaxed and unrelaxed moduli
 `K_R,K_U,G_R,G_U`, which require an effective-medium closure whose accuracy degrades
 in exactly the regime (thin films at finite melt fraction) where the seismic signal is
 strongest. Conclusions that rest on *where* features sit in frequency or geometry are
-robust; conclusions that rest on the *amplitude* of a velocity or `Q` anomaly inherit
+reliable; conclusions that rest on the *amplitude* of a velocity or `Q` anomaly inherit
 the closure uncertainty and should be calibrated against laboratory or anchored
 field data. The twelve specific assumptions below are organized by which side of this
 line they fall on.
 
 **12.1 Mean-field elastic closure (local Sneddon compliance).** The squirt corner
-(§4) and the operator's unrelaxed moduli treat each crack's opening as responding to
+frequency (§4) and the operator's unrelaxed moduli treat each crack's opening as responding to
 the *local* fluid pressure through the crack's mean compliance (Sneddon), rather than
 to the full nonlocal penny-crack opening kernel `w(r)=(4/πE')∫…p(s)…` (the double-Abel
 operator). This is the standard squirt assumption (Mavko & Nur 1975; O'Connell &
@@ -630,7 +631,7 @@ elastic storage, which is insensitive to the internal mode shape. The full nonlo
 solve would refine `ν*` by a factor of order unity and is the natural Stage-2
 refinement; it is not required for any statement about `ω_c∝α^n` or the crossover.
 
-**12.2 Effective-medium closure for the magnitudes — two regimes, now implemented.**
+**12.2 Effective-medium closure for the magnitudes: two regimes, now implemented.**
 The modulus magnitudes require an effective-medium closure, and a *single* closure
 cannot span the `(φ,α)` plane because two genuinely different microstructures live
 there. **(i) Dilute crack regime.** For non-interacting cracks the bulk increment is
@@ -639,12 +640,12 @@ Sneddon-derived and coincides exactly with Walsh (1965),
 O'Connell–Budiansky (1974) form `(32/45)((1−ν)(5−ν)/(2−ν))ε`. This is accurate only for
 crack density `ε≲0.1`. Because `ε=3φ/(4πα)` grows as `1/α`, the seismically interesting
 thin-film regime (`α∼10⁻³`, `φ≳1%`) has `ε≫1`, where the dilute estimate collapses the
-shear modulus toward zero (the HS lower bound) — physically wrong, since a connected
+shear modulus toward zero (the HS lower bound), which is physically wrong, since a connected
 solid skeleton at a few percent melt retains most of its shear strength. **(ii)
 Texturally-equilibrated regime (Takei contiguity).** For melt distributed as an
 equilibrium wetted network (films on faces, tubes along edges, set by the dihedral
-angle), the controlling variable is the contiguity `χ(φ)` — the grain–grain contact
-fraction — not an aspect ratio. The skeleton moduli are then **linear in `φ`** at small
+angle), the controlling variable is the contiguity `χ(φ)` (the grain–grain contact
+fraction), not an aspect ratio. The skeleton moduli are then **linear in `φ`** at small
 `φ` with no `1/α` blow-up, and shear softens faster than bulk (raising `V_P/V_S`),
 which is Takei's central diagnostic (Takei 1998, 2002; contiguity vs `φ` after von
 Bargen & Waff 1986).
@@ -660,12 +661,12 @@ crack-only closure does not, and that nothing is non-finite or negative.
 *Honest flags on the contiguity closure.* The contiguity-vs-melt-fraction relation
 `χ(φ,θ)=(1−φ)^{m(θ)}` and the modulus map `K_sk/K_s=χ^{a_K}`, `G_sk/G_s=χ^{a_G}` are
 **Takei-consistent parametrizations of the correct structure, not Takei's tabulated
-polynomials** — the steepness `m(θ)` and exponents `a_K,a_G` are flagged in the code and
+polynomials**: the steepness `m(θ)` and exponents `a_K,a_G` are flagged in the code and
 should be replaced with the verified Takei (2002) functions and a von Bargen–Waff
 contiguity table for quantitative magnitudes. What is rigorous and not parametrized: the
 HS bounds (exact), the linear-in-`φ` (non-singular) character of the equilibrium regime,
 and the requirement that any physical closure lie within the bounds. *Consequence:* the
-ridge *location* `ω_c(α)=2πf` and the qualitative `(φ,α)` structure are robust; absolute
+ridge *location* `ω_c(α)=2πf` and the qualitative `(φ,α)` structure are reliable; absolute
 `V_P/V_S` and `Q` *amplitudes* carry the closure-coefficient uncertainty, bracketed by
 the HS rails.
 
@@ -682,7 +683,7 @@ non-percolating (isolated melt); crack interactions *soften*, ordering `SC ≤ D
 and SC *percolates* (loses rigidity) at a finite `ε_c`. The result that matters physically
 is not a magnitude correction but a **regime delimitation**: for thin films the crack
 density `ε=3φ/(4πα)` exceeds the percolation threshold at sub-percent melt (`α=10⁻³` gives
-`ε≈2.4` at `φ=1%`), so a *crack network would have no shear rigidity* — yet observed
+`ε≈2.4` at `φ=1%`), so a *crack network would have no shear rigidity*, yet observed
 partial melt at these fractions transmits `S`-waves. Therefore the seismically relevant
 geometry cannot be cracks; it must be the texturally-equilibrated wetted network, which
 the Takei contiguity closure (sub-percolation-stiff, `G≈76` GPa where the crack SC gives
@@ -690,7 +691,7 @@ zero) represents. DEM and SC thus *bracket melt connectivity* for the crack micr
 and *bound where that microstructure can apply at all*; the contiguity closure carries the
 equilibrium regime. (Flag: the SC variant implemented is the linear effective-field form,
 which loses rigidity near `ε_c≈0.36`; the canonical O–B coupled scheme percolates at
-`ε_c=9/16≈0.56` with `ν̄→0` — the exact threshold is SC-variant-dependent and should be
+`ε_c=9/16≈0.56` with `ν̄→0`; the exact threshold is SC-variant-dependent and should be
 taken from O'Connell & Budiansky 1976 for quantitative use. The DEM and the dilute-limit
 and HS checks are not variant-dependent.)
 
@@ -703,11 +704,11 @@ three-dimensional. The exponent-3 (thin-film) regime, which is the seismic targe
 where the cubic law is most accurate. This asymmetry should be stated: the model is
 most trustworthy exactly where it matters.
 
-**12.4 Single relaxation time per channel vs an aspect-ratio distribution.** The
-operator uses one corner `ω_c(α)` per channel (the minimal effective spectral
+**12.4 Single relaxation time per mechanism vs an aspect-ratio distribution.** The
+operator uses one corner frequency `ω_c(α)` per mechanism (the minimal effective spectral
 operator). Real rocks contain a *distribution* of aspect ratios, which broadens each
 Debye peak into a Cole–Cole/Havriliak–Negami band (§3, §10). *Justification:* the
-minimal operator is the correct first object — it bounds the loss with the fewest
+minimal operator is the correct first object: it bounds the loss with the fewest
 parameters and the crossover is handled analytically by integrating `ω_c(α)` over the
 spectrum `c(α)` (eq. 4.6). *Consequence:* predicted `Q⁻¹` peaks are sharper (higher and
 narrower) than observed; for inversion against broadband data the distributed kernel
@@ -719,7 +720,7 @@ Mavko–Jizba (1991) two-frame construction (relaxed = saturated dry frame; unre
 saturated wet-stiffened frame). Gassmann assumes a fully connected pore space, a single
 homogeneous solid mineralogy, low frequency (global pressure equilibration), and **no
 chemical or wetting interaction between fluid and solid**. *Scope:* silicate melt can
-violate the last assumption — it wets grain boundaries, has a contiguity-dependent
+violate the last assumption: it wets grain boundaries, has a contiguity-dependent
 geometry (Takei & Holtzman 2009), and is chemically reactive with the host. Where melt
 geometry is contiguity-controlled rather than crack-controlled, the Takei (2002)
 poroelastic moduli are the appropriate relaxed-state closure and should be substituted
@@ -728,8 +729,8 @@ unchanged.
 
 **12.6 Anisotropy from oriented melt (now analyzed: `fabric_anisotropy.py`).** The
 operator proper is the isotropic orientation average. Partial melt under deformation,
-however, develops a melt-preferred orientation (MPO) — aligned films/bands at a
-characteristic angle to the shear plane (Holtzman et al. 2003; Takei & Holtzman 2009) —
+however, develops a melt-preferred orientation (MPO), aligned films/bands at a
+characteristic angle to the shear plane (Holtzman et al. 2003; Takei & Holtzman 2009),
 which makes the aggregate anisotropic. `fabric_anisotropy.py` adds this as a transversely-
 isotropic (VTI) extension: a fraction `ζ` of the melt occupies aligned cracks (normal =
 symmetry axis), contributing excess normal `Z_N` and tangential `Z_T` compliances in the
@@ -742,15 +743,15 @@ by 6×6 inversion. Three results, verified (9/9):
 monotonically with `ζ`, reaching `ε≈0.28` (28% P-anisotropy) and ~10% shear splitting at
 strong alignment for a dilute-valid case (`φ`=1%, `α`=2×10⁻², `ε`≈0.12).
 
-(ii) **The melt makes the anisotropy frequency-dependent, and the squirt corner is the
-crossover.** This is the key physics. Melt suppresses the *normal* compliance only —
+(ii) **The melt makes the anisotropy frequency-dependent, and the squirt corner frequency is the
+crossover.** This is the key physics. Melt suppresses the *normal* compliance only:
 `Z_N→Z_N/(1+W)` when undrained (the fluid resists crack opening), while the *tangential*
 `Z_T` is fluid-independent (melt carries no shear). Hence the **P-anisotropy relaxes
 across `ω_c(α)`** (≈24%→4% in the example) while the **shear splitting persists
 unchanged**. Below `ω_c` the medium is both P- and S-anisotropic; above `ω_c` it is
-shear-split-dominated. Whether the seismic band sees one regime or the other is set by
-where `ω_c(α)` (geometry, viscosity) falls relative to the band — a direct,
-mechanism-grounded diagnostic linking the fabric to the same corner derived in §4.
+shear-split-dominated. Which of the two regimes the seismic band samples is set by
+where `ω_c(α)` (geometry, viscosity) falls relative to the band, a direct,
+mechanism-grounded diagnostic linking the fabric to the same corner frequency derived in §4.
 
 (iii) **What is rigorous vs flagged.** Rigorous and not parametrized: the VTI Christoffel
 velocities and Thomsen parameters, the 6×6 inversion, `Z_N` (Sneddon-derived), and the
@@ -771,7 +772,7 @@ the linear operator remains valid for the *modulus* response but not for any lar
 amplitude transport. This bounds the geodetic end of the stated `10⁻⁸–10⁶` Hz range.
 
 **12.8 Melt viscosity and its temperature/composition/volatile dependence.** The corner
-scales as `ω_c∝1/η`, so it is **the single most sensitive input**. Melt viscosity spans
+frequency scales as `ω_c∝1/η`, so it is **the single most sensitive input**. Melt viscosity spans
 orders of magnitude with temperature, composition, and especially dissolved water and
 crystallinity (Giordano, Russell & Dingwell 2008). A factor-of-ten error in `η`
 translates directly into a decade shift of the entire attenuation band in frequency.
@@ -783,18 +784,18 @@ constrained, the band position becomes a direct geometry (`α`) estimator.
 **12.9 Frequency range and excluded physics.** The operator is quasi-static: it
 includes grain-scale squirt (§2, §4), mesoscopic wave-induced flow (§6), and a sub-
 solidus background band (§7), over `≈10⁻⁸–10⁶` Hz. **Excluded:** Biot global flow,
-whose corner sits near `ω_Biot=φη/(κρ_f)` in the MHz–GHz range for these parameters and
+whose corner frequency sits near `ω_Biot=φη/(κρ_f)` in the MHz–GHz range for these parameters and
 is therefore above the seismic band (Biot 1956; Johnson, Koplik & Dashen 1987); and all
 inertial/scattering effects (the wavelength is assumed `≫` the heterogeneity scale, so
 this is an effective-medium, not a scattering, theory). Using the operator near or above
-the Biot corner, or in strongly heterogeneous media where scattering `Q` competes with
+the Biot corner frequency, or in strongly heterogeneous media where scattering `Q` competes with
 intrinsic `Q`, is out of scope.
 
 **12.10 Mechanism completeness.** The operator sums squirt + WIFF + a shear background.
 It does **not** include dislocation/grain-boundary anelasticity beyond the parameterized
 background, premelting/near-solidus relaxation (Yamauchi & Takei 2016), thermal
 pressurization, or melting/freezing latent-heat effects, unless those modes are added
-explicitly as further Debye/Andrade terms in the channel sum (§8). The architecture is
+explicitly as further Debye/Andrade terms in the sum over mechanisms (§8). The architecture is
 additive by construction, so each is a documented insertion rather than a
 reformulation; but their omission means the present `Q` floor is a *lower bound* on
 total intrinsic attenuation near the solidus.
@@ -802,7 +803,7 @@ total intrinsic attenuation near the solidus.
 **12.11 Density and the velocity mapping.** Bulk density uses simple volume mixing
 `ρ=(1−φ)ρ_s+φρ_f`; thermal expansion and compositional density variation of the melt
 are not separately modeled. Because velocities go as `√(M/ρ)`, a few-percent density
-error maps to a `∼1%` velocity error — small relative to the modulus-closure
+error maps to a `∼1%` velocity error, small relative to the modulus-closure
 uncertainty (§12.2) but worth stating. Phase velocities are computed exactly from the
 complex moduli (`V=1/Re√(ρ/M*)`), not via the small-`Q` approximation, so the velocity–
 attenuation coupling is internally consistent.
@@ -817,7 +818,7 @@ to break (bulk loss from squirt drives `Q_P⁻¹/Q_S⁻¹` above the shear-only 
 `(4/3)(V_S/V_P)²`, panel d). The operator provides the forward map and the discriminant;
 the inverse problem and its resolution analysis are a distinct undertaking.
 
-**Net.** Use the framework for what is rigorous in it — the location and frequency
+**Net.** Use the framework for what is rigorous in it: the location and frequency
 structure of velocity dispersion and attenuation, the exponent crossover, the
 KK-consistent coupling between `V` and `Q`, and the bulk-loss melt discriminant.
 Calibrate, bound, or replace the magnitude closure (§12.2, §12.5) before quoting

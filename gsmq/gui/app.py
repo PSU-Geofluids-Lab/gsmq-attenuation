@@ -4,7 +4,7 @@ gsmq GUI: forward models and data fits for attenuation and transient rheology fr
 Run with `gsmq-gui` (after `pip install -e ".[gui]"`) or `streamlit run gsmq/gui/app.py` from the repository root.
 
 Tabs
-  1 Forward model           pick a model, set its parameters, read out Q^-1(f), M'(f), G(t), J(t), the spectrum,
+  1 Forward model           pick a model, set its parameters, compute Q^-1(f), M'(f), G(t), J(t), the spectrum,
                             stress-strain loops and the potentials (K, H, B, C_u).
   2 Fit a stress-strain record   time series under strain or stress control -> admissible GSM (gsmq.fit, NNLS):
                             absolute moduli, Q^-1(f) and creep predicted from the record, with the window the
@@ -90,14 +90,14 @@ def show_potentials(model, absolute):
     with c1:
         st.markdown("*Generalized Maxwell (Wiechert): αₙ is the viscous strain of arm n*")
         st.latex(r"\Psi=\tfrac12 C_r\varepsilon^2+\tfrac12\sum_n\Delta_n(\varepsilon-\alpha_n)^2,\quad "
-                 r"\mathcal D=\tfrac12\sum_n\Delta_n\tau_n\,\dot\alpha_n^2")
+                 r"\Phi=\tfrac12\sum_n\Delta_n\tau_n\,\dot\alpha_n^2")
         st.caption(f"C_u = {_fmt(model.C_u / u, uname)},  C_r = {_fmt(model.C_relax / u, uname)},  "
                    f"{len(w['tau'])} arms")
         st.dataframe(dfw, hide_index=True, height=240)
     with c2:
         st.markdown("*Generalized Burgers chain: βₖ is the strain of Kelvin element k*")
         st.latex(r"\Psi=\tfrac12 G_U\Big(\varepsilon-\sum_k\beta_k\Big)^2+\tfrac12\sum_k k_k\beta_k^2,\quad "
-                 r"\mathcal D=\tfrac12\sum_k\eta_k\dot\beta_k^2\,[+\tfrac12\eta_{ss}\dot b^2]")
+                 r"\Phi=\tfrac12\sum_k\eta_k\dot\beta_k^2\,[+\tfrac12\eta_{ss}\dot b^2]")
         st.caption(f"G_U = {_fmt(model.C_u / u, uname)},  steady viscosity η_ss = "
                    f"{_fmt(b['eta_ss'] / u, uname + '·s')},  {len(b['tau_ret'])} Kelvin elements")
         st.dataframe(dfb, hide_index=True, height=240)
@@ -282,9 +282,9 @@ def show_fit_results(res, truth, prefix, n_boot, data_plot):
 
 # ================================================================================================ page
 st.title("Attenuation and transient rheology from two potentials")
-st.caption("A material is two convex functions, a free energy Ψ and a dissipation potential 𝒟. Their Hessians give "
+st.caption("A material is two convex functions, a free energy Ψ and a dissipation potential Φ. Their Hessians give "
            "one relaxation spectrum, and Q⁻¹(f), dispersion, relaxation, creep and stress–strain loops are exact "
-           "read-outs of it. This app runs the forward model and fits the potentials to data. Package: gsmq "
+           "response functions of it. This app runs the forward model and fits the potentials to data. Package: gsmq "
            f"{gsmq.__version__}.")
 
 # ------------------------------------------------------------------------------------------------ 1 forward
@@ -563,15 +563,15 @@ def tab_about():
     st.markdown("### Two potentials, one spectrum")
     st.latex(r"\Psi=\tfrac12C_u\varepsilon^2+\varepsilon\,\mathbf B^{\mathsf T}\boldsymbol\alpha+"
              r"\tfrac12\boldsymbol\alpha^{\mathsf T}\mathbf K\boldsymbol\alpha,\qquad "
-             r"\mathcal D=\tfrac12\dot{\boldsymbol\alpha}^{\mathsf T}\mathbf H\dot{\boldsymbol\alpha}"
+             r"\Phi=\tfrac12\dot{\boldsymbol\alpha}^{\mathsf T}\mathbf H\dot{\boldsymbol\alpha}"
              r"\quad\Rightarrow\quad \mathbf H\dot{\boldsymbol\alpha}+\mathbf K\boldsymbol\alpha=-\mathbf B\varepsilon")
     st.latex(r"\mathbf K\mathbf v_n=\lambda_n\mathbf H\mathbf v_n,\quad \tau_n=1/\lambda_n,\quad "
              r"\Delta_n=(\mathbf v_n^{\mathsf T}\mathbf B)^2/\lambda_n\ge0,\qquad "
              r"M(\omega)=C_u-\sum_n\frac{\Delta_n}{1+i\omega\tau_n},\quad Q^{-1}=M''/M'")
     st.markdown("### Fitting the potentials to data")
     st.markdown("Every admissible spectrum is a GSM (the Wiechert gauge above writes its potentials explicitly), "
-                "so the fit is for non-negative strengths on a grid of relaxation times. The read-out is linear in "
-                "them for each data type:")
+                "so the fit is for non-negative strengths on a grid of relaxation times. For each data type the "
+                "response function is linear in them:")
     st.latex(r"\text{strain control:}\ \ \sigma(t)=C_r\varepsilon(t)+\sum_n\Delta_n\!\int_0^t e^{-(t-s)/\tau_n}"
              r"\,\mathrm d\varepsilon(s)")
     st.latex(r"\text{stress control:}\ \ \varepsilon(t)=J_U\sigma(t)+\sum_k\delta J_k\!\int_0^t\!\big(1-e^{-(t-s)/\tau_k}"

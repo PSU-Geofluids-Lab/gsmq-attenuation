@@ -1,10 +1,10 @@
 """
-Demo 05 -- Beyond the associative corner: bipotentials and the second law.
+Demo 05. Beyond the associative case: bipotentials and the second law.
 
 Run (from the repository root):  python demos/05_nonassociative.py
 Shows: Armstrong-Frederick kinematic hardening (dissipation >= 0 every step; back stress saturates at
 a/gamma); the separately convex Drucker-Prager bipotential certified numerically (convexity, Fenchel-Young,
-equality on the non-associated flow rule); SCAM and the full-polycrystal dislocation model with D >= 0.
+equality on the non-associated flow rule); SCAM and the full-polycrystal dislocation model with dissipation D >= 0.
 Note: the AF dissipation function here is NOT a separately convex bipotential as written (see
 gsmq.bipotential.af_bipotential); only D >= 0 is claimed for it.
 """
@@ -21,7 +21,7 @@ from gsmq.bipotential import dp_bipotential, check_bipotential
 af = gsmq.ArmstrongFrederick(E=70e3, a=20e3, gamma=80.0, sigma_y=200.0)
 eps = np.concatenate([np.linspace(0, 0.02, 400), np.linspace(0.02, -0.02, 800), np.linspace(-0.02, 0.02, 800)])
 sig, X = af.simulate(eps)
-print(f"ARMSTRONG-FREDERICK: min dD = {af.min_D_inc:.2e} (>= 0), |X|max = {np.abs(X).max():.0f} MPa "
+print(f"ARMSTRONG-FREDERICK: min dD = {af.min_D_inc:.2e} (>= 0), |sigma_b|max = {np.abs(X).max():.0f} MPa "
       f"(a/gamma = {af.X_saturation:.0f}), cumulative D = {af.Dcum:.2f}")
 
 k, a_f, a_g = 10.0, 0.5, 0.2

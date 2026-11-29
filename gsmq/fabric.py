@@ -1,5 +1,5 @@
 """
-gsmq.fabric -- transversely isotropic (VTI) media from aligned penny cracks / melt sills, with the
+gsmq.fabric: transversely isotropic (VTI) media from aligned penny cracks / melt sills, with the
 CORRECT fluid-saturated low-frequency limit (anisotropic Gassmann = Brown & Korringa 1975 with an
 isotropic mineral), and Thomsen parameters.
 

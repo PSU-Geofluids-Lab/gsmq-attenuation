@@ -1,5 +1,5 @@
 """
-Demo 31 -- Bulk relaxation by melting-freezing near the solidus, and by intergranular heat flow.
+Demo 31. Bulk relaxation by melting-freezing near the solidus, and by intergranular heat flow.
 
 Run (from the repository root):  python demos/31_phase_change_and_thermoelastic.py
 Physics: (1) Phase change. A pressure increment moves the solidus by the Clapeyron slope dT_s/dP, so the equilibrium

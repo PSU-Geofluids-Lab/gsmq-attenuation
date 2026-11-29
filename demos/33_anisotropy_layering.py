@@ -1,5 +1,5 @@
 """
-Demo 33 -- Anisotropic attenuation: fine layering of attenuating layers, and aligned cracks.
+Demo 33. Anisotropic attenuation: fine layering of attenuating layers, and aligned cracks.
 
 Run (from the repository root):  python demos/33_anisotropy_layering.py
 Physics: (1) A stack of layers much thinner than the wavelength behaves as a transversely isotropic (VTI) medium,

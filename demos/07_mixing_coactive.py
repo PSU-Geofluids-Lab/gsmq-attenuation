@@ -1,11 +1,11 @@
 """
-Demo 07 — Heterogeneous rocks: co-active mechanisms + multiphase / melt / crack mixing.
+Demo 07. Heterogeneous rocks: co-active mechanisms + multiphase / melt / crack mixing.
 
 Run (from the repository root):  python demos/07_mixing_coactive.py
 Shows: the linear homogenization layer that lifts the single-RVE, single-mineral models to real
-rocks. (a) CO-ACTIVE MECHANISMS -- several deformation mechanisms under one stress: strain rates add,
+rocks. (a) CO-ACTIVE MECHANISMS, several deformation mechanisms under one stress: strain rates add,
 so the compliances add exactly (J''_tot = sum_k J''_k), built as one admissible Burgers chain. (b) MULTIMINERALIC mixing: complex Voigt/Reuss bracket the response and
-Hashin-Shtrikman is the tighter estimate. (c) MELT/CRACK GEOMETRY: phi is not enough -- contiguity
+Hashin-Shtrikman is the tighter estimate. (c) MELT/CRACK GEOMETRY: phi is not enough: contiguity
 (dihedral angle) and crack density set the modulus drop. Linear (seismic-Q) regime throughout.
 """
 import numpy as np
@@ -31,10 +31,10 @@ print(f"  additive loss-compliance check: max |J''_tot - sum_k J''_k| / max J'' 
       f"{np.max(np.abs(total - sum(per))) / np.max(total):.2e}  (exact)")
 qq = co.Qinv(w); loc = np.where((qq[1:-1] > qq[:-2]) & (qq[1:-1] > qq[2:]))[0] + 1
 print(f"  local Q^-1 peaks at f = {', '.join(f'{f[i]:.1e}' for i in loc)} Hz on top of the broadband background")
-print("  (a PARALLEL sum on one C_u -- common strain -- would need sum Delta <= C_u, which the fluid backbone"
+print("  (a PARALLEL sum on one C_u (common strain) would need sum Delta <= C_u, which the fluid backbone"
       " already uses up: mixing.parallel_mechanisms warns)")
 
-# (b) MULTIMINERALIC aggregate -- complex Voigt / Reuss / Hashin-Shtrikman ----------------------
+# (b) MULTIMINERALIC aggregate: complex Voigt / Reuss / Hashin-Shtrikman ----------------------
 ol = gsm.OlivineJF10(T=1600.0, P=3e9, d=5e-3)     # stiff phase
 soft = gsm.StandardLinearSolid(k1=12e9, k2=6e9, eta=1e11)       # weaker/altered phase
 frac = [0.8, 0.2]; Kbulk = [130e9, 25e9]
@@ -49,7 +49,7 @@ print(f"  storage modulus M'  [GPa]:  Reuss {np.real(MR)[i1]/1e9:.1f}  <=  HS- {
 print(f"  Q^-1 spread:  Voigt {mixing.Qinv_of(MV)[i1]:.4f}  ..  Reuss {mixing.Qinv_of(MR)[i1]:.4f}  "
       f"(geometry sets where in the bracket the rock sits)")
 
-# (c) MELT / CRACK GEOMETRY -- phi alone is insufficient ----------------------------------------
+# (c) MELT / CRACK GEOMETRY: phi alone is insufficient ----------------------------------------
 print("\nMELT GEOMETRY (contiguity psi & skeleton modulus G_sk/G_s; lower dihedral angle = more wetting):")
 for phi in (0.01, 0.05, 0.10):
     for th in (10.0, 40.0):
@@ -66,7 +66,7 @@ try:
     labels = ["olivine background", "dislocation peak", "squirt peak"]
     for Mpp, lab in zip(per, labels):
         ax[0].loglog(f, Mpp * 1e9, lw=1.6, ls="--", label=lab)
-    ax[0].loglog(f, total * 1e9, lw=2.6, c="k", label="total (= sum of channels)")
+    ax[0].loglog(f, total * 1e9, lw=2.6, c="k", label="total (= sum of mechanisms)")
     ax[0].set_xlabel("frequency (Hz)"); ax[0].set_ylabel("loss compliance $-J''$ (1/GPa)")
     ax[0].set_title("(a) Co-active mechanisms: loss compliance adds"); ax[0].legend(fontsize=8)
     ax[1].fill_between(f, mixing.Qinv_of(MR), mixing.Qinv_of(MV), color="0.85", label="Voigt-Reuss bracket")

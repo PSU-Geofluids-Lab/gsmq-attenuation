@@ -17,9 +17,9 @@ Exact infinite chain (bounded band + Maxwell), for $c_\mu\phi<0.8$.
 mu = gsmq.MushJF10(phi=0.02, T=1573., P=3e9, d=3e-3)
 mu.Qinv(2*np.pi*np.array([1.0]))
 ```
-![Mush read-outs (with olivine)](../figs/models/olivine_readouts.png)
+![Mush response functions (with olivine)](../figs/models/olivine_readouts.png)
 
-Figure (demo 23), four read-outs of `OlivineJF10` (blue; 1573 K, 3 GPa, 3 mm) and `MushJF10` with $\phi$ = 0.02 at the same conditions (orange). $G_U$ is each model's unrelaxed modulus, so the unrelaxed softening $1/(1-c_\mu\phi)$ cancels from the normalised curves and only the time shift $e^{-\alpha_\phi\phi}$ remains visible. (a) Creep compliance $J(t)G_U$ (dimensionless, log) after a unit stress step, against time $t$ (s, log). (b) Relaxation modulus $G(t)/G_U$ (linear) after a unit strain step. (c) Attenuation $Q^{-1}=M''/M'$ (log) against frequency $f$ (Hz, log). (d) Storage modulus $M'(f)/G_U$ (linear). Solid lines: the GSM route (normal modes of $\mathbf K\mathbf v=\lambda\mathbf H\mathbf v$; creep through the Gibbs dual).
+Figure (demo 23), four response functions of `OlivineJF10` (blue; 1573 K, 3 GPa, 3 mm) and `MushJF10` with $\phi$ = 0.02 at the same conditions (orange). $G_U$ is each model's unrelaxed modulus, so the unrelaxed softening $1/(1-c_\mu\phi)$ cancels from the normalised curves and only the time shift $e^{-\alpha_\phi\phi}$ remains visible. (a) Creep compliance $J(t)G_U$ (dimensionless, log) after a unit stress step, against time $t$ (s, log). (b) Relaxation modulus $G(t)/G_U$ (linear) after a unit strain step. (c) Attenuation $Q^{-1}=M''/M'$ (log) against frequency $f$ (Hz, log). (d) Storage modulus $M'(f)/G_U$ (linear). Solid lines: the GSM solution (normal modes of $\mathbf K\mathbf v=\lambda\mathbf H\mathbf v$; creep through the Gibbs dual).
 
 Demo 23 panel (b) and demo 02 show $Q^{-1}(f)$ for $\phi$ = 0, 0.01 and 0.03.
 

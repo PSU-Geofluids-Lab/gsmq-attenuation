@@ -1,13 +1,13 @@
 """
-Demo 08 — Learned (neural-network) GSM potentials: the data-driven alternative to analytic forms.
+Demo 08. Learned (neural-network) GSM potentials: the data-driven alternative to analytic forms.
 
 Run (from the repository root):  python demos/08_learned_potential.py
 Shows: the GSM forward map does not require an analytic potential (Andrade, Burgers, ...). (a) a
 relaxation spectrum LEARNED from data reproduces a target Q^-1(omega) curve to high accuracy while
 remaining thermodynamically admissible by construction (Delta_n>=0, C_relax>0 => Q^-1>=0); and (b)
-an input-convex neural network (ICNN) maps an external condition (T, melt, ...) to an admissible GSM
--- so a trained network can stand in for the analytic rheology, with admissibility guaranteed for
-ANY weights. This realises the paper's data-driven-learning route (input-convex NNs preserve the
+an input-convex neural network (ICNN) maps an external condition (T, melt, ...) to an admissible GSM,
+so a trained network can stand in for the analytic rheology, with admissibility guaranteed for
+ANY weights. This realises the paper's data-driven-learning approach (input-convex NNs preserve the
 second law); the forward map stays analytic and differentiable in its parameters.
 """
 import numpy as np

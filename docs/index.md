@@ -2,16 +2,18 @@
 
 `gsmq` computes attenuation, dispersion, creep and relaxation from two convex thermodynamic potentials
 (a Generalized Standard Material): a free energy $\Psi(\varepsilon,\boldsymbol\alpha)$ and a dissipation potential
-$\mathcal D(\dot{\boldsymbol\alpha})$, with the relaxation equation $\mathbf H\dot{\boldsymbol\alpha}+\mathbf K\boldsymbol\alpha=-\mathbf B\varepsilon$.
-One package serves both companion papers: Paper 1 (framework, the model library, literature benchmarks, the
-shear channel and olivine thermometry) and Paper 2 (bulk attenuation and the $Q_K/Q_\mu$ partition).
+$\Phi(\dot{\boldsymbol\alpha})$, with the relaxation equation $\mathbf H\dot{\boldsymbol\alpha}+\mathbf K\boldsymbol\alpha=-\mathbf B\varepsilon$.
+One package serves both companion papers: Paper 1 (framework, the model library, literature benchmarks, shear
+deformation and olivine thermometry) and Paper 2 (bulk attenuation in fluid- and melt-bearing rock, and the
+partition of P-wave loss between bulk and shear). Symbols follow [`notation.md`](notation.md): $\Phi$ is the
+dissipation potential and $\mathcal D$ the dissipation rate.
 
 ## Start here
 | Document | What it is |
 |---|---|
 | [`../tutorials/README.md`](../tutorials/README.md) | **Students start here**: six executed notebooks, from two potentials to $Q$, olivine thermometry, nonlinear tangents, the bulk partition and inversion |
 | [`../README.md`](../README.md) | Install, quick start, layout, module map |
-| [`slides/gsmq_concepts.pdf`](slides/gsmq_concepts.pdf) | Slides on the concepts and the method: the two potentials, normal modes, admissibility, read-outs, generalized Burgers chains, fitting and the bulk channel (source and rebuild: [`slides/README.md`](slides/README.md)) |
+| [`slides/gsmq_concepts.pdf`](slides/gsmq_concepts.pdf) | Slides on the concepts and the method: the two potentials, normal modes, admissibility, response functions, generalized Burgers chains, fitting and bulk attenuation (source and rebuild: [`slides/README.md`](slides/README.md)) |
 | [`Q_to_potentials_primer.md`](Q_to_potentials_primer.md) | New-user primer: what $\mathbf K$, $\mathbf H$, $\mathbf B$, $C_u$ mean; $\tau$ vs $f$; how $Q^{-1}(\omega)$ becomes potentials |
 | [`notation.md`](notation.md) | The shared symbol table for both papers and all documentation |
 | [`fitting.md`](fitting.md) | Fitting the two potentials to data (stress--strain records and Q(f)), what each data type identifies, and the GUI (`gsmq-gui`) |
@@ -32,7 +34,7 @@ All analysis the papers depend on lives in `gsmq`; the scripts in `repro/` only 
 figures and write the macros.
 | Module | What it holds | Used by |
 |---|---|---|
-| `gsmq.inversion` | Paper 1 inversion: admissible-spectrum fit with pruning of near-empty modes, exact $C_u$-normalised read-outs ($Q^{-1}(f)$, $G(t)/C_u$, $J(t)C_u$), creep sum-rule check, the $(T,\ln d)$ grid posterior with a log-uniform grain-size prior, ridge slope and prior-limited width, $\ln d$ refinement, coverage statistics | `repro/paper1/fig_synth_inversion.py`, `inversion_identifiability.py`, `inversion_ql6_prem.py`, `thermometry_joint.py`; `gsmq.thermometry.invert_temperature` |
+| `gsmq.inversion` | Paper 1 inversion: admissible-spectrum fit with pruning of near-empty modes, exact $C_u$-normalised response functions ($Q^{-1}(f)$, $G(t)/C_u$, $J(t)C_u$), creep sum-rule check, the $(T,\ln d)$ grid posterior with a log-uniform grain-size prior, ridge slope and prior-limited width, $\ln d$ refinement, coverage statistics | `repro/paper1/fig_synth_inversion.py`, `inversion_identifiability.py`, `inversion_ql6_prem.py`, `thermometry_joint.py`; `gsmq.thermometry.invert_temperature` |
 | `gsmq.fielddata` | Paper 2 field data: NZ-wide 2.3 $Q_P$, $Q_S$ and velocity tables (spread-function convention: small SF = resolved, SF = 6 unconstrained), column permutation test; Butler (2025) digitized spectra, the censored maximum-likelihood fit in $\ln Q^{-1}$ with fitted scatter, residual autocorrelation length, AIC/BIC scaled to $n_\mathrm{eff}$ | `repro/paper2/geothermal_partition.py`, `hawaii_fit.py` |
 | `gsmq.observation` | Exact $Q_P$ partition and its ratio form $Q_K^{-1}/Q_S^{-1}=(Q_S/Q_P-L_S)/L_K$ (`bulk_shear_ratio`, `qs_over_qp_from_ratio`) | Paper 2 Secs 3, 6 |
 | `gsmq.texture.melt_squirt_Qinv` | Fast compliance-form $Q_K^{-1}$, $Q_S^{-1}$ of the texture melt-squirt GSM | `repro/paper2/hawaii_fit.py` |
@@ -42,7 +44,7 @@ figures and write the macros.
 | Document | What it is |
 |---|---|
 | [`Q_to_potentials_primer.md`](Q_to_potentials_primer.md) | From $Q^{-1}$ to potentials, step by step (Paper 1) |
-| [`theory_bulk.md`](theory_bulk.md) | Paper 2 bulk-channel derivations, with the audit errata that override the prototype text |
+| [`theory_bulk.md`](theory_bulk.md) | Paper 2 derivations for bulk (volumetric) deformation, with the audit errata that override the prototype text |
 | [`mechanisms_catalog.md`](mechanisms_catalog.md), [`framework_attenuation.md`](framework_attenuation.md) | Paper 2 framing: mechanism catalogue and attenuation mode map (`figs/attenuation_mode_map.png`) |
 | Paper 1 Supporting Information | Published with Paper 1 (not in this repository): second law to two potentials, normal modes and the Gibbs dual, the model library, power-law spectra and narrow kernels, bipotentials, inversion, sensitivity |
 | [`priors.md`](priors.md) | The physical constraints every result must satisfy, and the tests that enforce them |
