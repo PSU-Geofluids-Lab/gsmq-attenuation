@@ -486,11 +486,11 @@ Exact phase velocity from the complex modulus: V = 1/Re(sqrt(rho/M)).
 
 Anharmonic (unrelaxed) shear velocity sqrt(G_U(T, P)/rho) [m/s]; rho from `density` if not given.
 
-### `def dlnV_dT_decomposition(T, P, d, f, material: 'Callable' = <function _default_material at 0x783054ab8f40>, dT=2.0)`
+### `def dlnV_dT_decomposition(T, P, d, f, material: 'Callable' = <function _default_material>, dT=2.0)`
 
 Returns dict(total, anharmonic, anelastic, anelastic_fraction, Qinv) of dlnV_S/dT [1/K].
 
-### `def lowloss_velocity_correction(T, P, d, f, alpha, material: 'Callable' = <function _default_material at 0x783054ab8f40>)`
+### `def lowloss_velocity_correction(T, P, d, f, alpha, material: 'Callable' = <function _default_material>)`
 
 Compare the exact anelastic velocity reduction ln(V_U/V) with the power-law low-loss form (1/2) cot(alpha pi/2) Q^-1. Returns (exact, lowloss).
 
@@ -508,7 +508,7 @@ Compare the exact anelastic velocity reduction ln(V_U/V) with the power-law low-
        1795., 1800.]), d_grid: 'Sequence[float]' = array([0.001     , 0.00125893, 0.00158489, 0.00199526, 0.00251189,
        0.00316228, 0.00398107, 0.00501187, 0.00630957, 0.00794328,
        0.01      , 0.01258925, 0.01584893, 0.01995262, 0.02511886,
-       0.03162278]), material: 'Callable' = <function _default_material at 0x783054ab8f40>)`
+       0.03162278]), material: 'Callable' = <function _default_material>)`
 
 Grid posterior for T with grain size marginalised (log-uniform prior on d_grid). Data: Vs_obs [m/s] with log-sd sig_lnV and/or Qinv_obs with log-sd sig_lnQ, at frequency f. Returns dict(T_grid, pT, T_mean, T_sd, loglik[d, T]). The posterior is gsmq.inversion.grid_posterior (normalize="marginal"); use it directly for d priors narrower than d_grid or for the ln d marginal.
 
@@ -1080,3 +1080,30 @@ Lag [same unit as f] at which the autocorrelation of the residuals r(f) (uniform
 ### `def information_criteria(m2lnL, k, n, n_eff)`
 
 AIC and BIC with the likelihood scaled to n_eff effective independent points (of n correlated ones): -2 ln L_eff = (n_eff/n) m2lnL; AIC = -2 ln L_eff + 2k, BIC = -2 ln L_eff + k ln n_eff. k counts every free parameter, including a fitted scatter. Returns dict(m2lnL_eff, AIC, BIC).
+
+## `gsmq.fluid_id` (P2)
+gsmq.fluid_id: what bulk attenuation and bulk-modulus dispersion identify about a pore fluid when the fluid, the permeability, the drainage length and the frame are all unknown.
+
+### `def slab_modulus(f, K_dry, K_s, phi, K_f, eta_f, kappa, L)`
+
+Complex bulk modulus K*(f) [Pa] of the drained slab; parameters are arrays of shape (n,), f of shape (m,). Returns shape (n, m).
+
+### `def diffusion_time(K_dry, K_s, phi, K_f, eta_f, kappa, L)`
+
+L^2 / D [s], the single time scale through which kappa, eta_f and L enter.
+
+### `def gassmann_strength(K_dry, K_s, phi, K_f)`
+
+alpha_B^2 M [Pa], the drained-to-undrained increment of the bulk modulus.
+
+### `def synthetic_data(f, truth: 'dict', sig_lnQ: 'float', sig_K: 'float', seed: 'int' = 0)`
+
+Q_K^-1(f) with log-normal noise sig_lnQ and K'(f) with relative noise sig_K, from the exact slab.
+
+### `def posterior(f, q_obs, sig_lnQ, priors: 'dict', *, K_obs=None, sig_K=None, n=200000, n_iter=4, seed=0, chunk=100000, inflate=1.5)`
+
+Weighted posterior samples of the slab parameters given Q_K^-1 data (and optionally K' data).
+
+### `def wquantile(x, w, q)`
+
+Weighted quantiles q of samples x.

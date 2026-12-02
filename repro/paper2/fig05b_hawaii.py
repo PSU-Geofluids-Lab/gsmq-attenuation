@@ -238,7 +238,8 @@ def main():
     import hawaii_fit as HFm
     fcache = ROOT / "build" / "p2_hawaii_fit.json"
     fit = json.loads(fcache.read_text()) if ("--replot" in sys.argv and fcache.exists()) else HFm.run()
-    fig, ax = plt.subplots(1, 2, figsize=(fs.WIDTH_2COL * 0.95, 2.9), gridspec_kw=dict(width_ratios=[1, 1.35]))
+    # 0.91 x 174 mm: printed at 0.9\textwidth, so the lettering stays at 8 pt
+    fig, ax = plt.subplots(1, 2, figsize=(fs.WIDTH_2COL * 0.91, 2.9), gridspec_kw=dict(width_ratios=[1, 1.35]))
     a = ax[0]
     for k, (site, lab) in enumerate((("MaunaLoa", "Mauna Loa"), ("Kilauea", "Kīlauea"))):
         a.plot(r, 100 * share[site], color=fs.SERIES[k], ls=fs.STYLES[k], label=lab)
@@ -265,14 +266,15 @@ def main():
     a.axvline(FB[0], color=fs.MUTED, lw=0.6, ls=":"); a.axvline(FB[1], color=fs.MUTED, lw=0.6, ls=":")
     a.set(xlabel="frequency (Hz)", ylabel=r"$Q_K^{-1}\;/\;Q_{K,\mathrm{ML}}^{-1}(10\ \mathrm{Hz})$", ylim=(4e-4, 1.8),
           xlim=(ff[0], ff[-1]), title="(b) peak at 10 Hz, minimum strength")
-    a.legend(loc="lower left", fontsize=8, ncol=1, handlelength=2.4, bbox_to_anchor=(0.0, 0.0))
+    a.legend(loc="lower right", fontsize=8, ncol=1, handlelength=2.4)   # lower left touched the patchy-gas curve
     fig.tight_layout(w_pad=1.2)
     fig.savefig(ROOT / "build" / "p2_fig05b_hawaii.pdf"); fig.savefig(ROOT / "build" / "p2_fig05b_hawaii.png", dpi=200)
     plt.close(fig)
     # Supporting Information: fits to the digitized Q_K(f) (illustrative; event-limited data, see the SI text)
-    fig2, ax2 = plt.subplots(1, 2, figsize=(fs.WIDTH_2COL * 0.95, 3.0))
+    fig2, ax2 = plt.subplots(1, 2, figsize=(fs.SI_LINEWIDTH - 0.2, 4.6))   # SI line width less the savefig pad; legends below
     plot_fit(ax2[0], ax2[1], fit, HFm)
-    ax2[0].set_title(ax2[0].get_title().replace("(c)", "(a)")); ax2[1].set_title(ax2[1].get_title().replace("(d)", "(b)"))
+    ax2[0].set_title(ax2[0].get_title(loc="left").replace("(c)", "(a)"))   # titles are left-aligned (figstyle)
+    ax2[1].set_title(ax2[1].get_title(loc="left").replace("(d)", "(b)"))
     fig2.tight_layout(w_pad=1.2)
     fig2.savefig(ROOT / "build" / "p2_figS_hawaii_fit.pdf"); fig2.savefig(ROOT / "build" / "p2_figS_hawaii_fit.png", dpi=200)
     (ROOT / "build" / "p2_fig05b_hawaii.json").write_text(json.dumps(out, indent=1))
@@ -311,8 +313,8 @@ def plot_fit(a_ml, a_ki, fit, HFm):
             q = mech[name][0](ff, r["strength"], r["time"])[0]
             a.plot(ff, q, color=fs.SERIES[k], ls=fs.STYLES[k], lw=1.2, label=f"{LABEL[name]} (ΔAIC {r['dAIC']:.1f})")
         a.set(xlabel="frequency (Hz)", ylabel=r"$Q_K^{-1}$", xlim=(b0 - 0.3, w1 + 0.3), title=title)
-        a.legend(loc="upper right" if vol == "MaunaLoa" else "lower left", fontsize=8, ncol=1, handlelength=2.4)
-    a_ml.set_ylim(1e-3, 10.0); a_ki.set_ylim(1e-4, 2e-2)
+        a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), fontsize=8, ncol=1, handlelength=2.4)   # inside, it hid data
+    a_ml.set_ylim(1e-3, 0.3); a_ki.set_ylim(1e-3, 2e-2)   # legends are below the panels, so no headroom is needed
 
 
 def _n(v, sig=2):

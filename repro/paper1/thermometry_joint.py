@@ -161,7 +161,7 @@ a.set_yscale("log"); a.set(xlabel="T (K)", ylabel="grain size d (mm)", xlim=(135
                            title="(c) 68, 95% regions, wide prior")
 a.plot([], [], color=fs.INK2, lw=1.3, label="68%"); a.plot([], [], color=fs.INK2, lw=0.55, label="95%")
 a.legend(loc="upper left", fontsize=8, handlelength=1.8)
-a.text(0.97, 0.04, f"dT/dln d at fixed datum:\nV$_S$ {ridge['V']:.0f} K, Q {ridge['Q']:.0f} K", transform=a.transAxes,
+a.text(0.97, 0.04, f"dT/dln d at\nfixed datum:\nV$_S$ {ridge['V']:.0f} K, Q {ridge['Q']:.0f} K", transform=a.transAxes,
        ha="right", va="bottom", fontsize=8, color=fs.INK2, bbox=dict(fc="white", ec="none", alpha=0.85, pad=1.0))
 _bb = dict(fc="white", ec="none", alpha=0.85, pad=0.5)
 a.text(1360, 0.13, "V$_S$", color=fs.INK2, fontsize=8, bbox=_bb); a.text(1360, 0.5, "Q", color=fs.INK2, fontsize=8, bbox=_bb)

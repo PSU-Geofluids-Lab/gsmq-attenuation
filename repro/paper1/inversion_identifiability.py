@@ -146,7 +146,7 @@ for k, sm in enumerate(SMOOTH):
 a.loglog(f_obs, q_obs, "o", color=fs.INK, ms=3, zorder=5, label="data (5%)")
 a.set(xlabel="frequency (Hz)", ylabel=r"$Q^{-1}$", title="(a) in-band fits, extrapolated")
 a.legend(loc="lower left", fontsize=8, handlelength=2.2)
-a.set_ylim(1e-5, 3); a.set_xlim(2e-7, 20)   # room below the curves for the legend
+a.set_ylim(1e-5, 30); a.set_xlim(2e-7, 20)   # room below the curves for the legend, above them for the band labels
 a = ax[1]
 a.axvspan(*win, color=fs.BAND, zorder=0, lw=0)
 for k, sm in enumerate(SMOOTH):

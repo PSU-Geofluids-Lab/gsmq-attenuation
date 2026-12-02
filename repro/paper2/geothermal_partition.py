@@ -243,7 +243,7 @@ def figure(P, S, ok, dep, tvz, near, ni, rr, qsqp, plat, plon, out):
            label=f"{lab_fld}\n(n = {ft['n_field_nodes']}, {ft['n_field_cols']} columns)")
     a.axvline(1, color=fs.INK, ls=":", lw=1.0); a.axvline(0, color=fs.INK2, lw=0.8)
     a.set(xlabel=r"$Q_K^{-1}/Q_S^{-1}$ at resolved nodes, %g–%g km" % (zlo, zhi), ylabel="probability density",
-          title=r"(b) bulk-to-shear loss, node $V_P/V_S$", xlim=(-0.5, 5.0), ylim=(0, 1.02))   # headroom: legend
+          title=r"(b) bulk-to-shear loss, node $V_P/V_S$", xlim=(-0.5, 5.0), ylim=(0, 1.3))   # headroom: legend above the bars
     a.legend(loc="upper right", fontsize=8, handlelength=1.6)
     # (c) depth profile
     a = ax[2]

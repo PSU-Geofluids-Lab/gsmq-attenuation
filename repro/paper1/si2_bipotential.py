@@ -375,20 +375,23 @@ L += [rf"\newcommand{{\{k}}}{{\ensuremath{{{v}}}}}" for k, v in M.items()]
 (BUILD / "p1_si2_bipotential.json").write_text(json.dumps(R, indent=1, default=float))
 
 # ======================================================================== Figure 1 : Drucker-Prager
+# SI2 is a letter-size article with 2.5 cm margins: \linewidth = 165.9 mm; minus the 0.1 in savefig pad on each side,
+# so that the lettering prints at 8 pt
+SI2_W = fs.SI_LINEWIDTH - 0.2
 C = fs.SERIES
-fig, ax = plt.subplots(1, 3, figsize=(fs.WIDTH_2COL, 2.6), constrained_layout=True)
+fig, ax = plt.subplots(1, 3, figsize=(SI2_W, 2.6), constrained_layout=True)
 # (a) stress plane
 a = ax[0]
 pp = np.linspace(-6, K / AF_ + 3, 200)
 a.fill_between(pp, 0, np.clip(K - AF_ * pp, 0, None) * (pp <= K / AF_), color=fs.BAND, zorder=1)
 a.plot(pp[pp <= K / AF_], (K - AF_ * pp)[pp <= K / AF_], color=fs.INK, lw=1.4)
 a.plot([K / AF_], [0], "o", color=fs.INK, ms=4)
-a.annotate("apex $p=k/a_f$", (K / AF_, 0), xytext=(4, 12), textcoords="offset points", ha="left", fontsize=7, color=fs.INK2)
-a.text(-4.5, 4.0, "elastic domain\n$\\mathcal{K}$: $\\tau\\leq k-a_f p$", fontsize=7, color=fs.INK2)
-a.annotate("yield surface", (-3.0, K + 1.5 * AF_), xytext=(4, 6), textcoords="offset points", fontsize=7, color=fs.INK2)
+a.annotate("apex $p=k/a_f$", (K / AF_, 0), xytext=(4, 12), textcoords="offset points", ha="left", fontsize=8, color=fs.INK2)
+a.text(-4.5, 4.0, "elastic domain\n$\\mathcal{K}$: $\\tau\\leq k-a_f p$", fontsize=8, color=fs.INK2)
+a.annotate("yield surface", (-3.0, K + 1.5 * AF_), xytext=(4, 6), textcoords="offset points", fontsize=8, color=fs.INK2)
 p0 = 4.0; t0 = K - AF_ * p0
 a.plot([p0], [t0], "o", color=C[1], ms=5, zorder=5)
-a.annotate("stress on\nthe yield surface", (p0, t0), xytext=(10, 6), textcoords="offset points", fontsize=7, color=fs.INK2)
+a.annotate("stress on\nthe yield surface", (p0, t0), xytext=(10, 6), textcoords="offset points", fontsize=8, color=fs.INK2)
 a.set_xlabel("mean stress $p$ (tension +)"); a.set_ylabel("shear stress $\\tau$")
 a.set_xlim(-6, K / AF_ + 8); a.set_ylim(0, K + 3); a.set_title("(a) stress space")
 # (b) flux space
@@ -397,9 +400,9 @@ ee = np.linspace(0, 3, 50)
 b.fill_between(ee, AG_ * ee, 3.6, color=fs.BAND, zorder=1)
 b.plot(ee, AG_ * ee, color=C[1], lw=1.6)
 b.plot(ee, AF_ * ee, color=C[0], lw=1.4, ls="--")
-b.text(3.0, AG_ * 3.0 - 0.13, "flow rule $\\theta=a_g\\varepsilon_{\\rm eq}$\n(extremal pairs)", color=fs.INK2, fontsize=7, ha="right", va="top")
-b.text(3.0, AF_ * 3.0 + 0.10, "normality would give\n$\\theta=a_f\\varepsilon_{\\rm eq}$", color=fs.INK2, fontsize=7, ha="right", va="bottom")
-b.text(0.1, 3.0, "admissible fluxes\n$\\theta\\geq a_g\\varepsilon_{\\rm eq}$", color=fs.INK2, fontsize=7, va="top")
+b.text(3.0, AG_ * 3.0 - 0.13, "flow rule $\\theta=a_g\\varepsilon_{\\rm eq}$\n(extremal pairs)", color=fs.INK2, fontsize=8, ha="right", va="top")
+b.text(3.0, AF_ * 3.0 + 0.10, "normality would give\n$\\theta=a_f\\varepsilon_{\\rm eq}$", color=fs.INK2, fontsize=8, ha="right", va="bottom")
+b.text(0.1, 3.0, "admissible fluxes\n$\\theta\\geq a_g\\varepsilon_{\\rm eq}$", color=fs.INK2, fontsize=8, va="top")
 b.set_xlabel("deviatoric rate $\\varepsilon_{\\rm eq}$"); b.set_ylabel("volumetric rate $\\theta$")
 b.set_xlim(0, 3); b.set_ylim(-0.2, 3.6); b.set_title("(b) flux space")
 # (c) Fenchel-Young gap on the yield surface vs dilatancy ratio
@@ -411,16 +414,16 @@ for p_, ls, col in [(-4.0, "-", C[0]), (4.0, "--", C[1])]:
     fs.label_end(c, 1.0, (K / AF_ - p_) * (1 - AG_), f"$p={p_:g}$", dx=3)
 gap_assoc = np.where(ratio >= AF_, (K / AF_ - 4.0) * (ratio - AF_), np.nan)
 c.plot(ratio, gap_assoc, color=fs.MUTED, lw=1.2, ls=":")
-fs.label_end(c, 1.0, (K / AF_ - 4.0) * (1 - AF_) - 0.5, "associated\nlimit", color=fs.MUTED, dx=3, fontsize=6.5, va="top")
+fs.label_end(c, 1.0, (K / AF_ - 4.0) * (1 - AF_) - 0.5, "associated\nlimit", color=fs.MUTED, dx=3, fontsize=8, va="top")
 c.axvline(AG_, color=fs.GRID, lw=0.8); c.plot([AG_], [0], "o", color=fs.INK, ms=4, zorder=6)
-c.annotate("zero on the\nflow rule", (AG_, 0), xytext=(8, -20), textcoords="offset points", fontsize=7, color=fs.INK2, va="top",
+c.annotate("zero on the\nflow rule", (AG_, 0), xytext=(10, -6), textcoords="offset points", fontsize=8, color=fs.INK2, va="top",
            arrowprops=dict(arrowstyle="-", color=fs.MUTED, lw=0.6))
 c.set_xlabel("flux ratio $\\theta/\\varepsilon_{\\rm eq}$"); c.set_ylabel("$b-\\sigma{:}\\dot{\\varepsilon}_p$ per unit $\\varepsilon_{\\rm eq}$")
 c.set_xlim(0, 1.18); c.set_ylim(-5, 22); c.set_title("(c) gap on the yield surface")
 fig.savefig(BUILD / "fig_p1_si2_dp.png"); fig.savefig(BUILD / "fig_p1_si2_dp.pdf"); plt.close(fig)
 
 # ======================================================================== Figure 2 : Armstrong-Frederick
-fig, ax = plt.subplots(1, 3, figsize=(fs.WIDTH_2COL, 2.6), constrained_layout=True)
+fig, ax = plt.subplots(1, 3, figsize=(SI2_W, 2.6), constrained_layout=True)
 a = ax[0]
 ee = np.linspace(-1.2, 1.2, 100)
 Xa = 100.0
@@ -429,16 +432,16 @@ a.plot(ee[ee <= 0], (1 + G_ * Xa / A_) * ee[ee <= 0], color=C[1], lw=1.6, ls="--
 a.plot([1, -1], [(1 - G_ * Xa / A_), -(1 + G_ * Xa / A_)], "o", color=fs.INK, ms=3.5)
 a.plot([0.0], [0.5 * (1 - G_ * Xa / A_) - 0.5 * (1 + G_ * Xa / A_)], "s", color=fs.INK, ms=4.5, mfc="white", zorder=6)
 a.annotate("midpoint of a loading and\nan unloading flux: on\nneither ray", (0, -0.4), xytext=(1.25, -0.75), textcoords="data",
-           fontsize=7, color=fs.INK2, ha="right", va="top", arrowprops=dict(arrowstyle="-", color=fs.MUTED, lw=0.6))
-a.text(-1.25, 0.95, "loading, $\\dot\\varepsilon_p>0$:\n$\\dot\\chi=(1-\\gamma\\sigma_{\\mathrm{b}}/a)\\dot\\varepsilon_p$", color=fs.INK2, fontsize=7, ha="left", va="top")
-a.text(1.25, -1.75, "unloading, $\\dot\\varepsilon_p<0$:\n$\\dot\\chi=(1+\\gamma\\sigma_{\\mathrm{b}}/a)\\dot\\varepsilon_p$", color=fs.INK2, fontsize=7, ha="right", va="bottom")
+           fontsize=8, color=fs.INK2, ha="right", va="top", arrowprops=dict(arrowstyle="-", color=fs.MUTED, lw=0.6))
+a.text(-1.25, 0.95, "loading, $\\dot\\varepsilon_p>0$:\n$\\dot\\chi=(1-\\gamma\\sigma_{\\mathrm{b}}/a)\\dot\\varepsilon_p$", color=fs.INK2, fontsize=8, ha="left", va="top")
+a.text(1.25, -1.75, "unloading, $\\dot\\varepsilon_p<0$:\n$\\dot\\chi=(1+\\gamma\\sigma_{\\mathrm{b}}/a)\\dot\\varepsilon_p$", color=fs.INK2, fontsize=8, ha="right", va="bottom")
 a.set_xlabel("plastic strain rate $\\dot\\varepsilon_p$"); a.set_ylabel("back-strain rate $\\dot\\chi$")
 a.set_xlim(-1.3, 1.3); a.set_ylim(-1.8, 1.0); a.set_title(f"(a) flow rule, $\\sigma_{{\\mathrm{{b}}}}={Xa:g}$ MPa")
 b = ax[1]
 b.plot(eps_h * 100, sig_h, color=C[0], lw=1.4); b.plot(eps_h * 100, X_h, color=C[1], lw=1.4, ls="--")
 for s_ in (A_ / G_, -A_ / G_):
     b.axhline(s_, color=fs.MUTED, lw=0.7, ls=":")
-b.text(-1.95, A_ / G_ + 12, "saturation $\\pm a/\\gamma$", fontsize=7, color=fs.INK2)
+b.text(-1.95, A_ / G_ + 12, "saturation $\\pm a/\\gamma$", fontsize=8, color=fs.INK2)
 fs.label_end(b, 2.0, sig_h[-1], "$\\sigma$", dx=3); fs.label_end(b, 2.0, X_h[-1], "$\\sigma_{\\mathrm{b}}$", dx=3)
 b.set_xlabel("strain (%)"); b.set_ylabel("stress (MPa)"); b.set_title("(b) cyclic response")
 b.set_xlim(-2.1, 2.4)
@@ -456,7 +459,7 @@ fig.savefig(BUILD / "fig_p1_si2_af.png"); fig.savefig(BUILD / "fig_p1_si2_af.pdf
 
 
 # ======================================================================== Figure 3 : solver and integrator
-fig, ax = plt.subplots(2, 2, figsize=(fs.WIDTH_2COL, 5.4), constrained_layout=True)
+fig, ax = plt.subplots(2, 2, figsize=(SI2_W, 5.4), constrained_layout=True)
 a = ax[0, 0]
 ptr_ = np.array([t[0] for t in trial]); ttr_ = np.array([t[1] for t in trial]); md = np.array([t[2] for t in trial])
 for name, mk, col in (("elastic", "o", fs.MUTED), ("smooth", "s", C[0]), ("apex", "^", C[1])):
@@ -466,27 +469,28 @@ xx = np.linspace(-30, 75, 200)
 a.plot(xx, np.clip(K - AF_ * xx, 0, None), color=fs.INK, lw=1.0)
 xa = np.linspace(K / AF_, 75, 100); a.plot(xa, GG * (xa - K / AF_) / (AG_ * KK), color=fs.INK, lw=1.0, ls="--")
 a.set_xlim(-30, 75); a.set_ylim(0, 45)
-a.text(-29, 1.0, "solid: yield line", fontsize=6.5, color=fs.INK, bbox=dict(fc="white", ec="none", pad=1, alpha=0.9))
-a.text(74, 1.0, "dashed: apex/smooth boundary", fontsize=6.5, color=fs.INK, ha="right", bbox=dict(fc="white", ec="none", pad=1, alpha=0.9))
-a.legend(loc="upper left", markerscale=2.2, handletextpad=0.2, ncol=3, columnspacing=0.8)
+a.text(-29, 1.0, "solid: yield line", fontsize=8, color=fs.INK, bbox=dict(fc="white", ec="none", pad=1, alpha=0.9))
+a.text(74, 1.0, "dashed: apex/smooth boundary", fontsize=8, color=fs.INK, ha="right", bbox=dict(fc="white", ec="none", pad=1, alpha=0.9))
+a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), markerscale=2.2, handletextpad=0.2, ncol=3, columnspacing=0.8)   # below the axis: inside, it hid trials
 a.set_xlabel("trial mean stress $p_{tr}$"); a.set_ylabel("trial shear stress $\\tau_{tr}$"); a.set_title("(a) three branches of the step")
 b = ax[0, 1]
 b.plot(-ea * 100, np.abs(q), color=C[0], lw=1.6)
-b.axhline(q_th, color=fs.MUTED, ls=":", lw=1.0); b.text(3.5, q_th * 0.9, "analytic strength", fontsize=7, color=fs.INK2)
+b.axhline(q_th, color=fs.MUTED, ls=":", lw=1.0); b.text(3.5, q_th * 0.9, "analytic strength", fontsize=8, color=fs.INK2)
 b.set_xlabel("axial strain (%, compression)"); b.set_ylabel("deviator stress $|q|$"); b.set_title("(b) drained triaxial test")
 c = ax[1, 0]
 c.plot(eeq[fl], trp[fl], color=C[0], lw=1.6)
 c.plot(eeq[fl], AG_ * eeq[fl], color=C[1], ls="--", lw=1.2)
-c.text(eeq[fl][len(eeq[fl]) // 2], AG_ * eeq[fl][len(eeq[fl]) // 2] * 1.35, "slope $a_g$", fontsize=7, color=fs.INK2)
+c.text(eeq[fl][len(eeq[fl]) // 2], AG_ * eeq[fl][len(eeq[fl]) // 2] * 1.35, "slope $a_g$", fontsize=8, color=fs.INK2)
 c.set_xlabel("plastic shear strain $\\varepsilon_{eq}^p$"); c.set_ylabel("plastic volumetric strain $\\mathrm{tr}\\,\\varepsilon_p$"); c.set_title("(c) dilatancy")
 d = ax[1, 1]
-for (Kk, Gg, af_, ag_), col, ls in zip(((10.0, 6.0, 0.5, 0.2), (10.0, 6.0, 0.8, 0.3), (5.0, 1.0, 0.6, 0.15)), C[:3], fs.STYLES[:3]):
+for (Kk, Gg, af_, ag_), col, ls, lift in zip(((10.0, 6.0, 0.5, 0.2), (10.0, 6.0, 0.8, 0.3), (5.0, 1.0, 0.6, 0.15)), C[:3], fs.STYLES[:3],
+                                          (1, 1, 30)):   # lift: the last label sits above its end, clear of the second
     lawc = DruckerPragerLaw(K, af_, ag_); rr = solve_step(lawc, np.diag([Kk, Gg]), np.array([-4.0, 40.0]), accelerate=False, tol=1e-14)
     d.semilogy(np.arange(1, len(rr.history) + 1), np.maximum(rr.history, 1e-17), ls=ls, color=col, lw=1.4)
-    fs.label_end(d, len(rr.history), rr.history[-1], f"$\\rho={lawc.contraction_factor(Kk, Gg):.2f}$", dx=3, fontsize=6.5)
+    fs.label_end(d, len(rr.history), lift * max(rr.history[-1], 1e-16), f"$\\rho={lawc.contraction_factor(Kk, Gg):.2f}$", dx=3, fontsize=8)   # kept on scale
 rr = solve_step(lawd, np.diag([100.0, 1.0]), np.array([-2.0, 30.0]), accelerate=False, strict=False, maxit=60)
 d.semilogy(np.arange(1, len(rr.history) + 1), rr.history, color=fs.INK2, ls=(0, (1, 1)), lw=1.4)
-d.text(8, 2.0, f"dotted: $\\rho={rho_big:.1f}>1$, damped", fontsize=6.5, color=fs.INK2)
+d.text(8, 2.0, f"dotted: $\\rho={rho_big:.1f}>1$, damped", fontsize=8, color=fs.INK2)
 d.set_xlabel("frozen-force pass"); d.set_ylabel("residual (scaled)"); d.set_title("(d) outer iteration"); d.set_xlim(0, 40)
 fig.savefig(BUILD / "fig_p1_si2_solver.png"); fig.savefig(BUILD / "fig_p1_si2_solver.pdf"); plt.close(fig)
 

@@ -33,9 +33,9 @@ for k, (lab, fn) in enumerate((("dilute", dilute_dry), ("self-consistent", sc_dr
     G = np.array([fn(C["K0"], C["G0"], e)[1] for e in eps])
     a.plot(eps, G / C["G0"], color=fs.SERIES[k], ls=fs.STYLES[k], label=lab)
 a.axvline(SC_PERCOLATION, color=fs.MUTED, lw=0.6, ls=":")
-a.text(SC_PERCOLATION, 0.9, " 9/16", fontsize=8, color=fs.INK2)
+a.text(SC_PERCOLATION, 0.08, " 9/16", fontsize=8, color=fs.INK2, va="bottom")
 a.set(xlabel=r"crack density $\varepsilon_c$", ylabel=r"$G_{\mathrm{dry}}/G_0$", title="(a) crack-density schemes", ylim=(0, 1.05))
-a.legend(loc="lower left", fontsize=8)
+a.legend(loc="upper right", fontsize=8, handlelength=1.6)   # lower left sat on the self-consistent curve
 a = ax[1]
 L = C["layer"]; w = 2 * np.pi * np.array([L["f_Hz"]])
 mu_rich = gsmq.MushJF10(phi=L["phi_rich"], T=L["T"], P=L["P"], d=L["d"]).complex_modulus(w)[0]

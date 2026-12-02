@@ -193,9 +193,9 @@ def lab_bar(ax, y=0.985, time_axis=False, text=True):
         ax.text(hi * 2, y, "lab", transform=ax.get_xaxis_transform(), color=fs.SERIES[2], fontsize=8, va="center")
 
 
-FW, FH = fs.WIDTH_2COL, 6.55
+FW, FH = fs.WIDTH_2COL, 6.35   # height fits a GJI page with the caption
 fig = plt.figure(figsize=(FW, FH))
-gs = GridSpec(3, 3, figure=fig, left=0.075, right=0.985, top=0.965, bottom=0.07, wspace=0.42, hspace=0.62)
+gs = GridSpec(3, 3, figure=fig, left=0.105, right=0.975, top=0.965, bottom=0.07, wspace=0.42, hspace=0.62)
 C0, C1, C2 = fs.SERIES[0], fs.SERIES[1], fs.SERIES[2]
 DOT = dict(ls="none", marker="o", ms=2.6, mfc="none", mew=0.7)
 
@@ -260,11 +260,12 @@ for a in (a1, a2):
     lab_bar(a) if a is a1 else None
     a.axvline(F_M2, color=fs.MUTED, lw=0.6, ls=":")
 a1.semilogx(f, Mp, color=fs.INK)
-a1.set(ylabel=r"$M'/G_U$", ylim=(0, 1.08), title="(d) dispersion and loss")
+a1.set(ylabel=r"$M'/G_U$", ylim=(0, 1.08), title="(d) dispersion and loss", yticks=[0, 0.5, 1])
 a1.tick_params(labelbottom=False)
 a2.loglog(f, q, color=fs.INK)
 a2.text(F_M2 * 1.6, 3.0, "M2", fontsize=8, color=fs.INK2, va="center")
 a2.set(xlabel="frequency (Hz)", ylabel=r"$Q^{-1}$", ylim=(1e-3, 10), xlim=(1e-15, 1e2))
+a2.set_yticks([1e-3, 1e-2, 1e-1, 1])                    # no 10^1 label: it collided with the 0 of the panel above
 a2.set_xticks([1e-15, 1e-10, 1e-5, 1])
 
 # (e) complex viscosity
@@ -303,7 +304,7 @@ for (lab, fv), h, c, ls in zip(loops, L, cols, fs.STYLES):
     a.plot(x, y, color=c, ls=ls, lw=1.1, label=f"{lab}: $Q^{{-1}}$={h['Qinv_spectral']:.3f}")
 a.legend(loc="upper left", fontsize=8, handlelength=2.2, borderaxespad=0.2, labelspacing=0.3)
 a.set(xlabel=r"strain $\varepsilon/\varepsilon_0$", ylabel=r"stress $\sigma/(G_U\varepsilon_0)$", xlim=(-1.1, 1.1),
-      ylim=(-1.15, 1.75), title="(g) hysteresis loops")
+      ylim=(-1.15, 2.3), title="(g) hysteresis loops")
 a.text(1.05, -1.1, r"loop area $=\pi M''\varepsilon_0^2$" + "\n" + r"slope $\approx M'/G_U$", fontsize=8, color=fs.INK2,
        va="bottom", ha="right")
 

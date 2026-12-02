@@ -127,10 +127,8 @@ xramp = fs.seq_ramp(len(A["x_solidus"]), lo="#f29a68", hi="#8f2f0b")[::-1]     #
 for k, x in enumerate(A["x_solidus"]):
     rm = np.array([np.max(phase(t, x).Qinv(wb) / QSb) for t in taus])
     rmax[x] = rm
-    a.loglog(taus, rm, color=xramp[k], ls="-", lw=1.3)
-    ip = int(np.argmax(rm))
-    a.annotate(f"x = {x:g}", (taus[ip], rm[ip]), xytext=(4, 1), textcoords="offset points", fontsize=8,
-               color=fs.INK2, ha="left", va="bottom")
+    a.loglog(taus, rm, color=xramp[k], ls="-", lw=1.3, label=f"x = {x:g}")
+a.legend(loc="upper right", fontsize=8, handlelength=1.6)   # labels at the peaks sat on the neighbouring curves
 a.axvspan(min(A["tau_pc"]), max(A["tau_pc"]), color=fs.BAND, lw=0, zorder=0)
 a.fill_between(taus, obs / tol, obs * tol, color=fs.MUTED, alpha=0.35, lw=0)
 a.axhline(obs, color=fs.INK, lw=1.0)

@@ -108,7 +108,7 @@ def phi_for_G(g, law):
 
 def main():
     out = {"obs": dict(reduction=RED, RA=RA_OBS), "implied_phi": {}, "VpVs_at_target": {}}
-    fig, axs = plt.subplots(2, 2, figsize=(fs.WIDTH_2COL, 5.0)); ax = axs.ravel()
+    fig, axs = plt.subplots(2, 2, figsize=(fs.SI_LINEWIDTH - 0.2, 5.0)); ax = axs.ravel()   # SI line width less the savefig pad
     phi = np.linspace(1e-3, 0.40, 400)
     names = list(LAWS) + list(CRACKS)
     for k, name in enumerate(names):
@@ -125,11 +125,13 @@ def main():
                 out["implied_phi"][name][f"{tgt:.2f}"] = None; out["VpVs_at_target"][name][f"{tgt:.2f}"] = None
     a = ax[0]
     a.axhspan(min(RATIOS), max(RATIOS), color=fs.BAND, lw=0, zorder=0)
-    a.text(39, max(RATIOS) + 0.01, "Wu et al. (2023): > 20%", fontsize=6, color=fs.INK2, ha="right", va="bottom")
-    a.text(39, min(RATIOS) + 0.01, "Maguire et al. (2022): > 30%", fontsize=6, color=fs.INK2, ha="right", va="bottom")
-    a.set(xlabel="melt fraction (%)", ylabel=r"$V_S/V_{S0}$ (relaxed)", ylim=(0, 1.02), xlim=(0, 40),
+    # band-edge sources above the curves (beside the band, the 8-pt labels crossed the power-law curve)
+    a.text(39, 1.18, "band: > 20% drop (Wu et al. 2023)\nto > 30% (Maguire et al. 2022)",
+           fontsize=8, color=fs.INK2, ha="right", va="top")
+    a.set(xlabel="melt fraction (%)", ylabel=r"$V_S/V_{S0}$ (relaxed)", ylim=(0, 1.2), xlim=(0, 40),
+          yticks=[0, 0.2, 0.4, 0.6, 0.8, 1.0],
           title="(a) velocity alone: texture and melt trade off")
-    a.legend(fontsize=6, loc="lower left")
+    a.legend(fontsize=8, loc="lower left", handlelength=1.5, labelspacing=0.3, borderaxespad=0.2)
     a = ax[1]
     a.axvspan(min(RATIOS), max(RATIOS), color=fs.BAND, lw=0, zorder=0)
     a.set(xlabel=r"$V_S/V_{S0}$", ylabel=r"$V_P/V_S$", xlim=(0.2, 1.02), ylim=(1.6, 4.0),
@@ -149,13 +151,13 @@ def main():
     cmap_c = plt.get_cmap("Blues").copy(); cmap_c.set_bad(INVALID)      # invalid (masked) cells: grey, hatched
     pcm = a.pcolormesh(PH * 100, AL, np.ma.masked_invalid(np.clip(RA, 0, 60)), shading="auto", cmap=cmap_c, vmin=0, vmax=60)
     a.contourf(PH * 100, AL, np.isnan(RA).astype(float), levels=[0.5, 1.5], colors="none", hatches=["////"])
-    cb = fig.colorbar(pcm, ax=a, pad=0.02, extend="max"); cb.set_label(r"radial anisotropy $\xi$ (%)", fontsize=7)
+    cb = fig.colorbar(pcm, ax=a, pad=0.02, extend="max"); cb.set_label(r"radial anisotropy $\xi$ (%)", fontsize=8)
     a.contour(PH * 100, AL, RA, levels=[RA_OBS], colors=fs.INK, linewidths=1.3)
     a.contour(PH * 100, AL, RD, levels=[100 * RED[0]], colors=fs.SERIES[1], linewidths=1.1, linestyles="--")
     a.set(yscale="log", xlabel="melt fraction (%)", ylabel=r"crack aspect ratio $\alpha$",
           title=rf"(c) aligned cracks ($\zeta$ = {ZETA:g})")
     a.text(0.97, 0.05, rf"solid: $\xi$ = {RA_OBS:g}%" + "\n" + rf"dashed: $V_S$ reduction {100 * RED[0]:g}%", transform=a.transAxes,
-           fontsize=6, ha="right", va="bottom", color=fs.INK, bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.5))
+           fontsize=8, ha="right", va="bottom", color=fs.INK, bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.5))
     # (d) Backus sills -----------------------------------------------------------------------------------
     FS = np.linspace(0.02, 0.98, 97); GG = np.logspace(-2, 0, 101)
     XI = np.zeros((GG.size, FS.size)); RR = np.zeros_like(XI)
@@ -166,19 +168,19 @@ def main():
     both = (np.abs(XI - RA_OBS) <= RA_TOL) & (RR >= 100 * RED[0])
     both30 = (np.abs(XI - RA_OBS) <= RA_TOL) & (RR >= 100 * RED[1])
     pcm = a.pcolormesh(FS * 100, GG, np.clip(XI, 0, 60), shading="auto", cmap="Blues", vmin=0, vmax=60)
-    fig.colorbar(pcm, ax=a, pad=0.02, extend="max").set_label(r"radial anisotropy $\xi$ (%)", fontsize=7)
+    fig.colorbar(pcm, ax=a, pad=0.02, extend="max").set_label(r"radial anisotropy $\xi$ (%)", fontsize=8)
     a.contourf(FS * 100, GG, both.astype(float), levels=[0.5, 1.5], colors=[fs.SERIES[3]], alpha=0.8)
     a.contour(FS * 100, GG, XI, levels=[RA_OBS], colors=fs.INK, linewidths=1.3)
     cs = a.contour(FS * 100, GG, RR, levels=[100 * r for r in RED], colors=fs.SERIES[1], linewidths=1.0, linestyles=["--", ":"])
-    a.clabel(cs, fmt={100 * r: f"{100 * r:g}%" for r in RED}, fontsize=6)
+    a.clabel(cs, fmt={100 * r: f"{100 * r:g}%" for r in RED}, fontsize=8)
     # labels placed where no contour or contour label crosses them (sqrt: left end; equilibrium: right end)
     for law, lab, xt, ha in (("equilibrium", "equilibrium", 95, "right"), ("sqrt", "square-root", 4, "left")):
         gmin = min(float(texture.skeleton_moduli(K_s, G_s, p, law=law)[1]) / G_s
                    for p in np.linspace(1e-3, 0.6, 600) if float(texture.skeleton_moduli(K_s, G_s, p, law=law)[1]) > 0)
         a.axhline(gmin, color=fs.MUTED, lw=0.7, ls="-.")
-        a.text(xt, gmin * 1.05, f"softest {lab} closure", fontsize=5.5, color=fs.INK2, va="bottom",
+        a.text(xt, gmin * 1.05, f"softest {lab} closure", fontsize=8, color=fs.INK2, va="bottom",
                ha=ha, bbox=dict(fc="white", ec="none", alpha=0.75, pad=0.4))
-    a.text(50, 0.33, r"$\xi$ = 20% with > 20% $V_S$ drop", fontsize=6, color=fs.INK, ha="center", va="bottom",
+    a.text(50, 0.012, r"$\xi$ = 20% with > 20% $V_S$ drop", fontsize=8, color=fs.INK, ha="center", va="bottom",   # key, clear of the contours
            bbox=dict(fc=fs.SERIES[3], ec="none", alpha=0.8, pad=0.5))
     a.set(yscale="log", xlabel="sill volume fraction (%)", ylabel=r"sill shear modulus $G_{\mathrm{sill}}/G_s$",
           title="(d) Backus sills: positive case")

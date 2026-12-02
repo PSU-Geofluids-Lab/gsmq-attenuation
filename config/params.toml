@@ -157,8 +157,8 @@ t_hold     = 2000.0             # [s]
 t_end      = 4000.0             # [s]
 noise_frac = 0.003
 seed_creep = 0
-period_band = [1.0, 1000.0]     # [s]
-n_q        = 13
+period_band = [0.63, 25000.0]   # [s]; 2 pi x the creep record's tau window (0.1-4000 s), so A and B differ only in data type
+n_q        = 19
 sig_lnQ    = 0.05
 sig_lnG    = 0.01
 seed_q     = 3
@@ -470,3 +470,25 @@ fo_amp_rel = 0.01                      # amplitude / bias
 rho_melt   = 2700.0             # [kg/m3] basaltic melt
 rho_water  = 1000.0             # [kg/m3]
 tortuosity = 1.0                # alpha_inf >= 1; 1 gives the lowest f_B (conservative)
+
+[p2_fluid_id]                   # identifying the pore fluid from bulk attenuation when fluid, permeability, drainage length
+# and frame are all unknown (SI S5.x; Paper I Section 5). SYNTHETIC data from the exact drained slab of [bulk_example]
+# (gsmq.fluid_id); priors are wide, engineering-style ranges; 'logs' adds porosity and frame modulus from logs/core.
+f_band     = [1.0e-3, 10.0]     # [Hz] data band (covers the peak)
+n_f        = 17
+sig_lnQ    = 0.10               # s.d. of ln Q_K^-1
+sig_K      = 0.02               # relative s.d. of K' (about 1 per cent in velocity)
+seed_data  = 1
+truth_H2O  = { K_dry = 25e9, K_s = 60e9, phi = 0.05, K_f = 2.2e9, eta_f = 5e-4, kappa = 1e-16, L = 0.5 }
+truth_CO2  = { K_dry = 25e9, K_s = 60e9, phi = 0.05, K_f = 0.5e9, eta_f = 7e-5, kappa = 1e-16, L = 0.5 }
+prior_K_dry = [15e9, 35e9]      # uniform [Pa]
+prior_phi   = [0.02, 0.15]      # uniform
+prior_K_f   = [2e7, 3e9]        # log-uniform [Pa]: gas to brine
+prior_eta_f = [1e-5, 2e-3]      # log-uniform [Pa s]
+prior_kappa = [1e-18, 1e-13]    # log-uniform [m^2]
+prior_L     = [0.1, 5.0]        # log-uniform [m], drainage half-length
+logs_phi    = [0.05, 0.01]      # normal (mean, sd) from logs
+logs_K_dry  = [25e9, 1.5e9]     # normal (mean, sd) [Pa] from logs/core
+n_samples   = 1000000           # per adaptive-importance-sampling iteration
+n_iter      = 6
+seed_post   = 3

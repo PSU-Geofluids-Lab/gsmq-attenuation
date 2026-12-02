@@ -118,7 +118,7 @@ for k, fo in enumerate(C["f_obs"]):
                             VP_drop_uniform_S10=float(1 - vgw[i10] / vgw[0]), VP_drop_patchy_S10=float(1 - vp[i10] / vp[0]),
                             VP_drop_uniform_full=float(1 - vgw[-1] / vgw[0]), VP_drop_patchy_full=float(1 - vp.min() / vp[0]))
 ax[0].axhline(0, color=fs.SERIES[2], lw=1.2)
-TOP = 1.2 * max(out[f"{fo:g}Hz"]["patchy_QK_max"] for fo in C["f_obs"])
+TOP = 1.8 * max(out[f"{fo:g}Hz"]["patchy_QK_max"] for fo in C["f_obs"])   # headroom: legend above the peak
 ax[0].text(0.5, -0.03 * TOP, "uniform (Gassmann–Wood): no loss", fontsize=8, color=fs.INK2, ha="center", va="top")
 ax[0].set(xlabel=r"CO$_2$ saturation", ylabel=r"$Q_K^{-1}$", title="(a) CO$_2$, Utsira Sand: $Q_K^{-1}$", xlim=(0, 1),
           ylim=(-0.11 * TOP, TOP))

@@ -5,13 +5,14 @@ import inspect, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+import re  # noqa: E402
 import gsmq  # noqa: E402
 
 MODULES = ["core", "models", "rheology_library", "readouts", "materials", "vbr_reference", "vbr_bridge", "scaling", "mixing", "learned",
            "thermometry", "inversion", "dislocation", "scam", "bipotential", "bipotential_solver", "druckerprager",
-           "poro", "cracks", "squirt", "fabric", "observation", "bulk_mechanisms", "texture", "fielddata"]
+           "poro", "cracks", "squirt", "fabric", "observation", "bulk_mechanisms", "texture", "fielddata", "fluid_id"]
 PAPER = {"poro": "P2", "cracks": "P2", "squirt": "P2", "fabric": "P2", "observation": "P2", "bulk_mechanisms": "P2", "texture": "P2",
-         "fielddata": "P2"}
+         "fielddata": "P2", "fluid_id": "P2"}
 
 
 def first_para(doc):
@@ -21,7 +22,7 @@ def first_para(doc):
 
 def sig(obj):
     try:
-        return str(inspect.signature(obj))
+        return re.sub(r" at 0x[0-9a-f]+", "", str(inspect.signature(obj)))   # no memory addresses: output is reproducible
     except (TypeError, ValueError):
         return "(...)"
 

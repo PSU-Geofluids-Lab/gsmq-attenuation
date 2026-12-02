@@ -99,11 +99,11 @@ for k, b in enumerate((5e6, 20e6)):
 from matplotlib.lines import Line2D  # noqa: E402
 a.legend(handles=[Line2D([], [], color=fs.SERIES[0], lw=2, label="bias 5 MPa"),
                   Line2D([], [], color=fs.SERIES[1], lw=2, label="bias 20 MPa"),
-                  Line2D([], [], color=fs.INK, marker="o", ls="none", ms=3.5, label="nonlinear model, small amplitude"),
-                  Line2D([], [], color=fs.INK, ls="-", label="exact tangent GSM (Burgers)"),
-                  Line2D([], [], color=fs.INK, ls="--", lw=0.9, label=r"back-stress SLS, $\sigma_p$ = bias"),
-                  Line2D([], [], color=fs.INK, ls=":", lw=0.9, label=r"VBRc, $\sigma_p$ = 0.8 bias")],
-         loc="lower left", fontsize=8)
-a.set(xlabel="frequency (Hz)", ylabel=r"$Q^{-1}$", title="(d) small-amplitude limit = tangent GSM", ylim=(3e-6, 3))
+                  Line2D([], [], color=fs.MUTED, marker="o", ls="none", ms=3.5, label="nonlinear model"),
+                  Line2D([], [], color=fs.MUTED, ls="-", label="tangent GSM"),
+                  Line2D([], [], color=fs.MUTED, ls="--", lw=0.9, label="back-stress SLS"),
+                  Line2D([], [], color=fs.MUTED, ls=":", lw=0.9, label="VBRc")],
+         loc="lower left", fontsize=8, ncol=2, columnspacing=0.8, handlelength=1.8)
+a.set(xlabel="frequency (Hz)", ylabel=r"$Q^{-1}$", title="(d) small-amplitude limit = tangent GSM", ylim=(1e-9, 3))
 fig.tight_layout(h_pad=1.2, w_pad=1.2)
 fig.savefig(ROOT / "build" / "fig05_dislocation.pdf"); fig.savefig(ROOT / "build" / "fig05_dislocation.png", dpi=150)

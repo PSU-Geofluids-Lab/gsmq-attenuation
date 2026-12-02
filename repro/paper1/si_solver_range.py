@@ -271,7 +271,7 @@ import figstyle as fs                                                 # noqa: E4
 import matplotlib; matplotlib.use("Agg")                              # noqa: E402
 import matplotlib.pyplot as plt                                       # noqa: E402
 fs.apply()
-fig, ax = plt.subplots(1, 2, figsize=(fs.WIDTH_2COL, 0.36 * fs.WIDTH_2COL))
+fig, ax = plt.subplots(1, 2, figsize=(fs.SI_LINEWIDTH - 0.45, 0.36 * fs.WIDTH_2COL))   # SI line width less the savefig pad: 8 pt
 floor = 1e-17
 for per_dec, ls in ((4, "-"), (12, "--")):
     rows = [r for r in A if r["per_dec"] == per_dec and not r["maxwell"]]
@@ -285,8 +285,8 @@ ax[0].axvline(-math.log10(EPS), color=fs.MUTED, lw=0.6)
 ax[0].text(-math.log10(EPS) + 0.3, 1e-15, r"$\log_{10}(1/\epsilon)$", color=fs.INK2, fontsize=8)
 ax[0].set_xlabel("span of the retardation times (decades)")
 ax[0].set_ylabel("largest relative error of a rate")
-ax[0].set_ylim(1e-16, 1e3)
-ax[0].legend(loc="upper left", fontsize=8)   # line style (4 or 12 per decade): caption
+ax[0].set_ylim(1e-16, 1e8)
+ax[0].legend(loc="upper left", fontsize=8, handlelength=1.8)   # above the curves at left; line style (4 or 12 per decade): caption
 ax[0].set_title("(a) dense solvers on Burgers chains")
 for k, mk, col in (("OlivineJF10_bg_only", "o", fs.SERIES[0]), ("OlivineJF10_bg_peak", "s", fs.SERIES[2]),
                    ("MushJF10", "^", fs.SERIES[3]), ("premelt_YT16_exact", "D", fs.SERIES[1]),
@@ -299,7 +299,8 @@ ax[1].set_xlabel("span of the relaxation rates (decades)")
 ax[1].set_ylabel(r"max $|M^*(\omega)\,J^*(\omega)-1|$")
 ax[1].set_ylim(1e-17, 1e-8)
 ax[1].legend(loc="upper left", fontsize=8, ncol=2)
-ax[1].set_title("(b) secular route, every model state")
+ax[1].set_title("(b) secular solver, every model state")
+fig.tight_layout(w_pad=1.5)
 fig.savefig(BUILD / "p1_si_solver.pdf"); fig.savefig(BUILD / "p1_si_solver.png"); plt.close(fig)
 
 # ------------------------------------------------------------------ write

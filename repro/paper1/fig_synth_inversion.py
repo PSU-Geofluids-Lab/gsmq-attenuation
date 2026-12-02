@@ -247,14 +247,14 @@ def figure(m_true, spec, levels, lams, xi, q_true, Tg, dg, post, ridge, st, prio
     lo, _, hi = (fs.density_per_lntau(tau, np.maximum(np.array(v), 1e-12))[1] for v in spec[kM]["curves"]["dens"])
     a.plot(tau, lo, color=fs.INK2, lw=0.7, ls=(0, (4, 2)), label=f"moderate, {lab[levels[0]]}")
     a.plot(tau, hi, color=fs.INK2, lw=0.7, ls=(0, (4, 2)))
-    a.text(0.98, 0.97, r"Maxwell mode at $\tau_M$ off scale $\rightarrow$", transform=a.transAxes,
+    a.text(0.98, 0.98, "Maxwell mode at $\\tau_M$\n" r"off scale $\rightarrow$", transform=a.transAxes,
            ha="right", va="top", fontsize=8, color=fs.INK2)
     a.text(np.sqrt(WINDOW[0] * WINDOW[1]), 0.03, "data\nwindow", transform=a.get_xaxis_transform(),
            ha="center", va="bottom", fontsize=8, color=fs.MUTED)
     a.set(xlabel=r"relaxation time $\tau$ (s)", ylabel=r"$\Delta_n/C_u$ per $\ln\tau$", ylim=(1e-4, 100),
           xlim=(SC["tau_grid"][0], SC["tau_grid"][1]), title="(a) recovered spectrum")
     a.set_xticks([1e-4, 1e-1, 1e2, 1e5, 1e8])
-    a.legend(loc="upper left", fontsize=8, handlelength=2.0, ncol=2, columnspacing=0.8, bbox_to_anchor=(0, 0.90))
+    a.legend(loc="upper left", fontsize=8, handlelength=2.0, ncol=2, columnspacing=0.8, bbox_to_anchor=(0, 0.84))
 
     # (b) Q^-1 ratio pred/true
     a = ax[0, 1]

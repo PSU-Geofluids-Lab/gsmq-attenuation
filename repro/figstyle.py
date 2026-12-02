@@ -19,6 +19,7 @@ BAND = "#f0efec"                                  # observation-band shading (ne
 MM = 1 / 25.4
 WIDTH_2COL = 174 * MM                             # GJI double column
 WIDTH_1COL = 84 * MM
+SI_LINEWIDTH = 165.9 * MM                         # SI documents: letter-size article, 2.5 cm margins (\linewidth)
 
 
 def seq_ramp(n, lo="#cfe0f6", hi="#0d3b75"):
@@ -57,7 +58,7 @@ def bands(ax, which=("seismic", "tidal"), orientation="x", label=True, label_y=0
         (ax.axvspan if orientation == "x" else ax.axhspan)(lo, hi, color=BAND, zorder=0, lw=0)
         if label:
             ax.text(np.sqrt(lo * hi), label_y, k, transform=ax.get_xaxis_transform(), ha="center",
-                    va=va, rotation=90, fontsize=7.5, color=MUTED)
+                    va=va, rotation=90, fontsize=8, color=MUTED)
 
 
 def density_per_lntau(tau, weight):

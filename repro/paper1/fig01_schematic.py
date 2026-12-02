@@ -72,5 +72,7 @@ box(68, 4.2, 30, 16, "Geodesy",
     "tides (M₂), postseismic,\nglacial isostatic adjustment\ntransients across the\nMaxwell time $\\tau_M$", "out")
 ax.text(50, 0.6, "one set of potentials, three kinds of observation: no separate rheology for each", ha="center",
         va="bottom", fontsize=8, color=fs.INK2, style="italic")
-fig.savefig(ROOT / "build" / "fig01_schematic.pdf"); fig.savefig(ROOT / "build" / "fig01_schematic.png", dpi=150)
+# small pad: the drawing fills the canvas, so the default 0.1 in pad would shrink the lettering to < 8 pt at 174 mm
+fig.savefig(ROOT / "build" / "fig01_schematic.pdf", pad_inches=0.02)
+fig.savefig(ROOT / "build" / "fig01_schematic.png", dpi=150, pad_inches=0.02)
 print("ok")

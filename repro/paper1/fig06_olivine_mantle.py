@@ -43,7 +43,7 @@ boxes = [("PREM", rd["f_band"], [1 / rd["Q_PREM"]] * 2),
          ("Eilon & Abers", mk["eilon_f"], mk["eilon_Qinv_obs"])]
 # label placement per box: (anchor x, anchor y, offset, ha, va)
 place = {"PREM": ("left", "lo", (-3, -2), "right", "top"), "QL6": ("left", "hi", (-3, 2), "right", "bottom"),
-         "NoMelt": ("left", "hi", (0, 2), "left", "bottom"), "PI-LAB": ("right", "lo", (2, 0), "left", "top"),
+         "NoMelt": ("right", "hi", (3, 0), "left", "center"), "PI-LAB": ("right", "lo", (2, 0), "left", "top"),
          "Eilon & Abers": ("right", "hi", (3, 0), "left", "top")}
 for k, (lab, fr, qr) in enumerate(boxes):
     lo, hi = min(qr), max(qr)
@@ -73,20 +73,27 @@ for Q, c, ls, lab in ((rd["Q_PREM"], fs.SERIES[0], "-", "PREM"),
     cc = a.contour(Tg, dg * 1e3, Qm, levels=[1 / Q], colors=[c], linestyles=[ls], linewidths=1.4)
     a.plot([], [], color=c, ls=ls, lw=1.4, label=lab)        # legend: inline labels of the two contours collide
 a.set_yscale("log")
-a.set(xlabel="in-situ T (K)", ylabel="grain size d (mm)", title="(b) long-period T–d trade-off")
+a.set(xlabel="in-situ T (K)", ylabel="grain size d (mm)", title="(b) long-period T–d trade-off",
+      yticks=[1, 2, 5, 10, 20], yticklabels=["1", "2", "5", "10", "20"], ylim=(1, 30))
 a.legend(loc="lower right", fontsize=8, handlelength=2.0)   # the calibration conditions are in the caption
 # (c) posteriors
 a = ax[2]
 z = np.load(ROOT / "build" / "inversion_ql6_prem_post.npz")
 for k, (name, ls) in enumerate((("PREM", "-"), ("QL6", "--"))):
-    pT = z[f"pT_{name}"]
-    a.plot(z["Tg"], pT / pT.max(), color=fs.SERIES[k], ls=ls, label=name)
+    pT = z[f"pT_{name}"]; p = pT / pT.max(); i0 = int(np.argmax(p))
+    a.plot(z["Tg"], p, color=fs.SERIES[k], ls=ls, label=name)
+    # direct labels (a legend overlaps the broad curves): PREM on its low-T flank, QL6 on its high-T flank
+    if name == "PREM":
+        a.text(np.interp(0.5, p[:i0 + 1], z["Tg"][:i0 + 1]) - 8, 0.5, name, fontsize=8, color=fs.SERIES[k],
+               ha="right", va="center")
+    else:
+        a.text(np.interp(0.75, p[i0:][::-1], z["Tg"][i0:][::-1]) + 8, 0.75, name, fontsize=8, color=fs.SERIES[k],
+               ha="left", va="center")
 a.axvline(rd["T_solidus"], color=fs.MUTED, lw=0.8, ls=":")
 a.text(rd["T_solidus"] - 8, 1.2, "dry solidus =\nprior upper bound", fontsize=8, color=fs.INK2, ha="right", va="top",
        bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.5))
 a.set(xlabel="in-situ T (K)", ylabel="posterior (normalised)", title="(c) LVZ temperature",
       ylim=(0, 1.25), yticks=[0, 0.5, 1])
-a.legend(loc="center left", fontsize=8)                  # clear of the solidus note (upper right)
 fig.tight_layout(w_pad=0.9)
 fig.savefig(ROOT / "build" / "fig06_olivine_mantle.pdf"); fig.savefig(ROOT / "build" / "fig06_olivine_mantle.png", dpi=150)
 print("ok")

@@ -67,9 +67,12 @@ gK0, gG0, _ = tx.melt_squirt_gsm(C["phi_ref"], C["K_s"], C["G_s"], C["K_melt"], 
 out["identical_tubules"] = dict(QS_peak=float(gG0.Qinv(w).max()), f_QS_peak=float(f[gG0.Qinv(w).argmax()]),
                                 QK_peak=float(gK0.Qinv(w).max()))
 from matplotlib.lines import Line2D  # noqa: E402
-a.legend(handles=[Line2D([], [], color=fs.SERIES[k], label=lab) for lab, _, _, k in cases] +
-         [Line2D([], [], color=fs.INK, ls="-", label=r"$Q_S^{-1}$"), Line2D([], [], color=fs.INK, ls="--", label=r"$Q_K^{-1}$")],
-         loc="upper right", fontsize=8, ncol=2, columnspacing=1.0)
+# two legends, left and right of the seismic band, so neither hides its label or the curves
+a.add_artist(a.legend(handles=[Line2D([], [], color=fs.SERIES[k], label=lab) for lab, _, _, k in cases],
+                      loc="upper right", fontsize=8, handlelength=1.6))
+a.legend(handles=[Line2D([], [], color=fs.INK, ls="-", label=r"$Q_S^{-1}$"),
+                  Line2D([], [], color=fs.INK, ls="--", label=r"$Q_K^{-1}$")],
+         loc="upper left", fontsize=8, handlelength=1.6)
 a.set(xlabel="frequency (Hz)", ylabel=r"$Q^{-1}$", title=r"(c) melt squirt at $\phi$ = 2%", ylim=(1e-6, 0.5))
 a = ax[1, 1]
 ph = np.linspace(0.002, 0.08, 16)

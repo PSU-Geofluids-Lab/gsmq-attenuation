@@ -139,7 +139,7 @@ def figure(res, paths):
     fs.apply()
     plt.rcParams.update({"axes.titleweight": "normal"})
     col, ls = fs.SERIES, fs.STYLES
-    fig, ax = plt.subplots(2, 2, figsize=(fs.WIDTH_2COL, 128 * fs.MM))
+    fig, ax = plt.subplots(2, 2, figsize=(0.95 * fs.SI_LINEWIDTH - 0.2, 128 * fs.MM))   # printed at 0.95\textwidth of the SI: 8 pt
     ax = ax.ravel()
     f = res["f"]
     # (a) Q^-1(f)
@@ -150,11 +150,11 @@ def figure(res, paths):
     a.loglog(f, res["hyb"][kb]["Qjf"], color=fs.MUTED, ls=":", lw=1.0, label="JF10 with its own Maxwell time")
     for fr_, t in ((1.0, "1 s"), (1 / P_M2, "M2"), (1 / YR, "1 yr")):
         a.axvline(fr_, color=fs.MUTED, lw=0.6, ls=(0, (1, 2)))
-        a.text(fr_ * 1.25, 0.98, t, transform=a.get_xaxis_transform(), fontsize=6, color=fs.INK2, va="top")
+        a.text(fr_ * 1.25, 0.98, t, transform=a.get_xaxis_transform(), fontsize=8, color=fs.INK2, va="top")
     qtop = max(float(np.max(hb["Q"])) for hb in res["hyb"])          # cap at 3 unless a curve would be clipped
-    a.set_ylim(3e-4, max(3.0, 1.2 * qtop)); a.set_xlim(f[0], f[-1])
+    a.set_ylim(1e-4, max(3.0, 1.2 * qtop)); a.set_xlim(f[0], f[-1])   # room below the curves for the legend
     a.set_xlabel("frequency (Hz)"); a.set_ylabel(r"$Q_\mu^{-1}$")
-    a.legend(loc="lower left", fontsize=6)
+    a.legend(loc="lower left", fontsize=8)
     a.set_title("(a) hybrid tangent GSM, three tectonic biases", fontsize=8)
     # (b) partition at the middle bias
     a = ax[1]
@@ -165,7 +165,7 @@ def figure(res, paths):
     a.set_xscale("log"); a.set_xlim(f[0], f[-1]); a.set_ylim(0, 1)
     a.set_xlabel("frequency (Hz)"); a.set_ylabel(r"share of $Q_\mu^{-1}$")
     a.axvline(1 / P_M2, color="k", lw=0.6, ls=(0, (1, 2)))
-    a.legend(loc="center right", fontsize=6, frameon=True, framealpha=0.85, edgecolor="none")
+    a.legend(loc="center right", fontsize=8, frameon=True, framealpha=0.85, edgecolor="none")
     a.set_title(f"(b) loss partition at {res['biases'][kb]/1e6:g} MPa", fontsize=8)
     # (c) mechanism map
     a = ax[2]
@@ -178,9 +178,9 @@ def figure(res, paths):
     a.loglog(dd * 1e3, m.sigma_d(dd) / 1e6, color=fs.INK2, ls="--", lw=0.9, label=r"glide threshold $\sigma_d$")
     a.set_xlim(dd[0] * 1e3, dd[-1] * 1e3); a.set_ylim(res["sgm"][0] / 1e6, res["sgm"][-1] / 1e6)
     a.set_xlabel("grain size $d$ (mm)"); a.set_ylabel(r"stress $\sigma$ (MPa)")
-    for (x, y, t) in ((0.03, 3.0, "diffusion"), (30, 0.05, "disGBS"), (30, 50, "glide")):
-        a.text(x, y, t, fontsize=6.5, color=fs.INK, ha="center", va="center")
-    a.legend(loc="lower left", fontsize=6, bbox_to_anchor=(0.0, 0.12))
+    for (x, y, t) in ((0.03, 3.0, "diffusion"), (20, 0.3, "disGBS"), (30, 50, "glide")):
+        a.text(x, y, t, fontsize=8, color=fs.INK, ha="center", va="center")
+    a.legend(loc="lower left", fontsize=8, borderaxespad=0.3)   # below the glide threshold
     a.set_title("(c) dominant steady mechanism (frozen $d$)", fontsize=8)
     a.grid(False)
     # (d) time scales vs bias
@@ -191,13 +191,16 @@ def figure(res, paths):
     a.loglog(s, res["tau_M"], color=col[2], ls=ls[2], label=r"Maxwell time $\eta_s/(3G_U)$")
     for per, t in ((1.0, "1 s"), (P_M2, "M2"), (YR, "1 yr"), (10 * YR, "10 yr")):
         a.axhline(per / (2 * np.pi), color=fs.MUTED, lw=0.6, ls=(0, (1, 2)))
-        up = t != "1 yr"                                   # labels near the left edge; 1 yr below its line
-        x0 = s[0] * (4.0 if t == "10 yr" else 1.08)        # 10 yr: right of where the tau_dis line crosses it
-        a.text(x0, per / (2 * np.pi) * (1.4 if up else 0.85), rf"$1/\omega$, {t}", fontsize=5.2, color=fs.INK2,
-               ha="left", va="bottom" if up else "top")
+        # 1 s and M2 labelled at the left edge above their lines, 1 yr there below its line; 10 yr at the right edge
+        # above its line, where no curve crosses it
+        up = t != "1 yr"
+        right = t == "10 yr"
+        x0 = s[-1] / 1.08 if right else s[0] * 1.08
+        a.text(x0, per / (2 * np.pi) * (1.4 if up else 0.75), rf"$1/\omega$, {t}", fontsize=8, color=fs.INK2,
+               ha="right" if right else "left", va="bottom" if up else "top")
     a.set_xlabel(r"bias $\sigma$ (MPa)"); a.set_ylabel("time (s)")
     a.set_xlim(s[0], s[-1]); a.set_ylim(1e-2, 1e17)
-    a.legend(loc="upper right", fontsize=6)
+    a.legend(loc="upper right", fontsize=8)
     a.set_title("(d) tangent time scales vs bias", fontsize=8)
     fig.tight_layout(h_pad=1.2, w_pad=1.0)
     for p in paths:

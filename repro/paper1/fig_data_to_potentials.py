@@ -160,16 +160,16 @@ def main():
 
     # (a) the record
     tt, ee, ef = creep["t"], creep["strain"], rA.data["fitted"]
-    a.plot(tt, ee * 1e6, ".", color=fs.MUTED, ms=1.6, label="record (noise %.1f%% of elastic)" % num["noise_pct"])
+    a.plot(tt, ee * 1e6, ".", color=fs.MUTED, ms=1.6, label="record (noise %.1f%%\nof elastic)" % num["noise_pct"])
     a.plot(tt, ef * 1e6, "-", color=cA, lw=1.2, label="fitted GSM (A)")
-    a.set_xlabel("time $t$ [s]")
-    a.set_ylabel(r"strain [$10^{-6}$]")
+    a.set_xlabel("time $t$ (s)")
+    a.set_ylabel(r"strain ($10^{-6}$)")
     a.set_title("(a) creep and recovery record", loc="left")
     a.legend(loc="lower left", bbox_to_anchor=(0.04, 0.02))
     ins = a.inset_axes([0.60, 0.42, 0.37, 0.30])
     ins.plot(tt, (ee - ef) * 1e6, ".", color=fs.MUTED, ms=1.0)
     ins.axhline(0, color=fs.INK2, lw=0.6)
-    ins.set_title(r"residual [$10^{-6}$]", fontsize=8, loc="left", fontweight="normal")
+    ins.set_title(r"residual ($10^{-6}$)", fontsize=8, loc="left", fontweight="normal")
     ins.tick_params(labelsize=8)
     ins.grid(False)
 
@@ -189,7 +189,7 @@ def main():
     b.set_xscale("log")
     b.set_xlim(1e-3, 1e8)
     b.set_ylim(0, 1.02)
-    b.set_xlabel(r"relaxation time $\tau$ [s]")
+    b.set_xlabel(r"relaxation time $\tau$ (s)")
     b.set_ylabel(r"$\sum_{\tau_n\leq\tau}\Delta_n/C_u$")
     b.set_title("(b) relaxation spectrum (cumulative)", loc="left")
     b.legend(loc="upper left")
@@ -205,7 +205,7 @@ def main():
     c.axvspan(1 / (TWO_PI * hiB), 1 / (TWO_PI * loB), color=cB, alpha=0.10, lw=0)
     c.set_ylim(1e-3, 300)                            # headroom: the legend sits above the curves
     c.set_xlim(f[0], f[-1])
-    c.set_xlabel("frequency $f$ [Hz]")
+    c.set_xlabel("frequency $f$ (Hz)")
     c.set_ylabel(r"$Q^{-1}$")
     c.set_title(r"(c) attenuation predicted by each fit", loc="left")
     c.legend(loc="upper right")
@@ -222,7 +222,7 @@ def main():
     d.text(td, 0.97, " 1 day", transform=d.get_xaxis_transform(), fontsize=8, color=fs.MUTED, va="top")
     d.text(ty, 0.97, "1 yr ", transform=d.get_xaxis_transform(), fontsize=8, color=fs.MUTED, va="top", ha="right")
     d.set_xlim(t[0], t[-1])
-    d.set_xlabel("time after a stress step $t$ [s]")
+    d.set_xlabel("time after a stress step $t$ (s)")
     d.set_ylabel(r"creep compliance $J(t)\,G_U$")
     d.set_title("(d) creep predicted by each fit", loc="left")
     d.legend(loc="upper left")
